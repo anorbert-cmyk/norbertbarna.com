@@ -37,8 +37,8 @@ jobs:
     env:
       LIVE_BASE: ${{ github.event.inputs.base || 'https://www.barnanorbert.com' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -83,7 +83,7 @@ jobs:
           { echo "## Mobile Lighthouse"; echo; echo "| Page | Perf | A11y | Best | SEO | LCP | CLS | TBT |"; echo "|---|---|---|---|---|---|---|---|"; cat lighthouse/summary.md; } >> "$GITHUB_STEP_SUMMARY"
       - name: Save reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: live-qa-reports
           path: lighthouse/
