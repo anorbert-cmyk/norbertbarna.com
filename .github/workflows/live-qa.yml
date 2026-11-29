@@ -63,8 +63,10 @@ jobs:
           mkdir -p lighthouse
           # Lighthouse occasionally loses the navigation trace (NO_NAVSTART);
           # one retry, and a page that still fails is a row, not a red job.
+          # ?analytics_test=1 keeps the audits out of the page counter: Lighthouse
+          # in the new headless mode looks like a phone to the server.
           audit() {
-            npx --yes lighthouse@12 "$LIVE_BASE$1" --form-factor=mobile --screenEmulation.mobile --throttling-method=simulate \
+            npx --yes lighthouse@12 "$LIVE_BASE$1?analytics_test=1" --form-factor=mobile --screenEmulation.mobile --throttling-method=simulate \
               --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility,best-practices,seo \
               --output=json --output=html --output-path="lighthouse/$2" --quiet
           }
