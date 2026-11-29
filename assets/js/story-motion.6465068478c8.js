@@ -143,7 +143,10 @@
     var reflow = rootFont > 20 || (copyParts.length > 0 && copyHeight > innerHeight * .65);
     var cinematic = enabled && !reflow && innerWidth >= 992 && innerHeight >= 700;
     var mode = cinematic ? "cinematic" : "flow";
-    var anchor = painted && (currentMode !== mode || currentReflow !== reflow) ? readingAnchor() : null;
+    // The first paint can land after the browser has already aligned a chapter
+    // link or restored a scroll position in the short flow layout of the HTML.
+    // Hold what is being read there, exactly as on a later change of layout.
+    var anchor = (painted ? currentMode !== mode || currentReflow !== reflow : scrollY > 0) ? readingAnchor() : null;
     if (currentMotion !== enabled || !painted) {
       if (!enabled) resetProperties();
       root.dataset.storyMotion = enabled ? "on" : "off";
