@@ -194,6 +194,47 @@ try {
   // ---- crawlers ------------------------------------------------------------
   expect(AI_BOTS.has(classify("Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)")), "GPTBot must be counted as an AI crawler");
   expect(classify("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15") === null, "Safari must count as a person");
+  expect(AI_BOTS.has(classify("Mozilla/5.0 (compatible; ExaSearchBot/1.0; +https://crawler.exa.ai/)")) && classify("Bravebot/1.0 (+https://search.brave.com/help/brave-search-crawler)") === "Bravebot", "Exa and Brave crawlers must be named");
+  // A copied browser name is not a visitor (lib/admin/traffic.js automated()).
+  {
+    const { automated, createTrafficCounter } = require(join(ROOT, "lib/admin/traffic.js"));
+    const opened = { "accept-language": "hu-HU,hu;q=0.9", "sec-fetch-mode": "navigate" };
+    const chrome = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36";
+    const people = [
+      { ...opened, "user-agent": chrome },
+      { ...opened, "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) Gecko/20100101 Firefox/140.0" },
+      { ...opened, "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15" },
+      { ...opened, "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/142.0.0.0 Mobile/15E148 Safari/604.1" },
+      { ...opened, "user-agent": "Mozilla/5.0 (Linux; Android 14; SM-S911B Build/UP1A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/141.0.0.0 Mobile Safari/537.36 [LinkedInApp]" },
+      // Safari 15 and 16.0 to 16.3 send no fetch metadata.
+      { "accept-language": "de-DE", "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.6 Mobile/15E148 Safari/604.1" },
+    ];
+    const crawlers = [
+      { ...opened, "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko; GeedoShopProductFinder) Chrome/142.0.0.0 Safari/537.36" },
+      { ...opened, "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1" },
+      { ...opened, "user-agent": "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.93 Safari/537.36" },
+      { ...opened, "user-agent": chrome, "sec-ch-ua": '"Chromium";v="142", "HeadlessChrome";v="142"' },
+      { "user-agent": chrome, "sec-fetch-mode": "navigate" },
+      { "user-agent": chrome, "accept-language": "en" },
+      { "accept-language": "en", "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15" },
+    ];
+    for (const headers of people) expect(automated({ headers }) === false, `a browser opening a page must count as a person: ${headers["user-agent"]}`);
+    for (const headers of crawlers) expect(automated({ headers }) === true, `a crawler with a browser name must not count as a person: ${JSON.stringify(headers)}`);
+    const tally = { views: 0, bots: [] };
+    const counter = createTrafficCounter({
+      init: async () => {}, pruneSeen: async () => {}, markSeen: async () => true,
+      addPageView: async () => { tally.views += 1; },
+      addBotHit: async ({ bot }) => { tally.bots.push(bot); },
+    });
+    const request = (headers, query = {}) => ({ method: "GET", path: "/hu", query, headers, ip: "203.0.113.7", socket: {} });
+    await counter.record(request(people[0]));
+    await counter.record(request(crawlers[0]));
+    await counter.record(request(crawlers[1]));
+    expect(tally.views === 1 && tally.bots.join() === "other-bot,other-bot", `the counter must file disguised crawlers under robots (views ${tally.views}, bots ${tally.bots.join()})`);
+    let passed = 0;
+    counter.middleware(request(people[0], { analytics_test: "1" }), { on() { throw new Error("a measurement check was counted"); } }, () => { passed += 1; });
+    expect(passed === 1, "a page opened with ?analytics_test=1 must not reach the counter");
+  }
 } finally {
   server.close();
 }

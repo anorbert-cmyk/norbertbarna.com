@@ -268,7 +268,8 @@ app.use((req, res, next) => {
 // AI agent traffic as PostHog events (lib/agent-analytics.js): searches,
 // Markdown requests and AI crawler page fetches. It reads the finished
 // response only and is silent outside the deployed site.
-app.use(createAgentAnalytics().middleware);
+const agentAnalytics = createAgentAnalytics();
+app.use(agentAnalytics.middleware);
 
 // Search for agents (lib/agent-search.js): the question in, the most relevant
 // passages of the site out, as Markdown. It reads no file named by the
@@ -300,7 +301,8 @@ app.use((req, res, next) => {
 
 // Contact form: proof-of-work challenge and the Resend relay. Mounted after
 // the private-path filter so /api can never expose repository files.
-app.use("/api/contact", createContactRouter());
+// A delivered message is also counted, anonymously (server_contact_form_submitted).
+app.use("/api/contact", createContactRouter({ onDelivered: agentAnalytics.contactDelivered }));
 
 // Policy violation reports from browsers; logged, never stored.
 app.use(CSP_REPORT_PATH, createCspReportRouter());

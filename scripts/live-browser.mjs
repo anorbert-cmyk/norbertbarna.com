@@ -3,8 +3,9 @@
  * Browser checks against the deployed site (Live QA workflow):
  * the Kineticare walkthrough spans its text column, plays without a click
  * and drops no frames; the navigation and the flag language menu work; the
- * contact pages render the Turnstile widget; no page throws, and nothing
- * overflows a phone viewport. Exits 1 on any failure.
+ * contact pages render the Turnstile widget; no page throws, nothing
+ * overflows a phone viewport, and a visitor who allows analytics is measured
+ * by PostHog in every language. Exits 1 on any failure.
  *   LIVE_BASE=https://www.barnanorbert.com node scripts/live-browser.mjs
  */
 import { appendFileSync } from "node:fs";
@@ -126,6 +127,67 @@ for (const route of ["/", "/hu", "/de", "/hu/ai-tanacsadas-fejlesztes", "/de/wis
   if (h1 < 1) fail(`${route}: no H1`);
   if (overflow <= 1 && h1 >= 1) pass(`${route}: fits 390px, H1 present`);
   await close(page, route);
+}
+
+// 5. Measurement, end to end: a visitor who allows analytics is measured, in
+// every language, and PostHog accepts the events. The unit tests replace
+// PostHog with a stub; only this run shows that the deployed pages, the
+// content security policy and the PostHog project work together.
+// Every page is opened with ?analytics_test=1, so the browser events carry
+// is_test=true and the server leaves the visit out of the page counter and
+// marks its anonymous page view the same way: the dashboards ignore them.
+{
+  const major = browser.version().split(".")[0];
+  // A headless browser is refused by both counters, as it should be. This one
+  // check has to look like the visitor it stands in for. Each language starts
+  // in a new browser profile, so each one is asked for consent.
+  const visitor = async () => {
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 900 },
+      locale: "en-GB",
+      userAgent: `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${major}.0.0.0 Safari/537.36`,
+      extraHTTPHeaders: { "sec-ch-ua": `"Chromium";v="${major}", "Google Chrome";v="${major}", "Not_A Brand";v="99"` },
+    });
+    await context.addInitScript(() => sessionStorage.setItem("nb-arrival-seen-v2", "1"));
+    return context;
+  };
+  const CAPTURE = "https://eu.i.posthog.com/i/v0/e/";
+  const sentTo = (name) => (response) => {
+    if (!response.url().startsWith(CAPTURE) || response.request().method() !== "POST") return false;
+    try { return JSON.parse(response.request().postData() || "{}").event === name; } catch { return false; }
+  };
+  const read = (response) => JSON.parse(response.request().postData());
+  for (const [route, language, contact] of [["/", "en", "/contact"], ["/hu", "hu", "/hu/kapcsolat"], ["/de", "de", "/de/kontakt"]]) {
+    const context = await visitor();
+    const page = await context.newPage();
+    try {
+      const before = [];
+      page.on("request", (request) => { if (request.url().startsWith(CAPTURE)) before.push(request.url()); });
+      await page.goto(`${BASE}${route}?analytics_test=1`, { waitUntil: "load" });
+      const allow = page.locator('[data-consent-banner] button[data-consent-decision="accepted"]');
+      await allow.waitFor({ state: "visible", timeout: 10000 });
+      await page.waitForTimeout(500);
+      if (before.length) fail(`${route}: ${before.length} analytics request(s) left before the visitor chose`);
+      const [viewed] = await Promise.all([page.waitForResponse(sentTo("$pageview"), { timeout: 15000 }), allow.click()]);
+      const view = read(viewed);
+      const viewOk = viewed.status() === 200 && view.properties.is_test === true && view.properties.page_language === language
+        && view.properties.$pathname === route && view.properties.$process_person_profile === false;
+      if (!viewOk) fail(`${route}: page view answered ${viewed.status()} with ${JSON.stringify(view.properties)}`);
+      // The click is measured in the capture phase; staying on the page keeps
+      // the next page (which would not be marked as a test) from being counted.
+      await page.evaluate(() => document.addEventListener("click", (event) => event.preventDefault()));
+      const link = page.locator(`a[href="${contact}"]:visible`).first();
+      const [clicked] = await Promise.all([page.waitForResponse(sentTo("contact_intent"), { timeout: 15000 }), link.click()]);
+      const intent = read(clicked);
+      const intentOk = clicked.status() === 200 && intent.properties.is_test === true && intent.properties.page_language === language
+        && ["navigation", "content", "footer"].includes(intent.properties.cta_location) && intent.distinct_id === view.distinct_id;
+      if (!intentOk) fail(`${route}: contact click answered ${clicked.status()} with ${JSON.stringify(intent.properties)}`);
+      if (viewOk && intentOk) pass(`${route}: after consent PostHog accepted the ${language} page view and the contact click (test events)`);
+    } catch (error) {
+      fail(`${route}: consented measurement did not complete: ${error.message.split("\n")[0]}`);
+    }
+    await context.close();
+  }
 }
 
 await browser.close();

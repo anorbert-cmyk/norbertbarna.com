@@ -32,6 +32,8 @@ function solve({ salt, difficulty }) {
 
 let clock = Date.parse("2026-10-06T12:00:00Z");
 const sent = [];
+// The anonymous enquiry counter (server.js passes lib/agent-analytics.js here).
+const counted = [];
 let sendError = null;
 // Turnstile is mocked at the router seam: "pass", "fail" or "down".
 let captchaMode = "pass";
@@ -41,6 +43,11 @@ app.use(
   "/api/contact",
   contact.createContactRouter({
     now: () => clock,
+    onDelivered: (lang) => {
+      counted.push(lang);
+      // A failing counter must never cost a visitor the answer.
+      if (lang === "de") throw new Error("counter down");
+    },
     send: async (mail) => {
       if (sendError) throw sendError;
       sent.push(mail);
@@ -114,6 +121,7 @@ try {
     };
     let r = await ask({ email: "grace@example.com", name: "Grace Hopper", lang: "hu", topic: "web" }, "203.0.113.90");
     expect(r.status === 200 && sent.length === 2, `a message sends the notification and one confirmation (got ${sent.length})`);
+    expect(counted.join() === "hu", `a delivered message is counted once, by its language alone (got ${counted.join()})`);
     const confirmation = sent.find((m) => m.to === "grace@example.com") || {};
     expect(confirmation.from === "Norbert Barna <hello@barnanorbert.com>", "the confirmation uses the CONTACT_FROM address with a personal display name");
     expect(confirmation.replyTo === undefined, "the confirmation exposes no private inbox address");
@@ -126,6 +134,7 @@ try {
     sent.length = 0;
     await ask({ email: "tim@example.com", lang: "de", topic: "ai" }, "203.0.113.92");
     expect(/Nachricht/.test((sent.find((m) => m.to === "tim@example.com") || {}).subject || ""), "a German page gets a German confirmation");
+    expect(counted.at(-1) === "de", "a counter that throws does not stop the delivery or the confirmation");
     sent.length = 0;
     const hostileReply = await ask({ email: "eve@example.com", name: '<img src=x onerror=alert(1)>', lang: "en" }, "203.0.113.93");
     const hostileMail = sent.find((m) => m.to === "eve@example.com") || {};
@@ -208,12 +217,14 @@ try {
 
   // Honeypot and timing: answered as success, never delivered.
   const before = sent.length;
+  const countedBefore = counted.length;
   proof = await solved("203.0.113.3");
   result = await post({ ...message, ...proof, website: "http://spam.example" });
   expect(result.status === 200 && sent.length === before, "a filled honeypot is silently dropped");
   const fast = await challenge({ "X-Forwarded-For": "203.0.113.4" });
   result = await post({ ...message, token: fast.body.token, nonce: solve(fast.body) });
   expect(result.status === 200 && sent.length === before, "an instant submit is silently dropped");
+  expect(counted.length === countedBefore, "a dropped bot submit is not counted as an enquiry");
 
   // Expired challenge.
   const old = await challenge({ "X-Forwarded-For": "203.0.113.5" });
