@@ -21,7 +21,7 @@ const COPY = {
 };
 const LANGS = ["en", "hu", "de"];
 const languageOf = (route) => LANGS.find((code) => code !== "en" && (route === `/${code}` || route.startsWith(`/${code}/`))) || "en";
-const SLUGS = ["raiffeisen", "instructure", "bitpanda", "benker", "sportsgambit", "kineticare", "onrobot"];
+const SLUGS = ["raiffeisen", "instructure", "bitpanda", "benker", "sportsgambit", "kineticare", "onrobot", "tulok-wood-art"];
 // Every published content page with its translations (whole-site language switch, 2026-10-06; German, 2026-10-21).
 const PAGE_GROUPS = [{ en: "/", hu: "/hu", de: "/de" }, { en: "/works", hu: "/hu/munkak", de: "/de/arbeiten" }, { en: "/about", hu: "/hu/rolam", de: "/de/ueber-mich" },
   { en: "/ai-integration", hu: "/hu/ai-tanacsadas-fejlesztes", de: "/de/ki-beratung-entwicklung" }, { en: "/web-development", hu: "/hu/webfejlesztes", de: "/de/webentwicklung" }, { en: "/mvp-development", hu: "/hu/mvp-fejlesztes", de: "/de/mvp-entwicklung" },
@@ -58,6 +58,7 @@ const contentRoutes = [
   "/work/onrobot",
   "/work/raiffeisen",
   "/work/sportsgambit",
+  "/work/tulok-wood-art",
 ];
 
 test.beforeEach(async ({ page }) => {

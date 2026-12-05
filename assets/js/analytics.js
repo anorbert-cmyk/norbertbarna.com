@@ -16,7 +16,7 @@
   // Every canonical route in all three languages (sitemap.xml). A route missing
   // here is silently unmeasured, which hid the Hungarian site until 2026-10-21
   // and the German site until 2026-11-27. check-analytics compares with the sitemap.
-  var CASES = ['raiffeisen', 'instructure', 'bitpanda', 'benker', 'sportsgambit', 'kineticare', 'onrobot'];
+  var CASES = ['raiffeisen', 'instructure', 'bitpanda', 'benker', 'sportsgambit', 'kineticare', 'onrobot', 'tulok-wood-art'];
   var ROUTES = ['/', '/works', '/about', '/ai-integration', '/web-development', '/mvp-development', '/contact', '/privacy',
     '/hu', '/hu/munkak', '/hu/rolam', '/hu/ai-tanacsadas-fejlesztes', '/hu/webfejlesztes', '/hu/mvp-fejlesztes', '/hu/kapcsolat', '/hu/adatvedelem',
     '/de', '/de/arbeiten', '/de/ueber-mich', '/de/ki-beratung-entwicklung', '/de/webentwicklung', '/de/mvp-entwicklung', '/de/kontakt', '/de/datenschutz']

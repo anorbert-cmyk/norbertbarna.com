@@ -4,7 +4,7 @@ Self-hosted portfolio site (static HTML + a small Express server on Node 22), de
 English pages live at the root, Hungarian pages under `hu/`, German pages under `de/`
 (entry page, three service pages, contact, privacy and the `de/wissen` articles; the case
 studies, Works and About stay English and the German pages link them). Seven case studies:
-Sportsgambit, Raiffeisen, Instructure, Bitpanda, OnRobot, Kineticare and Benker.
+Sportsgambit, Raiffeisen, Instructure, Bitpanda, OnRobot, Kineticare, Benker and Tulok Wood Art.
 
 ## 🚀 Deploy
 
@@ -52,6 +52,7 @@ npm run test:e2e  # Chromium scroll, layout, navigation, CLS and accessibility c
 │   ├── instructure.html
 │   ├── bitpanda.html
 │   ├── onrobot.html
+│   ├── tulok-wood-art.html
 │   ├── kineticare.html
 │   └── benker.html
 ├── hu/                 # Hungarian pages; hu/munka/ mirrors the 7 case studies

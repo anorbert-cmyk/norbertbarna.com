@@ -427,6 +427,7 @@ try {
     ["/sportsgambit", "/work/sportsgambit"],
     ["/kineticare", "/work/kineticare"],
     ["/onrobot", "/work/onrobot"],
+    ["/tulok-wood-art", "/work/tulok-wood-art"],
     ["/works/?utm_source=portfolio", "/works?utm_source=portfolio"],
     ["/work/benker/?ref=case", "/work/benker?ref=case"],
     ["/work/raiffesen?utm_campaign=legacy", "/work/raiffeisen?utm_campaign=legacy"],

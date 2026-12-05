@@ -31,7 +31,7 @@ export const isEntryPage = (page) => ENTRY_PAGES.includes(page);
 // Hungarian mirrors of the portfolio pages (owner request, 2026-10-06: the
 // language switch changes the whole site). Each HU page keeps its English
 // counterpart's structure, so page-type checks run against baseOf(page).
-export const WORK_SLUGS = ["raiffeisen", "instructure", "bitpanda", "benker", "sportsgambit", "kineticare", "onrobot"];
+export const WORK_SLUGS = ["raiffeisen", "instructure", "bitpanda", "benker", "sportsgambit", "kineticare", "onrobot", "tulok-wood-art"];
 export const HU_MIRRORS = {
   "hu/index.html": "index.html",
   "hu/munkak.html": "works.html",

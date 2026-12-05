@@ -46,7 +46,7 @@ Every page has a Hungarian version with the same content; the service, contact, 
 - [Főoldal](https://www.barnanorbert.com/hu): Hungarian home page
 - [Válogatott munkák](https://www.barnanorbert.com/hu/munkak): Hungarian portfolio index
 - [Rólam](https://www.barnanorbert.com/hu/rolam): Hungarian career story
-- Esettanulmányok: https://www.barnanorbert.com/hu/munka/raiffeisen, /hu/munka/instructure, /hu/munka/bitpanda, /hu/munka/benker, /hu/munka/sportsgambit, /hu/munka/kineticare, /hu/munka/onrobot
+- Esettanulmányok: https://www.barnanorbert.com/hu/munka/raiffeisen, /hu/munka/instructure, /hu/munka/bitpanda, /hu/munka/benker, /hu/munka/sportsgambit, /hu/munka/kineticare, /hu/munka/onrobot, /hu/munka/tulok-wood-art
 - [Kapcsolat](https://www.barnanorbert.com/hu/kapcsolat): Hungarian contact form
 - Szolgáltatások: https://www.barnanorbert.com/hu/ai-tanacsadas-fejlesztes (AI tanácsadás, automatizálás és fejlesztés), https://www.barnanorbert.com/hu/webfejlesztes (weboldal készítés és webfejlesztés), https://www.barnanorbert.com/hu/mvp-fejlesztes (MVP fejlesztés szabályozott termékekhez)
 
@@ -57,7 +57,7 @@ The German pages present the two offers to companies in Germany, Austria and Swi
 - [Startseite](https://www.barnanorbert.com/de): German entry page with both offers and questions about working with a company from Germany
 - Leistungen: https://www.barnanorbert.com/de/webentwicklung (Webentwicklung und individuelle Webanwendungen), https://www.barnanorbert.com/de/ki-beratung-entwicklung (KI-Beratung, Automatisierung und Entwicklung), https://www.barnanorbert.com/de/mvp-entwicklung (MVP-Entwicklung für regulierte Produkte)
 - [Ausgewählte Arbeiten](https://www.barnanorbert.com/de/arbeiten): German portfolio index
-- Fallstudien: https://www.barnanorbert.com/de/arbeit/raiffeisen, /de/arbeit/instructure, /de/arbeit/bitpanda, /de/arbeit/benker, /de/arbeit/sportsgambit, /de/arbeit/kineticare, /de/arbeit/onrobot
+- Fallstudien: https://www.barnanorbert.com/de/arbeit/raiffeisen, /de/arbeit/instructure, /de/arbeit/bitpanda, /de/arbeit/benker, /de/arbeit/sportsgambit, /de/arbeit/kineticare, /de/arbeit/onrobot, /de/arbeit/tulok-wood-art
 - [Über mich](https://www.barnanorbert.com/de/ueber-mich): German career story
 - [Kontakt](https://www.barnanorbert.com/de/kontakt): German contact form
 - [Wissen](https://www.barnanorbert.com/de/wissen): German articles on AI in companies and web development
@@ -71,8 +71,9 @@ The German pages present the two offers to companies in Germany, Austria and Swi
 - [SportsGambit](https://www.barnanorbert.com/work/sportsgambit): prediction-market MVP with explainable AI recommendations and guided agent setup
 - [Kineticare](https://www.barnanorbert.com/work/kineticare): Hungarian digital health platform for physiotherapist-led hand rehabilitation; brand, content and a Next.js platform, designed and built by Norbert
 - [OnRobot](https://www.barnanorbert.com/work/onrobot): no-code tablet HMI so operators can configure collaborative robot tools without pendants
+- [Tulok Wood Art](https://www.barnanorbert.com/work/tulok-wood-art): pre-launch website for a Budapest custom furniture workshop; an AI assistant turns the customer's brief into a drawn plan sheet, the price stays in deterministic code and a person approves every quote (2026, prototype)
 
-Instructure and SportsGambit are AI product work. Raiffeisen, Bitpanda, Benker, Kineticare and OnRobot are product design, leadership and build work, not AI integration projects.
+Instructure, SportsGambit and Tulok Wood Art are AI product work. Raiffeisen, Bitpanda, Benker, Kineticare and OnRobot are product design, leadership and build work, not AI integration projects.
 
 ## Writing
 

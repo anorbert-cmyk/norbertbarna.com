@@ -166,7 +166,7 @@ app.use((req, res, next) => {
 
 // One canonical URL per page. The same map is used by both host and path
 // canonicalization so an apex + legacy request never needs two redirects.
-const WORK_SLUGS = ["benker", "bitpanda", "instructure", "kineticare", "onrobot", "raiffeisen", "sportsgambit"];
+const WORK_SLUGS = ["benker", "bitpanda", "instructure", "kineticare", "onrobot", "raiffeisen", "sportsgambit", "tulok-wood-art"];
 const REDIRECTS = {
   "/index.html": "/",
   "/index": "/",

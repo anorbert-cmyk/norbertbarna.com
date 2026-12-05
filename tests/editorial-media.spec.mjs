@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-const caseRoutes = ['benker', 'bitpanda', 'instructure', 'kineticare', 'onrobot', 'raiffeisen', 'sportsgambit'];
+const caseRoutes = ['benker', 'bitpanda', 'instructure', 'kineticare', 'onrobot', 'raiffeisen', 'sportsgambit', 'tulok-wood-art'];
 const evidenceNotes = {
   default: 'Measurement note: Where quantitative outcomes are shown, they are rounded portfolio-reported project metrics and are not presented as independently audited company disclosures.',
   onrobot: 'Measurement note: Setup, error, training, SUS and CSAT figures are rounded portfolio-reported pilot results from 12 tasks with 18 operators; support and adoption figures cover the first six weeks and three pilot sites. They are not independently audited.',
+  'tulok-wood-art': 'Status note: Tulok Wood Art is a pre-launch project. The screenshots show the working prototype on a test server in December 2026. The assistant in the prototype runs in demo mode with sample answers and forwards no data. There are no outcome metrics yet, so this case reports none.',
   raiffeisen: 'Measurement note: The following outcomes are directional, portfolio-reported signals from internal 2020–2022 rollout dashboards aggregated across participating mobile-banking markets. Exact metric definitions, denominators and cohort sizes are not available here, so this case does not use them as independently reproducible headline claims.',
 };
 const instructureMontageDescription = 'Silent 47-second montage of Canvas Career, showing an AI-generated course preview, rule-based learner assignment, on-demand learner AI support, skill-based learning, smart course recommendations, and a data-and-insights dashboard for monitoring learning at scale.';

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const slugs = ['raiffeisen', 'instructure', 'bitpanda', 'benker', 'sportsgambit', 'kineticare', 'onrobot'];
+const slugs = ['raiffeisen', 'instructure', 'bitpanda', 'benker', 'sportsgambit', 'kineticare', 'onrobot', 'tulok-wood-art'];
 // Every content page in both languages, including the contact form pair (owner, 2026-10-06).
 const paths = ['/', '/works', '/about', '/ai-integration', '/privacy', '/contact', ...slugs.map(slug => `/work/${slug}`),
   '/hu', '/hu/munkak', '/hu/rolam', '/hu/ai-tanacsadas-fejlesztes', '/hu/adatvedelem', '/hu/kapcsolat', ...slugs.map(slug => `/hu/munka/${slug}`),
