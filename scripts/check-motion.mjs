@@ -434,8 +434,8 @@ for (const page of ANIMATED_PAGES) {
   }
 }
 
-if (WORK_PAGES.length !== 7) {
-  fail(`expected 7 work pages, found ${WORK_PAGES.length}`);
+if (WORK_PAGES.length !== 8) {
+  fail(`expected 8 work pages, found ${WORK_PAGES.length}`);
 }
 
 if (failures) {

@@ -406,7 +406,7 @@ for (const page of ["index.html", "works.html"]) {
   } else {
     const rows = countTagsByClass(html, "div", "work-row");
     const summaries = countTagsByClass(html, "p", "work-card-summary");
-    if (rows !== 7 || summaries !== rows) fail(`${page}: all seven editorial rows need factual summaries`);
+    if (rows !== 8 || summaries !== rows) fail(`${page}: all eight editorial rows need factual summaries`);
   }
 }
 

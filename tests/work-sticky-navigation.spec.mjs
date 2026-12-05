@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const routes = ["/works", ...["benker", "bitpanda", "instructure", "kineticare", "onrobot", "raiffeisen", "sportsgambit"].map((slug) => `/work/${slug}`),
+const routes = ["/works", ...["benker", "bitpanda", "instructure", "kineticare", "onrobot", "raiffeisen", "sportsgambit", "tulok-wood-art"].map((slug) => `/work/${slug}`),
   // The Hungarian mirror uses the same navy reference bar.
   "/hu/munkak", "/hu/munka/instructure", "/hu/munka/kineticare"];
 

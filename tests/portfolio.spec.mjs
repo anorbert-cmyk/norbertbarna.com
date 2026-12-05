@@ -21,7 +21,7 @@ const COPY = {
 };
 const LANGS = ["en", "hu", "de"];
 const languageOf = (route) => LANGS.find((code) => code !== "en" && (route === `/${code}` || route.startsWith(`/${code}/`))) || "en";
-const SLUGS = ["raiffeisen", "instructure", "bitpanda", "benker", "sportsgambit", "kineticare", "onrobot"];
+const SLUGS = ["raiffeisen", "instructure", "bitpanda", "benker", "sportsgambit", "kineticare", "onrobot", "tulok-wood-art"];
 // Every published content page with its translations (whole-site language switch, 2026-10-06; German, 2026-10-21).
 const PAGE_GROUPS = [{ en: "/", hu: "/hu", de: "/de" }, { en: "/works", hu: "/hu/munkak", de: "/de/arbeiten" }, { en: "/about", hu: "/hu/rolam", de: "/de/ueber-mich" },
   { en: "/ai-integration", hu: "/hu/ai-tanacsadas-fejlesztes", de: "/de/ki-beratung-entwicklung" }, { en: "/web-development", hu: "/hu/webfejlesztes", de: "/de/webentwicklung" }, { en: "/mvp-development", hu: "/hu/mvp-fejlesztes", de: "/de/mvp-entwicklung" },
@@ -58,6 +58,7 @@ const contentRoutes = [
   "/work/onrobot",
   "/work/raiffeisen",
   "/work/sportsgambit",
+  "/work/tulok-wood-art",
 ];
 
 test.beforeEach(async ({ page }) => {
@@ -983,7 +984,7 @@ test("skip link and full-card project action work without hover", async ({ page 
   await expect(page).toHaveURL(/\/work\/raiffeisen$/);
 });
 
-const projectOrder = ["Raiffeisen", "Instructure", "Bitpanda", "Benker", "SportsGambit", "Kineticare", "OnRobot"];
+const projectOrder = ["Raiffeisen", "Instructure", "Bitpanda", "Benker", "SportsGambit", "Kineticare", "OnRobot", "Tulok Wood Art"];
 
 async function expectTextWithinWidth(locator, label) {
   await locator.scrollIntoViewIfNeeded();
@@ -1013,9 +1014,9 @@ for (const width of [320, 390, 1280]) {
     await expect(page.locator("main h1")).toHaveText(/Selected\s*work/);
     await expect(page.locator(".work-title")).toHaveText(projectOrder);
     const rows = page.locator(".work-row");
-    await expect(rows).toHaveCount(7);
+    await expect(rows).toHaveCount(8);
     const sources = [];
-    for (let index = 0; index < 7; index += 1) {
+    for (let index = 0; index < 8; index += 1) {
       const row = rows.nth(index);
       await row.scrollIntoViewIfNeeded();
       await expect(row.locator("a")).toHaveCount(1);
@@ -1023,7 +1024,7 @@ for (const width of [320, 390, 1280]) {
       await expect.poll(() => image.evaluate((node) => node.complete && node.naturalWidth > 0)).toBe(true);
       await expect(image).toHaveAttribute("alt", "");
       await expect(image).toHaveAttribute("aria-hidden", "true");
-      await expect(image).toHaveAttribute("src", new RegExp(`/geometry/${projectOrder[index].toLowerCase()}\\.960\\.webp$`));
+      await expect(image).toHaveAttribute("src", new RegExp(`/geometry/${projectOrder[index].toLowerCase().replaceAll(" ", "-")}\\.960\\.webp$`));
       sources.push(await image.getAttribute("src"));
       const layout = await row.evaluate((element) => {
         const row = element.getBoundingClientRect(), art = element.querySelector(".work-row-visual").getBoundingClientRect();
@@ -1044,7 +1045,7 @@ for (const width of [320, 390, 1280]) {
       await expectHeaderTextAA(page, row.locator(".work-title"), `${width} Works title ${index}`, { raster: true });
       await expectHeaderTextAA(page, row.locator(".work-card-summary"), `${width} Works summary ${index}`, { raster: true });
     }
-    expect(new Set(sources).size).toBe(7);
+    expect(new Set(sources).size).toBe(8);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
     const second = rows.nth(1).locator("a");
     await second.focus();

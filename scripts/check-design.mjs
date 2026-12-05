@@ -103,7 +103,7 @@ const titles = (html) =>
 
 const homeOrder = titles(home);
 const worksOrder = titles(works);
-const hiring = ["raiffeisen", "instructure", "bitpanda", "benker", "sportsgambit", "kineticare", "onrobot"];
+const hiring = ["raiffeisen", "instructure", "bitpanda", "benker", "sportsgambit", "kineticare", "onrobot", "tulok-wood-art"];
 
 const caseHero = (html) => html.match(/class="case-hero-shot"[^>]*>/)?.[0] || "";
 
@@ -287,7 +287,7 @@ if (!/Product VP/.test(llmsOpener) || /product design leader/i.test(llmsOpener))
 }
 if (/These aren.t mockups/i.test(works)) fail("/works still has the defensive manifesto");
 if (!works.includes("Hungarian product")) fail("Kineticare card must flag the Hungarian product");
-if ((works.match(/class="work-card-summary"/g) || []).length !== 7) fail("Every Works row needs its factual project summary");
+if ((works.match(/class="work-card-summary"/g) || []).length !== 8) fail("Every Works row needs its factual project summary");
 if (/Alexandra|1\.500,00 EUR|1,8→4\.8|\$52M/i.test(works)) {
   fail("FakePII: /works must not invent balances, names, or metrics");
 }
@@ -434,10 +434,10 @@ if (!(home.indexOf('id="works"') > home.indexOf("</header>") && home.indexOf('id
   fail("Selected work must follow the home opening before About");
 }
 // The selected 03/04 storyboard now also owns the complete /works index.
-if (!/class="works-index"/.test(works) || (works.match(/class="work-row"/g) || []).length !== 7 || /class="work-card"/.test(works)) {
-  fail("Works must use seven landscape editorial rows in the existing hiring order");
+if (!/class="works-index"/.test(works) || (works.match(/class="work-row"/g) || []).length !== 8 || /class="work-card"/.test(works)) {
+  fail("Works must use eight landscape editorial rows in the existing hiring order");
 }
-for (const [page, html, count] of [["index.html", home, 6], ["works.html", works, 7]]) {
+for (const [page, html, count] of [["index.html", home, 6], ["works.html", works, 8]]) {
   const thumbs = [...html.matchAll(/<img\b[^>]*class="work-row-thumb"[^>]*>/g)].map(m => m[0]);
   if (thumbs.length !== count) fail(`${page}: each project needs its own geometric artwork`);
   const sources = [];
@@ -445,8 +445,8 @@ for (const [page, html, count] of [["index.html", home, 6], ["works.html", works
     const src = thumb.match(/src="([^"]+)"/)?.[1] || "";
     sources.push(src);
     if (!/alt=""/.test(thumb) || !/aria-hidden="true"/.test(thumb)) fail(`${page}: project art is decorative, not fabricated product evidence`);
-    if (!/assets\/images\/geometry\/[a-z]+\.960\.webp$/.test(src) || !existsSync(join(ROOT, src))) fail(`${page}: missing dedicated geometric asset ${src}`);
-    const candidates = [...(thumb.match(/srcset="([^"]+)"/)?.[1] || "").matchAll(/(assets\/images\/geometry\/[a-z]+\.(480|960|1600)\.webp) (\d+)w/g)];
+    if (!/assets\/images\/geometry\/[a-z-]+\.960\.webp$/.test(src) || !existsSync(join(ROOT, src))) fail(`${page}: missing dedicated geometric asset ${src}`);
+    const candidates = [...(thumb.match(/srcset="([^"]+)"/)?.[1] || "").matchAll(/(assets\/images\/geometry\/[a-z-]+\.(480|960|1600)\.webp) (\d+)w/g)];
     if (candidates.length !== 3) fail(`${page}: geometric art needs all three responsive widths`);
     for (const [, path, width, descriptor] of candidates) {
       if (width !== descriptor || !existsSync(join(ROOT, path))) fail(`${page}: invalid artwork candidate ${path}`);

@@ -12,7 +12,7 @@ const canonicalPaths = [...readFileSync(resolve(root, "sitemap.xml"), "utf8").ma
   .map((match) => new URL(match[1]).pathname);
 // `/hu` and the writing list pages are directories served by explicit routes (design.md, Pages and routes).
 const htmlFor = (route) => resolve(root, route === "/" ? "index.html" : ["/hu", "/de", "/writing", "/hu/irasok", "/de/wissen"].includes(route) ? `${route.slice(1)}/index.html` : `${route.slice(1)}.html`);
-const slugs = ["raiffeisen", "instructure", "bitpanda", "benker", "sportsgambit", "kineticare", "onrobot"];
+const slugs = ["raiffeisen", "instructure", "bitpanda", "benker", "sportsgambit", "kineticare", "onrobot", "tulok-wood-art"];
 // English pages in hiring order, then the utility groups (English, Hungarian, German), the German entry page, then the Hungarian mirror and the German biography, then the generated writing pages.
 const expectedCanonicalPaths = ["/", "/works", ...slugs.map((slug) => `/work/${slug}`), "/about",
   "/ai-integration", "/web-development", "/mvp-development", "/hu/ai-tanacsadas-fejlesztes", "/hu/webfejlesztes", "/hu/mvp-fejlesztes", "/de/ki-beratung-entwicklung", "/de/webentwicklung", "/de/mvp-entwicklung",

@@ -623,6 +623,21 @@ main {
   object-fit: cover;
 }
 
+/* Content motion clip inside a case study (Tulok Wood Art): the frame keeps
+ * the source ratio before metadata arrives; the Pause control follows it. */
+.case-clip {
+  position: relative;
+  margin: 32px 0;
+}
+
+.case-clip video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 320 / 237;
+  height: auto;
+  border: 1px solid rgb(0 0 0 / 12%);
+}
+
 .summary .kineticare-video-caption {
   max-width: none;
   margin: 0;

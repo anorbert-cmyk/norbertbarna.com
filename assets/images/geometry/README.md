@@ -16,6 +16,7 @@ screenshots and factual content remain separate and unchanged.
 | Benker | Nested lilac and navy portals |
 | SportsGambit | Rising and falling zigzag ribbon |
 | Kineticare | Paired connected arches |
+| Tulok Wood Art | Interlocking dovetail joint of two folded beams |
 | OnRobot | Articulated cantilevered segments |
 
 The image-generation tool created each standalone image using the original

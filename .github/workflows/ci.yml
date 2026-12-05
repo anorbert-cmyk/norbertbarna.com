@@ -15,7 +15,7 @@ concurrency:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -43,6 +43,26 @@ jobs:
           test -z "$(git status --porcelain -- admin)"
       - name: Site invariants
         run: npm test
+
+  # The browser suite is about 34 minutes on one runner, half of it in
+  # portfolio.spec. It runs as ten shards side by side, split per test
+  # (--fully-parallel), each with one worker so timing-sensitive motion
+  # tests see the same load as before.
+  e2e:
+    name: e2e (${{ matrix.shard }}/10)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
       - name: Install Chromium
         run: |
           # The runner image ships a packages.microsoft.com apt source that
@@ -51,12 +71,12 @@ jobs:
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
           npx playwright install --with-deps chromium
       - name: Browser UX and accessibility
-        run: npm run test:e2e
+        run: npx playwright test --fully-parallel --shard=${{ matrix.shard }}/10
       - name: Save browser verification evidence
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: portfolio-browser-evidence
+          name: portfolio-browser-evidence-${{ matrix.shard }}
           path: |
             playwright-report/
             test-results/
