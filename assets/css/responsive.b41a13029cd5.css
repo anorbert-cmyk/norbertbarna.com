@@ -638,6 +638,16 @@ main {
   border: 1px solid rgb(0 0 0 / 12%);
 }
 
+/* The site film is landscape and runs the full content width, like the
+ * device photos around it. */
+.rich-text figure.case-clip-wide {
+  max-width: 100%;
+}
+
+.case-clip-wide video {
+  aspect-ratio: 16 / 9;
+}
+
 .summary .kineticare-video-caption {
   max-width: none;
   margin: 0;
