@@ -231,5 +231,17 @@ for (const entry of entries) {
   for (const node of page?.nodes || []) if (node.dateModified) check(day(entry.lastmod) >= day(node.dateModified), `${page.file}: sitemap lastmod predates known schema modification`);
 }
 check(readFileSync(join(root, "robots.txt"), "utf8").includes(`Sitemap: ${origin}/sitemap.xml`), "robots.txt must advertise the canonical sitemap");
+// Icons and manifest (fixing-metadata): iOS ignores an SVG touch icon, so every
+// page links the 180px PNG, and the one web manifest whose icons exist.
+const manifest = JSON.parse(readFileSync(join(root, "assets/icons/site.webmanifest"), "utf8"));
+check(manifest.name && manifest.start_url === "/" && Array.isArray(manifest.icons) && manifest.icons.length >= 2 &&
+  manifest.icons.every(icon => icon.type === "image/png" && existsSync(join(root, icon.src))), "site.webmanifest needs a name, start_url and existing PNG icons");
+check(existsSync(join(root, "assets/icons/apple-touch-icon.png")), "assets/icons/apple-touch-icon.png is missing");
+for (const file of [...files, ...NON_PAGES]) {
+  const links = tags(readFileSync(join(root, file), "utf8"), "link");
+  const touch = links.filter(link => link.rel === "apple-touch-icon"), manifests = links.filter(link => link.rel === "manifest");
+  check(touch.length === 1 && /(?:^|\/)assets\/icons\/apple-touch-icon\.png$/.test(touch[0].href), `${file}: needs exactly one PNG apple-touch-icon`);
+  check(manifests.length === 1 && /(?:^|\/)assets\/icons\/site\.webmanifest$/.test(manifests[0].href), `${file}: needs exactly one web manifest link`);
+}
 if (errors.length) { for (const error of errors) console.error(`FAIL: ${error}`); process.exit(1); }
 console.log(`OK: ${pages.length} pages have coherent canonical/schema identities, language pairs, content-backed fields, dates, sitemap entries and native fragments (static guard; not rich-result validation)`);

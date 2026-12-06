@@ -839,6 +839,16 @@ for (const name of readdirSync(join(ROOT, "assets/css"))) {
 }
 if (!/:root\s*\{[^}]*color-scheme:\s*light/.test(css)) fail("responsive.css: :root must declare color-scheme: light (the site is light only)");
 
+// Typography baseline (baseline-ui): headings balance, running text avoids a
+// one-word last line, counters use equal-width numerals. It lives in base.css
+// at zero specificity so every page layer can still override it.
+{
+  const base = readFileSync(join(ROOT, "assets/css/base.css"), "utf8");
+  if (!/:where\(h1, h2, h3, h4\)\s*\{\s*text-wrap:\s*balance/.test(base)) fail("base.css: TypeBaseline: headings must default to text-wrap: balance");
+  if (!/:where\(p, li, figcaption, blockquote\)\s*\{\s*text-wrap:\s*pretty/.test(base)) fail("base.css: TypeBaseline: running text must default to text-wrap: pretty");
+  if (!/:where\([^)]*\.work-row-number[^)]*\)\s*\{\s*font-variant-numeric:\s*tabular-nums/.test(base)) fail("base.css: TypeBaseline: counters must use tabular-nums");
+}
+
 if (failures) {
   console.error(`\n${failures} design.md check(s) failed`);
   process.exit(1);

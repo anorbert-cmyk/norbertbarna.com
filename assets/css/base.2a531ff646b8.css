@@ -657,3 +657,10 @@ label {
   html.no-motion::view-transition-old(*),
   html.no-motion::view-transition-new(*) { animation: none; }
 }
+
+/* Typography baseline (baseline-ui): headings balance their lines, running
+ * text avoids a one-word last line, and counters and year ranges use equal-width
+ * numerals. Zero specificity, so every page layer still overrides it. */
+:where(h1, h2, h3, h4) { text-wrap: balance; }
+:where(p, li, figcaption, blockquote) { text-wrap: pretty; }
+:where(.work-row-number, .awards-year, .ai-eyebrow, .ai-pieces-count) { font-variant-numeric: tabular-nums; }

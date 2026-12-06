@@ -747,6 +747,8 @@ try {
     ["/assets/images/og/writing/human-in-the-loop-ai.jpg", "cross-origin"],
     ["/assets/icons/68f923d010d274634c966a6e_favicon.png", "cross-origin"],
     ["/assets/icons/68f9237058b27cb0adfe0e4b_webclip.svg", "cross-origin"],
+    ["/assets/icons/apple-touch-icon.png", "cross-origin"],
+    ["/assets/icons/site.webmanifest", "cross-origin"],
     ["/favicon.ico", "cross-origin"],
     ["/robots.txt", "cross-origin"],
     ["/llms.txt", "cross-origin"],
