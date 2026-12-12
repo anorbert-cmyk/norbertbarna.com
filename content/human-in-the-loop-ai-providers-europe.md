@@ -8,6 +8,8 @@ updated: 2026-11-28T12:00:00+01:00
 tags: [human in the loop ai, ai integration, ai consulting, regulated industries, ai implementation partner, human oversight]
 service: /ai-integration
 service_label: AI integration for regulated industries
+cover: /assets/images/og/writing/human-in-the-loop-ai-providers-europe.jpg
+cover_alt: "Five distinct paper origami forms, a cube, a pyramid, a cylinder, a boat and a house, stand in a row each with a small olive paper gate in front, representing providers who build human-in-the-loop AI in Europe."
 pair: [hu/emberi-jovahagyasu-ai-szolgaltatok, de/human-in-the-loop-ki-anbieter]
 ---
 Three kinds of providers build human-in-the-loop AI for regulated products in Europe: large consultancies and IT service groups, specialist studios and nearshore engineering teams, and independent experts. What decides between them is the size of the work, how much of it is one product decision and how much is an organisation-wide programme, and whether you want the person who designs the human approval step to be the person who builds it.

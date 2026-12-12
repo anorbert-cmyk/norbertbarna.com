@@ -8,6 +8,8 @@ updated: 2026-11-28T12:00:00+01:00
 tags: [ki suche, ki suchmaschinen, ki zitate, answer engine optimization, sichtbarkeit in ki antworten, eigene messung]
 service: /de/ki-beratung-entwicklung
 service_label: KI-Beratung, Automatisierung und Entwicklung für Unternehmen
+cover: /assets/images/og/writing/ai-answer-engine-citations-study-2026.jpg
+cover_alt: "Eine dunkelgrüne Origami-Sprechblase aus Papier ist über dünne Papierstreifen mit vier kleinen gefalteten Papierdokumenten verbunden, eines davon olivfarben, als Sinnbild dafür, welche Quellen die KI-Suche zitiert."
 pair: [en/ai-answer-engine-citations-study-2026, hu/ai-valaszmotorok-forrasai-meres-2026]
 ---
 Wenn Käufer fragen, wer KI einführt, wer Human-in-the-Loop-KI baut oder wer eine Unternehmenswebsite erstellt, zitieren die Systeme der KI-Suche ein sehr breites Feld kleiner Seiten und sind sich bei fast keiner einig. In 180 Antworten von fünf KI-Suchmaschinen auf 36 Käuferfragen in Deutsch, Englisch und Ungarisch habe ich 1.598 Quellenangaben von 1.001 Domains gezählt, und 819 dieser Domains (81,8 %) kamen in nur einer Antwort vor. Eine Gruppe kehrt regelmäßig wieder: Verzeichnisse und Marktplätze, von denen 60 der 180 Antworten (33,3 %) mindestens eines zitieren.

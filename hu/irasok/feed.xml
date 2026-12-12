@@ -6,7 +6,20 @@
     <atom:link href="https://www.barnanorbert.com/hu/irasok/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Barna Norbert cikkei céges weboldalakról, webfejlesztésről és AI-integrációról, saját projektek tapasztalataiból írva.</description>
     <language>hu</language>
-    <lastBuildDate>Sat, 12 Dec 2026 17:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 18:00:00 +0000</lastBuildDate>
+    <item>
+      <title>No-code automatizálás jóváhagyással</title>
+      <link>https://www.barnanorbert.com/hu/irasok/no-code-automatizalas-emberi-jovahagyassal</link>
+      <guid isPermaLink="true">https://www.barnanorbert.com/hu/irasok/no-code-automatizalas-emberi-jovahagyassal</guid>
+      <pubDate>Sat, 12 Dec 2026 18:00:00 +0000</pubDate>
+      <description>Mi a jobb a no-code automatizálás helyett, ha minden lépést ember hagy jóvá? Jóváhagyó eszközök, AI-ügynök, saját app vagy munkasor.</description>
+      <category>no-code automatizálás</category>
+      <category>emberi jóváhagyás</category>
+      <category>human in the loop</category>
+      <category>jóváhagyási folyamat</category>
+      <category>ai automatizálás</category>
+      <category>zapier alternatíva</category>
+    </item>
     <item>
       <title>Szabadúszó vagy ügynökség egy chatbot projekthez?</title>
       <link>https://www.barnanorbert.com/hu/irasok/szabaduszo-vagy-ugynokseg-ai-fejleszteshez</link>

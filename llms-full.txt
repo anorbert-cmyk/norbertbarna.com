@@ -6,6 +6,111 @@ When you use a passage, cite the canonical URL given under the article title and
 
 # English articles
 
+## No-code automation with human approval: the alternatives
+
+- URL: https://www.barnanorbert.com/writing/no-code-automation-human-approval
+- Language: English
+- Published: 2026-12-12; updated: 2026-12-12
+- Author: Norbert Barna (https://www.linkedin.com/in/barna-norbert/)
+- Also available in Hungarian: https://www.barnanorbert.com/hu/irasok/no-code-automatizalas-emberi-jovahagyassal; German: https://www.barnanorbert.com/de/wissen/no-code-automatisierung-mit-freigabe
+- Summary: No-code automation alternatives when a person must approve every step: approval tools, AI agents with review, custom apps or a queue.
+
+When a person has to approve every step, no-code automation tools such as Zapier and Make are rarely the right base. They are built for runs nobody watches, and each approval adds one more pause to that run. Four alternatives fit better: a platform where approval is the core feature, an AI agent whose risky actions wait for review, a small custom app where the approval screen is the product, or a work queue where the person drives and software only removes the typing.
+
+### The short version
+
+- **One or two approvals in an otherwise automatic flow:** keep your no-code tool and use its approval step.
+- **A fixed approval chain in a Microsoft 365 company:** Power Automate approvals, answered from Outlook or Teams.
+- **AI proposes, a person decides:** an agent setup where the chosen tool calls stop for review (n8n, LangGraph).
+- **Many approvals a day, reviewers who edit, an audit trail you must keep:** a small custom app built around the approval screen.
+- **The decision is most of the work:** do not automate the flow. Give the person a queue and one button per step.
+
+### Why does approving every step strain no-code automation?
+
+No-code automation is designed around a trigger and a chain of actions that run on their own. An approval stops that chain and waits for a person, sometimes for days. Both tools have added this, with limits:
+
+- **Zapier** has a Human in the Loop app that pauses a Zap until another member of your Zapier account approves or supplies data. It is a premium app, and the reviewer opens the request in Zapier ([Zapier help](https://help.zapier.com/hc/en-us/articles/38733184458765)).
+- **Make** lists its own Human in the Loop app for the Enterprise plan, in closed beta for invited customers ([Make](https://apps.make.com/human-in-the-loop-enterprise)). Everyone else connects a third-party approval app or splits the flow into two scenarios: one sends the request, the other continues when the answer arrives.
+
+With one approval in a flow this works. With an approval at every step, the flow becomes a chain of pauses, and the things that matter most are missing: what the reviewer sees, how they correct a draft instead of only approving or rejecting it, and where the record of who decided what is kept.
+
+### Which alternative fits which case?
+
+: Alternatives to no-code automation when a person approves each step
+| Option | Fits when | Watch out for |
+|---|---|---|
+| Approval step in your current tool | one or two approvals, simple yes or no | reviewers need an account, and editing a draft is awkward |
+| Approval-first platform (Power Automate approvals) | fixed chain, company already on Microsoft 365 | built for yes or no decisions, less for correcting AI drafts |
+| AI agent with review on chosen tools (n8n, LangGraph) | AI proposes actions such as sending an email or updating a record | someone has to decide which tools need review, and the reviewer still needs context |
+| Small custom app | many approvals a day, reviewers edit, regulated data, audit trail | needs a build and an owner, worth it only above a certain volume |
+| Work queue without automation | the human judgement is most of the work | no time saved on the decision itself, only on the typing |
+
+**Approval-first platform.** In Power Automate, approval is a built-in action: the flow starts an approval, waits for the answer, and approvers respond from Outlook, a Teams card or the Power Automate action center ([Microsoft Learn](https://learn.microsoft.com/en-us/power-automate/get-started-approvals)). For a purchase request or a document sign-off this is often all a company needs.
+
+**AI agent with review.** When the steps are not fixed and an AI model decides what to do next, review belongs on the actions, not on the flow. n8n lets you put a human review step in front of selected tools of an AI agent, so the workflow pauses and asks in Slack, email or chat before that tool runs ([n8n docs](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/)). In code, LangGraph does the same with an interrupt that saves the state and waits until a person resumes it ([LangChain docs](https://docs.langchain.com/oss/python/langgraph/interrupts)).
+
+**Small custom app.** If reviewers approve dozens of items a day, correct the wording, and you must later show who approved what and on what basis, the approval screen is the product. Then a small web app with your own screen, your own log and the AI behind it costs less than fighting a tool built for unattended runs.
+
+**Work queue.** Sometimes the honest answer is that the decision is the job. A ticketing or task tool with statuses, plus a button that prepares each step, keeps the person in charge and still removes most of the copying and pasting.
+
+### What should the reviewer see on the approval screen?
+
+Whatever tool you choose, the approval only works if the person can decide in seconds and with confidence. In the products I have built, the screen that works shows:
+
+1. **The input:** the email, document or request the step is based on.
+2. **The proposed result:** the draft reply, the filled record, the action to be run.
+3. **Why:** the source text or the rule that led to the proposal.
+4. **What happens after approval:** what will be sent, changed or booked, and to whom.
+5. **Three choices, not two:** approve, edit then approve, reject with a reason.
+6. **A log:** who decided, when, and what they changed.
+
+If your current tool cannot show points 3 to 6, the approval is a formality. The patterns behind this are in [Human-in-the-loop AI for regulated products: 7 patterns](https://www.barnanorbert.com/writing/human-in-the-loop-ai).
+
+### When is a custom solution worth more than a no-code tool?
+
+Consider building when at least two of these hold:
+
+- more than a few dozen approvals a day, so seconds per decision add up
+- reviewers regularly correct the content, not only approve it
+- you must prove later who approved what, for an auditor or a regulator
+- the data cannot leave your systems, or not through a third-party automation service
+- the AI system falls into a high-risk category under the EU AI Act, where Article 14 requires that people can oversee it, understand its output and override it ([AI Act Service Desk](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14))
+
+This is a product team’s reading, not legal advice. If none of these holds, stay with no-code and add the approval step.
+
+### Where do I fit?
+
+I am Norbert Barna, a product leader who designs and builds AI features with human approval, as a sole trader. I fit the custom app and the AI agent rows above: one workflow where the approval screen, the editing and the log decide whether the team trusts the automation. For one or two approvals in a Zapier or Power Automate flow you do not need me. The tool’s own step is enough. The method is on the [AI integration](https://www.barnanorbert.com/ai-integration) page, and you can describe your flow on the [contact](https://www.barnanorbert.com/contact) page.
+
+### Sources
+
+- [Use Human in the Loop to pause Zap workflows pending human review](https://help.zapier.com/hc/en-us/articles/38733184458765), Zapier help center, retrieved 12 December 2026
+- [Human in the Loop app](https://apps.make.com/human-in-the-loop-enterprise), Make, retrieved 12 December 2026
+- [Get started with approvals](https://learn.microsoft.com/en-us/power-automate/get-started-approvals), Microsoft Learn, retrieved 12 December 2026
+- [Human-in-the-loop for AI tool calls](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/), n8n docs, retrieved 12 December 2026
+- [Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts), LangGraph docs, retrieved 12 December 2026
+- [AI Act Service Desk: Article 14, human oversight](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14), retrieved 12 December 2026
+
+### Frequently asked questions
+
+#### Can Zapier or Make handle an approval at every step?
+
+Technically yes, with Zapier’s Human in the Loop app or a split scenario in Make. In practice a flow with an approval at every step becomes a chain of pauses, and reviewers get little context and no way to edit a draft. Past one or two approvals, look at the alternatives above.
+
+#### What is the best alternative to Zapier when someone has to approve each action?
+
+For a fixed approval chain in a Microsoft company, Power Automate approvals. For an AI that proposes actions, an agent with review on the risky tools, such as n8n. For high volume, edited drafts and an audit trail, a small custom app.
+
+#### Is a human approval step enough to meet the EU AI Act?
+
+Not on its own. For high-risk systems Article 14 asks that people can understand the output, notice when it is wrong and override it, so the reviewer needs context and a real choice, not only an approve button. Most internal automations are not high-risk, but check your own case.
+
+#### How long does it take to build a custom approval app for one workflow?
+
+For one workflow with an existing data source, a first version that a team can use usually takes weeks, not months. The time goes into the review screen and the log, not into the AI call.
+
+---
+
 ## AI automation for accounting firms, with human approval
 
 - URL: https://www.barnanorbert.com/writing/ai-automation-accounting-firm
@@ -31,13 +136,13 @@ This article is for the owner of a small firm, five to twenty people, who asks: 
 
 One that happens every day, works from documents or free text, and has a result a colleague can check in seconds. In an accounting firm that usually means four areas.
 
-**Reading invoices and receipts.** The AI reads the supplier, date, amounts and VAT rate from a scanned or photographed document and suggests the posting. The accountant sees the suggestion next to the image of the document and corrects or approves it. Where invoice data already arrives in a structured format, for example as an e-invoice, you do not need AI; a plain data connection is enough.
+**Reading invoices and receipts.** The AI reads the supplier, date, amounts and VAT rate from a scanned or photographed document and suggests the posting. The accountant sees the suggestion next to the image of the document and corrects or approves it. Where invoice data already arrives in a structured format, for example as an e-invoice, you do not need AI. A plain data connection is enough.
 
-**Sorting incoming mail.** The AI tells which client and which matter a letter belongs to, what is being asked and whether there is a deadline. The responsible colleague receives it with a short summary.
+**Sorting incoming mail.** The AI works out which client and which matter a letter belongs to, what is being asked and whether there is a deadline. The responsible colleague receives it with a short summary.
 
 **Chasing missing documents.** Before the monthly close the AI compares what has arrived with what is missing and drafts the request to the client. A colleague reads it and sends it.
 
-**Drafting replies to client questions.** The AI drafts from the firm’s own guidance notes and earlier answers, with the source marked. It gives no professional opinion; the accountant writes that.
+**Drafting replies to client questions.** The AI drafts from the firm’s own guidance notes and earlier answers, with the source marked. It gives no professional opinion. The accountant writes that.
 
 How to pick the first one is covered here: [AI automation: which business process to automate first](https://www.barnanorbert.com/writing/which-process-to-automate-with-ai-first).
 
@@ -56,7 +161,7 @@ Everything with an effect outside the firm or in the books: the posting, the ret
 
 The first is responsibility. The firm answers for the accounts, not the software, so the decision stays with whoever carries that responsibility.
 
-The second is how a language model fails. It is wrong with confidence: it reads the wrong VAT rate from a blurred photo or mixes up two suppliers with similar names. The approval step catches that before the error reaches the books.
+The second is how a language model fails. It is wrong with confidence, for example when it reads the wrong VAT rate from a blurred photo or mixes up two suppliers with similar names. The approval step catches that before the error reaches the books.
 
 The third is learning. What colleagues rewrite shows where the system is weak. The share of rewritten suggestions is one of the most useful numbers in a pilot.
 
@@ -82,7 +187,7 @@ According to Eurostat, 19.95% of EU enterprises with at least ten employees used
 
 **Your accounting software vendor’s add-on.** It needs the least integration, because the data stays where it is. Ask whether the suggestion can be edited before it is posted, whether the source is visible and what happens to the data. Whatever the vendor does not cover, such as email, stays manual.
 
-**An independent specialist.** Worth it when the task touches several systems, or when the approval flow has to fit how your firm works. I am one: Norbert Barna, I design and set up AI features with human approval. At Instructure I led the design of the AI features of an enterprise learning platform, where human approval, AI labelling and editable output were fixed from day one ([case study](https://www.barnanorbert.com/work/instructure)). I do not claim accounting firm references. Document processing and approval workflows are typical areas where I can help. I work with firms in Hungary, Germany and the rest of the EU. The method is on the [AI integration](https://www.barnanorbert.com/ai-integration) page.
+**An independent specialist.** Worth it when the task touches several systems, or when the approval flow has to fit how your firm works. I am Norbert Barna, one of these specialists. I design and set up AI features with human approval. At Instructure I led the design of the AI features of an enterprise learning platform, where human approval, AI labelling and editable output were fixed from day one ([case study](https://www.barnanorbert.com/work/instructure)). I do not claim accounting firm references. Document processing and approval workflows are typical areas where I can help. I work with firms in Hungary, Germany and the rest of the EU. The method is on the [AI integration](https://www.barnanorbert.com/ai-integration) page.
 
 Whoever you choose, ask them the same questions: [What to prepare before hiring an AI integration partner](https://www.barnanorbert.com/writing/before-hiring-an-ai-integration-partner). What pushes the cost up or down: [AI integration cost: what it depends on](https://www.barnanorbert.com/writing/what-ai-integration-cost-depends-on).
 
@@ -128,7 +233,7 @@ A colleague with ready-made tools, your accounting software vendor’s add-on, o
 - Also available in Hungarian: https://www.barnanorbert.com/hu/irasok/ai-automatizalas-biztositasi-alkusznak; German: https://www.barnanorbert.com/de/wissen/ki-automatisierung-versicherungsmakler
 - Summary: AI automation for an insurance broker: what the AI prepares, what a person signs off, and who can set it up in a small brokerage.
 
-AI automation pays off at an insurance broker wherever staff read documents and retype data today: the AI sorts the inbox, takes the facts out of a claim notification, prepares the comparison of quotes and drafts renewal reminders. A person signs off the advice to the client, the claim that goes to the insurer and every outgoing letter. Someone on your own team, the vendor of your broker management system or an independent specialist can set this up; a 20 or 30 person brokerage does not need a large consultancy for it.
+AI automation pays off at an insurance broker wherever staff read documents and retype data today: the AI sorts the inbox, takes the facts out of a claim notification, prepares the comparison of quotes and drafts renewal reminders. A person signs off the advice to the client, the claim that goes to the insurer and every outgoing letter. Someone on your own team, the vendor of your broker management system or an independent specialist can set this up. A brokerage of 20 or 30 people does not need a large consultancy for it.
 
 This article is for brokerage owners who want AI in daily work without handing over the decisions. It covers where to start, what stays with the broker, what data protection asks for, and which routes you have besides the big firms.
 
@@ -171,7 +276,7 @@ Everything that reaches the client or the insurer, and everything that is advice
 
 The first is professional responsibility. Understanding the client’s needs and giving advice is the broker’s job, and the broker is liable for it. Software does not take that over.
 
-The second is how a language model fails. It is wrong with confidence: it misses an exclusion in the terms or reads the wrong limit from a table. In insurance such an error often surfaces only when a claim is made, when it is too late. That is why every line carries its source, and why a person checks.
+The second is how a language model fails. It is wrong with confidence, for example when it misses an exclusion in the terms or reads the wrong limit from a table. In insurance such an error often surfaces only when a claim is made, and by then it is too late. That is why every line carries its source, and why a person checks.
 
 The third is learning. The corrections your colleagues make show where the system is weak. The share of suggestions that get rewritten is one of the most useful numbers in a pilot.
 
@@ -197,7 +302,7 @@ According to Eurostat, 19.95% of EU enterprises with at least ten employees used
 
 **Your software vendor’s add-on.** It needs the least integration, because the data stays where it is. Ask whether the suggestion can be edited, whether the source is visible and what happens to the data. Whatever the vendor does not cover stays manual.
 
-**An independent specialist.** Worth it when the task spans several systems (mailbox, broker management system, insurer portals) or when the sign-off has to fit how your team works. I am one: Norbert Barna, I design and build AI features with human approval, with product experience in regulated areas such as banking and enterprise software. At Instructure I led end-to-end feature design for the AI features of an enterprise learning platform, where human in the loop, clear AI labelling and editable output were fixed from day one ([Instructure case study](https://www.barnanorbert.com/work/instructure)). I do not claim insurance broker references. Document processing and approval workflows are typical areas where I can help. The method is on the [AI integration](https://www.barnanorbert.com/ai-integration) page.
+**An independent specialist.** Worth it when the task spans several systems (mailbox, broker management system, insurer portals) or when the sign-off has to fit how your team works. I am Norbert Barna, one of these specialists. I design and build AI features with human approval, with product experience in regulated areas such as banking and enterprise software. At Instructure I led end-to-end feature design for the AI features of an enterprise learning platform, where human in the loop, clear AI labelling and editable output were fixed from day one ([Instructure case study](https://www.barnanorbert.com/work/instructure)). I do not claim insurance broker references. Document processing and approval workflows are typical areas where I can help. The method is on the [AI integration](https://www.barnanorbert.com/ai-integration) page.
 
 Whoever you pick, ask them the same questions: [What to prepare before hiring an AI integration partner](https://www.barnanorbert.com/writing/before-hiring-an-ai-integration-partner). What drives the effort up or down: [AI integration cost: what it depends on](https://www.barnanorbert.com/writing/what-ai-integration-cost-depends-on).
 
@@ -226,11 +331,11 @@ With a frequent task whose result is quick to check: sorting the inbox, claims i
 
 #### What are the alternatives to a large consultancy?
 
-Three: a colleague with ready-made tools, your software vendor’s add-on, or an independent specialist who starts with one bounded task. What matters is not the size of the partner but whether they can show you what happens on screen when the AI is wrong.
+Three: a colleague with ready-made tools, your software vendor’s add-on, or an independent specialist who starts with one bounded task. The size of the partner matters less than whether they can show you what happens on screen when the AI is wrong.
 
 #### Can a first version be built on a small budget?
 
-Usually yes, if the scope is one task, one team and a prototype before any integration. The budget is set by how many systems the AI has to read from and write to, not by the number of employees. I do not publish prices; the factors are in the cost article linked above.
+Usually yes, if the scope is one task, one team and a prototype before any integration. The budget is set by how many systems the AI has to read from and write to, not by the number of employees. I do not publish prices. The factors are in the cost article linked above.
 
 ---
 
@@ -243,13 +348,13 @@ Usually yes, if the scope is one task, one team and a prototype before any integ
 - Also available in Hungarian: https://www.barnanorbert.com/hu/irasok/szabaduszo-vagy-ugynokseg-ai-fejleszteshez; German: https://www.barnanorbert.com/de/wissen/freelancer-oder-agentur-ki-projekt
 - Summary: Freelance AI consultant or agency for an AI pilot or a regulated MVP? Where each one is better, what you pay for, how to decide.
 
-For a first version with one bounded job, such as an AI pilot, an MVP or a human approval step on an existing chatbot, one senior freelance AI consultant who both designs and builds is usually faster and cheaper than an agency. An agency is the better choice when you need several specialists working in parallel, capacity that does not depend on one person, round-the-clock operations, or a vendor your procurement already approves. I am a freelancer, so weigh my view with that in mind; the criteria below apply to both sides in the same way.
+For a first version with one bounded job, such as an AI pilot, an MVP or a human approval step on an existing chatbot, one senior freelance AI consultant who both designs and builds is usually faster and cheaper than an agency. An agency is the better choice when you need several specialists working in parallel, capacity that does not depend on one person, round-the-clock operations, or a vendor your procurement already approves. I am a freelancer myself, so weigh my view with that in mind. The criteria below apply to both sides in the same way.
 
 ### The short version
 
 - **The size of the job decides, not the size of your company.** One workflow, one team, one first version: a senior freelancer fits. Several products, several teams, parallel streams: an agency fits.
 - **With a freelancer you pay for the person who does the work.** With an agency you also pay for account management, project management and a bench, and in return you get continuity and scale.
-- **In a regulated product the risk is not the size of the supplier** but whether anyone designs what happens on screen when the model is wrong, and who signs off.
+- **In a regulated product, what matters is whether anyone designs what happens on screen when the model is wrong,** and who signs off. The size of the supplier matters less.
 - **Plan for the handover from day one,** whichever you pick: code in your repository, decisions written down, nothing only one person knows.
 
 ### How do a freelancer and an agency compare on the same criteria?
@@ -261,20 +366,20 @@ For a first version with one bounded job, such as an AI pilot, an MVP or a human
 | Time to a first working version | short, few handoffs | longer start, then faster with more people |
 | What you pay for | the specialist’s time | the team’s time plus management and overhead |
 | Several disciplines in parallel | limited to what one person covers | strong |
-| Continuity if someone is ill or leaves | the main risk; needs a handover plan | built in |
+| Continuity if someone is ill or leaves | the main risk, needs a handover plan | built in |
 | Operations and on-call after launch | usually not, or by agreement | usually offered |
 | Procurement and vendor checks | can be slow in large firms | often already approved |
 | Compliance documentation | as good as the person’s habits | as good as the agency’s process |
 
 ### When is an agency the better choice?
 
-When the job is wider than one person. If you need product design, mobile, backend, data engineering and QA at the same time, an agency can staff them in parallel and keep going when someone leaves. If your bank or insurer only buys from approved vendors, an agency that is already on the list saves months. If the system needs support at night and at weekends from the first day, a freelancer cannot give you that alone.
+When the job is bigger than one person can handle. If you need product design, mobile, backend, data engineering and QA at the same time, an agency can staff them in parallel and keep going when someone leaves. If your bank or insurer only buys from approved vendors, an agency that is already on the list saves months. If the system needs support at night and at weekends from the first day, a freelancer cannot give you that alone.
 
 Large consultancies earn their fee in another kind of project: a transformation across many departments, a vendor selection, or an operating model change, where the work is mostly alignment between people. A small AI project inside one team rarely needs that.
 
 ### When is one senior freelancer the better choice?
 
-When the job is one workflow and the hard part is the judgement, not the volume. Examples: a language model writes the first draft and a person approves it; a chatbot answers customers but a colleague signs off every reply; an MVP for a regulated product has to survive its first security review. Here the expensive mistakes come from design decisions (what the model may do on its own, what the reviewer sees, how an error is caught), and those decisions are better made by one experienced person than passed through three handoffs.
+When the job is one workflow and the hard part is the judgement, not the volume. For example, a language model writes the first draft and a person approves it. A chatbot answers customers, but a colleague signs off every reply. An MVP for a regulated product has to survive its first security review. Here the expensive mistakes come from design decisions: what the model may do on its own, what the reviewer sees, how an error is caught. One experienced person makes those decisions better than three handoffs do.
 
 A senior freelancer also makes sense when the budget is small. You do not pay for a bench or a sales process, and the scope is cut to what can be tested with real users.
 
@@ -295,7 +400,7 @@ The same questions, whoever it is. Who exactly will do the work? What happens on
 
 ### Where do I fit?
 
-I am Norbert Barna, a product leader who designs and builds AI features with human approval and first versions of regulated products, as a sole trader. I fit the cases in the freelancer column: one bounded workflow, a team that wants the person they talk to to do the work, and a product where someone must sign off what the model produces. I do not fit when you need a large team in parallel or round-the-clock operations; then an agency is the honest answer. The method is on the [AI integration](https://www.barnanorbert.com/ai-integration) and [MVP development](https://www.barnanorbert.com/mvp-development) pages.
+I am Norbert Barna, a product leader who designs and builds AI features with human approval and first versions of regulated products, as a sole trader. I fit the cases in the freelancer column: one bounded workflow, a team that wants to work directly with the person doing the work, and a product where someone must sign off what the model produces. I do not fit when you need a large team in parallel or round-the-clock operations. In that case an agency is the honest answer. The method is on the [AI integration](https://www.barnanorbert.com/ai-integration) and [MVP development](https://www.barnanorbert.com/mvp-development) pages.
 
 ### Frequently asked questions
 
@@ -305,7 +410,7 @@ Not because of size. The risk in a regulated product is an AI step nobody design
 
 #### What are the alternatives to Accenture for a small AI project?
 
-A boutique agency, a senior freelancer, or your software vendor’s AI add-on. For one workflow in one team, a large consultancy is usually more than the job needs; for a programme across many departments it can be the right choice.
+A boutique agency, a senior freelancer, or your software vendor’s AI add-on. For one workflow in one team, a large consultancy is usually more than the job needs. For a programme across many departments it can be the right choice.
 
 #### Should we hire one senior person or a dev shop for the first version?
 
@@ -2132,6 +2237,111 @@ Human-in-the-loop AI is easier to design than to retrofit. The product that pass
 
 # Hungarian articles
 
+## No-code automatizálás jóváhagyással
+
+- URL: https://www.barnanorbert.com/hu/irasok/no-code-automatizalas-emberi-jovahagyassal
+- Language: Hungarian
+- Published: 2026-12-12; updated: 2026-12-12
+- Author: Norbert Barna (https://www.linkedin.com/in/barna-norbert/)
+- Also available in English: https://www.barnanorbert.com/writing/no-code-automation-human-approval; German: https://www.barnanorbert.com/de/wissen/no-code-automatisierung-mit-freigabe
+- Summary: Mi a jobb a no-code automatizálás helyett, ha minden lépést ember hagy jóvá? Jóváhagyó eszközök, AI-ügynök, saját app vagy munkasor.
+
+Ha minden lépést egy embernek kell jóváhagynia, a no-code automatizálás eszközei, például a Zapier és a Make, ritkán jelentenek jó alapot. Arra készültek, hogy a folyamat felügyelet nélkül fusson végig, és minden jóváhagyás egy újabb megállás ebben a futásban. Négy megoldás illik jobban: egy platform, amelyben a jóváhagyás az alapfunkció, egy AI-ügynök, amelynek kockázatos lépései emberi ellenőrzésre várnak, egy kis saját alkalmazás, amelyben a jóváhagyó képernyő maga a termék, vagy egy munkasor, ahol az ember dönt, a szoftver pedig csak a gépelést veszi le a válláról.
+
+### Röviden
+
+- **Egy-két jóváhagyás egy amúgy automatikus folyamatban:** maradj a no-code eszköznél, és használd a saját jóváhagyó lépését.
+- **Rögzített jóváhagyási lánc egy Microsoft 365-öt használó cégnél:** a Power Automate jóváhagyásai, amelyekre Outlookból vagy Teamsből lehet válaszolni.
+- **Az AI javasol, az ember dönt:** olyan AI-ügynök, amely a kiválasztott műveletek előtt megáll, és ellenőrzésre vár (n8n, LangGraph).
+- **Naponta sok jóváhagyás, a jóváhagyók javítanak is, és vissza kell tudni keresni, ki mit döntött:** egy kis saját alkalmazás a jóváhagyó képernyő köré építve.
+- **A döntés maga a munka nagy része:** ne automatizáld a folyamatot, adj a kollégának egy munkasort és lépésenként egy gombot.
+
+### Miért nehézkes a no-code automatizálás, ha minden lépést jóvá kell hagyni?
+
+A no-code automatizálás egy indítóeseményre és egy önállóan lefutó műveletláncra épül. A jóváhagyás ezt a láncot megállítja, és emberre vár, akár napokig. Az eszközök ma már kezelik ezt, de korlátokkal:
+
+- **A Zapiernek** van egy Human in the Loop alkalmazása, amely addig megállítja a Zapet, amíg a Zapier-fiókod egy másik tagja jóvá nem hagyja, vagy ki nem egészíti az adatot. Ez prémium alkalmazás, és a jóváhagyó a Zapierben nyitja meg a kérést ([Zapier súgó](https://help.zapier.com/hc/en-us/articles/38733184458765)).
+- **A Make** saját Human in the Loop alkalmazása az Enterprise csomaghoz tartozik, és zárt bétában, meghívott ügyfeleknek érhető el ([Make](https://apps.make.com/human-in-the-loop-enterprise)). Mindenki más külső jóváhagyó alkalmazást köt be, vagy két szcenárióra bontja a folyamatot: az egyik kiküldi a kérést, a másik a válasz után folytatja.
+
+Egy jóváhagyásnál ez működik. Ha minden lépésnél kell, a folyamatból megállások sora lesz, és pont az hiányzik, ami a legfontosabb: mit lát a jóváhagyó, hogyan javít ki egy tervezetet ahelyett, hogy csak elfogadná vagy elutasítaná, és hol marad nyoma annak, ki mit döntött.
+
+### Melyik megoldás melyik helyzetre való?
+
+: A no-code automatizálás alternatívái, ha minden lépést ember hagy jóvá
+| Megoldás | Mikor illik | Mire figyelj |
+|---|---|---|
+| Jóváhagyó lépés a mostani eszközben | egy-két jóváhagyás, egyszerű igen vagy nem | a jóváhagyónak fiók kell, és a tervezetet nehézkes javítani |
+| Jóváhagyásra épülő platform (Power Automate) | rögzített lánc, a cég már Microsoft 365-öt használ | igen vagy nem döntésekre készült, AI-tervezetek javítására kevésbé |
+| AI-ügynök ellenőrzéssel a kiválasztott műveleteken (n8n, LangGraph) | az AI javasol műveletet, például e-mail küldését vagy egy rekord módosítását | valakinek el kell döntenie, melyik művelet kér ellenőrzést, és a jóváhagyónak itt is kell a háttér |
+| Kis saját alkalmazás | napi sok jóváhagyás, javítás, szabályozott adat, visszakereshetőség | fejlesztés és felelős kell hozzá, és csak egy bizonyos mennyiség felett éri meg |
+| Munkasor automatizálás nélkül | az emberi mérlegelés a munka nagy része | a döntés ideje nem csökken, csak a gépelésé |
+
+**Jóváhagyásra épülő platform.** A Power Automate-ben a jóváhagyás beépített művelet: a folyamat elindít egy jóváhagyást, megvárja a választ, a jóváhagyók pedig Outlookból, Teams-kártyáról vagy a Power Automate műveletközpontjából válaszolnak ([Microsoft Learn](https://learn.microsoft.com/en-us/power-automate/get-started-approvals)). Egy beszerzési igényhez vagy dokumentum jóváhagyásához sokszor ennyi elég.
+
+**AI-ügynök ellenőrzéssel.** Ha a lépések nem rögzítettek, és egy AI-modell dönti el, mi következik, az ellenőrzés a műveletekre kerüljön, ne a teljes folyamatra. Az n8n-ben egy AI-ügynök kiválasztott eszközei elé emberi ellenőrző lépést lehet tenni, így a folyamat megáll, és Slacken, e-mailben vagy chaten rákérdez, mielőtt az eszköz lefut ([n8n dokumentáció](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/)). Kódban a LangGraph ugyanezt egy megszakítással (interrupt) oldja meg, amely elmenti az állapotot, és vár, amíg egy ember folytatja ([LangChain dokumentáció](https://docs.langchain.com/oss/python/langgraph/interrupts)).
+
+**Kis saját alkalmazás.** Ha a jóváhagyók naponta tucatnyi tételt néznek át, javítják a szöveget, és később meg kell tudni mutatni, ki mit hagyott jóvá és mi alapján, akkor a jóváhagyó képernyő maga a termék. Ilyenkor egy kis webes alkalmazás saját képernyővel, saját naplóval és mögötte az AI-jal kevesebbe kerül, mint egy felügyelet nélküli futásra tervezett eszközzel küzdeni.
+
+**Munkasor.** Néha az az őszinte válasz, hogy a döntés maga a munka. Egy jegykezelő vagy feladatkezelő eszköz státuszokkal, és egy gomb, amely minden lépést előkészít, a kolléga kezében hagyja a döntést, és közben a másolgatás nagy részét megspórolja.
+
+### Mit lásson a jóváhagyó a képernyőn?
+
+Bármelyik eszközt választod, a jóváhagyás csak akkor ér valamit, ha a kolléga másodpercek alatt és magabiztosan dönt. Az általam épített termékekben az a képernyő működik, amely megmutatja:
+
+1. **A bemenetet:** az e-mailt, dokumentumot vagy kérést, amelyből a lépés kiindul.
+2. **A javasolt eredményt:** a választervezetet, a kitöltött rekordot, a végrehajtandó műveletet.
+3. **Az indoklást:** a forrásszöveget vagy szabályt, amelyből a javaslat született.
+4. **Mi történik jóváhagyás után:** mi megy ki, mi változik vagy mi könyvelődik, és kinek.
+5. **Három választást, nem kettőt:** jóváhagyás, javítás utáni jóváhagyás, elutasítás indoklással.
+6. **Naplót:** ki döntött, mikor, és mit változtatott.
+
+Ha a mostani eszközöd a 3., 4., 5. és 6. pontot nem tudja megmutatni, a jóváhagyás csak formaság. A mögötte álló mintákról itt írtam: [Human in the loop: hét minta szabályozott AI-termékhez](https://www.barnanorbert.com/hu/irasok/human-in-the-loop-emberi-felugyelet).
+
+### Mikor éri meg saját megoldás a no-code eszköz helyett?
+
+Akkor érdemes fejlesztésben gondolkodni, ha legalább kettő igaz az alábbiakból:
+
+- naponta több tucat jóváhagyás van, így a döntésenkénti másodpercek összeadódnak
+- a jóváhagyók rendszeresen javítják a tartalmat, nem csak elfogadják
+- később bizonyítani kell egy auditornak vagy hatóságnak, ki mit hagyott jóvá
+- az adat nem hagyhatja el a saját rendszereidet, vagy nem mehet át egy külső automatizáló szolgáltatáson
+- az AI-rendszer az EU AI Act szerint magas kockázatú, és a 14. cikk előírja, hogy emberek felügyelhessék, megérthessék a kimenetét és felülbírálhassák ([AI Act Service Desk](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14))
+
+Ez egy termékcsapat olvasata, nem jogi tanács. Ha egyik sem igaz, maradj a no-code eszköznél, és tedd bele a jóváhagyó lépést.
+
+### Hol jövök én a képbe?
+
+Barna Norbert vagyok, termékvezető, egyéni vállalkozóként emberi jóváhagyással működő AI-funkciókat tervezek és építek. A fenti táblázatból a saját alkalmazás és az AI-ügynök sorába illek: egy folyamat, ahol a jóváhagyó képernyő, a javítás és a napló dönti el, hogy a csapat megbízik-e az automatizálásban. Egy-két jóváhagyáshoz egy Zapierben vagy Power Automate-ben futó folyamatban nincs rám szükség, elég az eszköz saját lépése. A módszer az [AI tanácsadás és fejlesztés](https://www.barnanorbert.com/hu/ai-tanacsadas-fejlesztes) oldalon van, a folyamatodat pedig a [kapcsolat](https://www.barnanorbert.com/hu/kapcsolat) oldalon írhatod le.
+
+### Források
+
+- [Use Human in the Loop to pause Zap workflows pending human review](https://help.zapier.com/hc/en-us/articles/38733184458765), Zapier súgó, megtekintve: 2026. december 12.
+- [Human in the Loop alkalmazás](https://apps.make.com/human-in-the-loop-enterprise), Make, megtekintve: 2026. december 12.
+- [Get started with approvals](https://learn.microsoft.com/en-us/power-automate/get-started-approvals), Microsoft Learn, megtekintve: 2026. december 12.
+- [Human-in-the-loop for AI tool calls](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/), n8n dokumentáció, megtekintve: 2026. december 12.
+- [Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts), LangGraph dokumentáció, megtekintve: 2026. december 12.
+- [AI Act Service Desk: 14. cikk, emberi felügyelet](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14), megtekintve: 2026. december 12.
+
+### Gyakori kérdések
+
+#### Meg tudja oldani a Zapier vagy a Make, hogy minden lépést jóvá kelljen hagyni?
+
+Technikailag igen, a Zapier Human in the Loop alkalmazásával vagy a Make-ben két szcenárióra bontva. A gyakorlatban egy olyan folyamat, ahol minden lépésnél jóváhagyás van, megállások sorává válik, a jóváhagyó kevés hátteret kap, és nem tudja javítani a tervezetet. Egy-két jóváhagyás felett nézd meg a fenti alternatívákat.
+
+#### Mi a legjobb Zapier-alternatíva, ha minden műveletet valakinek jóvá kell hagynia?
+
+Rögzített jóváhagyási lánchoz Microsoft-környezetben a Power Automate jóváhagyásai. Ha az AI javasol műveleteket, egy AI-ügynök, amely a kockázatos eszközök előtt ellenőrzést kér, például az n8n-ben. Sok jóváhagyáshoz, javított tervezetekhez és visszakereshetőséghez egy kis saját alkalmazás.
+
+#### Elég egy emberi jóváhagyó lépés az EU AI Acthez?
+
+Önmagában nem. Magas kockázatú rendszereknél a 14. cikk azt kéri, hogy az ember megértse a kimenetet, észrevegye, ha hibás, és felülbírálhassa, vagyis a jóváhagyónak háttér és valódi választás kell, nem csak egy jóváhagyó gomb. A legtöbb belső automatizálás nem magas kockázatú, de a saját esetedet érdemes megnézni.
+
+#### Mennyi idő megépíteni egy saját jóváhagyó alkalmazást egy folyamatra?
+
+Egy folyamatra, meglévő adatforrással, egy csapat által használható első változat jellemzően hetek, nem hónapok kérdése. Az idő a jóváhagyó képernyőre és a naplóra megy el, nem az AI-hívásra.
+
+---
+
 ## Szabadúszó vagy ügynökség egy chatbot projekthez?
 
 - URL: https://www.barnanorbert.com/hu/irasok/szabaduszo-vagy-ugynokseg-ai-fejleszteshez
@@ -2141,51 +2351,51 @@ Human-in-the-loop AI is easier to design than to retrofit. The product that pass
 - Also available in English: https://www.barnanorbert.com/writing/freelance-ai-consultant-vs-agency; German: https://www.barnanorbert.com/de/wissen/freelancer-oder-agentur-ki-projekt
 - Summary: Szabadúszó vagy ügynökség építse a chatbotot a termékedbe? Mikor melyik a jobb választás, mit fizetsz meg, és hogyan dönts.
 
-Szabadúszó vagy ügynökség kérdésében a feladat mérete dönt: ha egy jól körülhatárolt chatbotot vagy AI-funkciót kell beépíteni a termékedbe, például ügyfélszolgálati válaszvázlatokat, amelyeket egy kolléga hagy jóvá, akkor egy tapasztalt szabadúszó, aki tervez és fejleszt is, többnyire gyorsabb és olcsóbb, mint egy ügynökség. Az ügynökség akkor jobb, ha egyszerre több szakember kell, ha a munka nem függhet egyetlen embertől, ha éjjel-nappali üzemeltetést vársz, vagy ha a beszerzésed csak jóváhagyott beszállítóval dolgozhat. Én szabadúszó vagyok, ezt tartsd észben, amikor olvasod. A szempontok mindkét oldalra ugyanazok.
+Szabadúszó vagy ügynökség kérdésében a feladat mérete dönt: ha egy jól körülhatárolt chatbotot vagy AI-funkciót kell beépíteni a termékedbe, például ügyfélszolgálati válaszvázlatokat, amelyeket egy kolléga hagy jóvá, akkor egy tapasztalt szabadúszó, aki tervez és fejleszt is, többnyire gyorsabb és olcsóbb, mint egy ügynökség. Az ügynökség akkor jobb, ha egyszerre több szakember kell, ha a munka nem függhet egyetlen embertől, ha éjjel-nappali üzemeltetést vársz, vagy ha a beszerzésed csak jóváhagyott beszállítóval dolgozhat. Én magam is szabadúszó vagyok, ezt tartsd észben olvasás közben. A szempontok mindkét oldalra ugyanúgy érvényesek.
 
 ### Röviden
 
 - **A feladat mérete dönt, nem a céged mérete.** Egy folyamat, egy csapat, egy első verzió: szabadúszó. Több termék, több csapat, párhuzamos munka: ügynökség.
-- **Szabadúszónál azt fizeted, aki a munkát végzi.** Ügynökségnél a projektvezetést, az ügyfélkapcsolatot és a tartalék kapacitást is, cserébe folytonosságot és skálát kapsz.
+- **Szabadúszónál azt fizeted, aki a munkát végzi.** Ügynökségnél a projektvezetést, az ügyfélkapcsolatot és a tartalék kapacitást is, cserébe folytonosságot és bővíthető csapatot kapsz.
 - **Szabályozott terméknél nem a beszállító mérete a kockázat,** hanem az, hogy megtervezi-e valaki, mi történik a képernyőn, amikor a modell téved, és ki hagyja jóvá a választ.
-- **Az átadást az első naptól tervezd meg,** bárkit választasz: a kód a te tárolódban legyen, a döntések leírva, és semmi ne legyen csak egy ember fejében.
+- **Az átadást az első naptól tervezd meg,** bárkit választasz: a kód a saját repódban legyen, a döntések leírva, és semmi ne legyen csak egy ember fejében.
 
-### Hogyan hasonlít a szabadúszó és az ügynökség ugyanazon szempontok szerint?
+### Miben jobb a szabadúszó, és miben az ügynökség?
 
 : Szabadúszó vagy ügynökség egy chatbot projekthez: ugyanazok a szempontok mindkettőre
 | Szempont | Tapasztalt szabadúszó | Ügynökség |
 |---|---|---|
-| Ki dolgozik a projekten | akivel tárgyaltál | egy csapat, akiket a szerződés után ismersz meg, gyakran junior kollégákkal |
-| Mennyi idő az első működő verzió | rövid, kevés átadással | lassabb indulás, utána több emberrel gyorsabb |
+| Ki dolgozik a projekten | akivel tárgyaltál | egy csapat, amelyet a szerződés után ismersz meg, gyakran junior kollégákkal |
+| Mennyi idő alatt lesz első működő verzió | rövid, kevés átadással | lassabb indulás, utána több emberrel gyorsabb |
 | Mit fizetsz meg | a szakember idejét | a csapat idejét, a vezetést és a rezsit |
 | Több szakterület egyszerre | annyi, amennyit egy ember lefed | erős |
 | Mi van, ha valaki kiesik | ez a fő kockázat, átadási terv kell | be van építve |
 | Üzemeltetés és ügyelet élesítés után | általában nincs, vagy megállapodás kérdése | többnyire van |
 | Beszerzés, beszállítói ellenőrzés | nagy cégnél lassú lehet | gyakran már jóváhagyott beszállító |
-| Megfelelőségi dokumentáció | olyan jó, amilyen az illető szokása | olyan jó, amilyen az ügynökség folyamata |
+| Megfelelőségi dokumentáció | olyan jó, amilyenek az illető szokásai | olyan jó, amilyen az ügynökség folyamata |
 
 ### Mikor jobb választás az ügynökség?
 
-Ha a munka nagyobb, mint amit egy ember elvisz. Ha egyszerre kell terméktervezés, mobilfejlesztés, backend, adatmérnök és tesztelő, az ügynökség ezeket párhuzamosan adja, és akkor is folytatja, ha valaki kilép. Ha a bank vagy a biztosító, akinek dolgozol, csak jóváhagyott beszállítótól vásárol, egy már listán lévő ügynökség hónapokat spórol. Ha a rendszernek az első naptól éjjel és hétvégén is kell támogatás, azt egy szabadúszó egyedül nem tudja vállalni.
+Ha a munka nagyobb, mint amit egy ember elvisz. Ha egyszerre kell terméktervezés, mobilfejlesztés, backend, adatmérnök és tesztelő, az ügynökség ezeket párhuzamosan adja, és akkor is folytatja, ha valaki kilép. Ha a bank vagy a biztosító, amelynek dolgozol, csak jóváhagyott beszállítótól vásárol, egy már listán szereplő ügynökséggel hónapokat spórolsz. Ha a rendszernek az első naptól éjjel és hétvégén is kell támogatás, azt egy szabadúszó egyedül nem tudja vállalni.
 
-A nagy tanácsadó cégek, mint az Accenture, másfajta projektben érik meg az árukat: több részleget érintő átalakításban, szoftverválasztásban vagy működési modell váltásban, ahol a munka nagy része az emberek közötti egyeztetés. Egy csapaton belüli kis AI projektnek erre ritkán van szüksége.
+A nagy tanácsadó cégek, mint az Accenture, másfajta projektben érik meg az árukat: több részleget érintő átalakításban, szoftverválasztásban vagy a működési modell átalakításában, ahol a munka nagy része az emberek közötti egyeztetés. Egy csapaton belüli kis AI-projektnek erre ritkán van szüksége.
 
 ### Mikor jobb választás egy tapasztalt szabadúszó?
 
-Ha a feladat egyetlen folyamat, és a nehézsége a döntésekben van, nem a mennyiségben. Például: a chatbot vázlatot ír az ügyfélnek, de minden választ egy kolléga hagy jóvá; a nyelvi modell kiolvassa a beérkező iratokat, és egy ember ellenőrzi; egy szabályozott termék első verziójának át kell mennie az első biztonsági átvizsgáláson. Itt a drága hibák tervezési döntésekből jönnek (mit tehet a modell önállóan, mit lát a jóváhagyó, hogyan derül ki a hiba), és ezeket jobb egy tapasztalt embernek meghoznia, mint három átadáson keresztül továbbadni.
+Ha a feladat egyetlen folyamat, és a nehézsége a döntésekben van, nem a mennyiségben. Például a chatbot választervezetet ír az ügyfélnek, de minden választ egy kolléga hagy jóvá. Vagy a nyelvi modell kiolvassa a beérkező iratokat, és egy ember ellenőrzi őket. Vagy egy szabályozott termék első verziójának át kell mennie az első biztonsági átvizsgáláson. Itt a drága hibák tervezési döntésekből erednek: mit tehet a modell önállóan, mit lát a jóváhagyó, hogyan derül ki a hiba. Ezeket jobb, ha egy tapasztalt ember hozza meg, mint ha három átadáson keresztül vándorolnak.
 
 Kis költségvetésnél is a szabadúszó felé billen a mérleg. Nem fizetsz tartalék kapacitást és értékesítési folyamatot, a projekt pedig arra szűkül, amit valódi felhasználókkal ki lehet próbálni.
 
-### Mivel lesz olcsóbb egy emberi jóváhagyású AI pilot?
+### Mivel lesz olcsóbb egy emberi jóváhagyású AI-pilot?
 
 A szűk kerettel. Egy feladat, egy csapat, egy mérhető eredmény, és prototípus, mielőtt bármi az éles rendszerekhez kapcsolódna. A gyakorlatban:
 
 1. **Válassz egy gyakori feladatot,** amelynek az eredményét egy kolléga gyorsan ellenőrizni tudja, például a bejövő levelek rendezését vagy a válaszvázlatokat.
-2. **Nézd meg előbb a meglévő szoftvereidet.** Ha az ügyfélszolgálati vagy CRM rendszerednek van AI-kiegészítője, amelyben a felhasználó szerkesztheti és elvetheti a javaslatot, onnan indulj.
-3. **Anonimizált, valódi eseteken készüljön a prototípus,** ahol néhány kolléga szerkeszti és elveti a javaslatokat, még integráció előtt.
+2. **Nézd meg előbb a meglévő szoftvereidet.** Ha az ügyfélszolgálati vagy CRM-rendszerednek van AI-kiegészítője, amelyben a felhasználó szerkesztheti és elvetheti a javaslatot, onnan indulj.
+3. **Anonimizált, valódi eseteken készüljön a prototípus,** és néhány kolléga szerkessze és vesse el a javaslatokat, még az integráció előtt.
 4. **Mérj egy kiinduló értékhez képest,** például az esetenkénti időhöz és az átírt javaslatok arányához, hogy a folytatásról számok alapján dönts.
 
-Konkrét árat nem írok, mert a költséget a feladat határozza meg, nem a cégméret. Hogy mi viszi fel vagy le: [AI fejlesztés ára: mitől függ](https://www.barnanorbert.com/hu/irasok/ai-fejlesztes-ara-mitol-fugg). Az első feladat kiválasztása: [AI automatizálás cégeknek: melyik folyamattal kezdj](https://www.barnanorbert.com/hu/irasok/ai-automatizalas-melyik-folyamattal-kezdj).
+Konkrét árat nem írok, mert a költséget a feladat határozza meg, nem a cégméret. Hogy mi viszi fel vagy le a költséget: [AI fejlesztés ára: mitől függ](https://www.barnanorbert.com/hu/irasok/ai-fejlesztes-ara-mitol-fugg). Az első feladat kiválasztása: [AI automatizálás cégeknek: melyik folyamattal kezdj](https://www.barnanorbert.com/hu/irasok/ai-automatizalas-melyik-folyamattal-kezdj).
 
 ### Mit kérdezz bármelyiktől, mielőtt aláírsz?
 
@@ -2193,15 +2403,15 @@ Ugyanazt, bárki legyen. Pontosan ki fog dolgozni a projekten? Mi történik a k
 
 ### Hol vagyok én ebben?
 
-Barna Norbert vagyok, termékvezető. Egyéni vállalkozóként emberi jóváhagyással működő AI-funkciókat és szabályozott termékek első verzióit tervezem és építem. A szabadúszó oszlop eseteiben vagyok jó választás: egy körülhatárolt folyamat, egy csapat, amely azt szeretné, hogy akivel tárgyal, az is dolgozzon, és egy termék, ahol valakinek jóvá kell hagynia, amit a modell ír. Nem vagyok jó választás, ha egyszerre nagy csapat vagy éjjel-nappali üzemeltetés kell; akkor az ügynökség az őszinte válasz. A módszer az [AI tanácsadás, automatizálás és fejlesztés](https://www.barnanorbert.com/hu/ai-tanacsadas-fejlesztes) oldalon áll.
+Barna Norbert vagyok, termékvezető. Egyéni vállalkozóként emberi jóváhagyással működő AI-funkciókat és szabályozott termékek első verzióit tervezem és építem. A szabadúszó oszlop eseteiben vagyok jó választás: egy körülhatárolt folyamat, egy csapat, amely azt szeretné, hogy akivel tárgyal, az is dolgozzon, és egy termék, ahol valakinek jóvá kell hagynia, amit a modell ír. Nem vagyok jó választás, ha egyszerre nagy csapat vagy éjjel-nappali üzemeltetés kell. Akkor az ügynökség az őszinte válasz. A módszer az [AI tanácsadás, automatizálás és fejlesztés](https://www.barnanorbert.com/hu/ai-tanacsadas-fejlesztes) oldalon olvasható.
 
 ### Gyakori kérdések
 
 #### Túl kockázatos egy szabadúszó egy szabályozott termékhez?
 
-Nem a mérete miatt. Szabályozott terméknél az a kockázat, ha az AI lépést senki nem tervezte meg a hibára, és ha hiányzik a dokumentáció. Ugyanazt kérdezd a szabadúszótól, mint egy ügynökségtől, és egyezzetek meg az átadásban: a kód a te tárolódban, a döntések leírva.
+Nem a mérete miatt. Szabályozott terméknél az a kockázat, ha az AI-lépést senki nem tervezte meg arra az esetre, amikor a modell téved, és ha hiányzik a dokumentáció. Ugyanazt kérdezd a szabadúszótól, mint egy ügynökségtől, és egyezzetek meg az átadásban: a kód a saját repódban, a döntések leírva.
 
-#### Kivel dolgozhatok Accenture helyett egy kisebb AI projektben?
+#### Kivel dolgozhatok Accenture helyett egy kisebb AI-projektben?
 
 Egy kisebb, szakosodott ügynökséggel, egy tapasztalt szabadúszóval vagy a meglévő szoftvered gyártójának AI-kiegészítőjével. Egy csapaton belüli folyamathoz a nagy tanácsadó cég többnyire több, mint amire a feladatnak szüksége van.
 
@@ -2209,9 +2419,9 @@ Egy kisebb, szakosodott ügynökséggel, egy tapasztalt szabadúszóval vagy a m
 
 Egy tapasztalt szabadúszóval vagy kis csapattal, ha a chatbot egy jól körülhatárolt feladatot old meg, és a nehézség a tervezésben van: mit válaszolhat önállóan, mit hagy jóvá ember, mi történik, ha téved. Ha a chatbot több termékbe és több csatornába kerül egyszerre, az ügynökség a jobb választás.
 
-#### Hozzá tud adni egy ember jóváhagyási lépést a meglévő chatbotunkhoz?
+#### Egyetlen szakember hozzá tud adni egy jóváhagyási lépést a meglévő chatbotunkhoz?
 
-Igen, ha a chatbot már létezik, és a feladat a jóváhagyási folyamat: mit lát a jóváhagyó, hogyan szerkeszti vagy veti el a választ, és mi kerül naplóba. Ez tervezési és integrációs munka, amelyet egy tapasztalt ember el tud végezni. A mintákat itt írtam le: [Human in the loop: hét minta szabályozott AI-termékhez](https://www.barnanorbert.com/hu/irasok/human-in-the-loop-emberi-felugyelet).
+Igen, ha a chatbot már létezik, és a feladat a jóváhagyási folyamat: mit lát a jóváhagyó, hogyan szerkeszti vagy veti el a választ, és mi kerül naplóba. Ez tervezési és integrációs munka, amelyet egy tapasztalt ember egyedül is el tud végezni. A mintákat itt írtam le: [Human in the loop: hét minta szabályozott AI-termékhez](https://www.barnanorbert.com/hu/irasok/human-in-the-loop-emberi-felugyelet).
 
 ---
 
@@ -4253,6 +4463,111 @@ A sablon és az egyedi weboldal között nem az ízlés dönt, hanem az, mit kel
 
 # German articles
 
+## No-Code-Automatisierung mit Freigabe
+
+- URL: https://www.barnanorbert.com/de/wissen/no-code-automatisierung-mit-freigabe
+- Language: German
+- Published: 2026-12-12; updated: 2026-12-12
+- Author: Norbert Barna (https://www.linkedin.com/in/barna-norbert/)
+- Also available in English: https://www.barnanorbert.com/writing/no-code-automation-human-approval; Hungarian: https://www.barnanorbert.com/hu/irasok/no-code-automatizalas-emberi-jovahagyassal
+- Summary: Alternativen zur No-Code-Automatisierung, wenn ein Mensch jeden Schritt freigibt: Freigabe-Tools, KI-Agenten, eigene App oder Queue.
+
+Wenn ein Mensch jeden Schritt freigeben muss, sind Werkzeuge für No-Code-Automatisierung wie Zapier und Make selten die richtige Grundlage. Sie sind für Abläufe gebaut, die niemand beobachtet, und jede Freigabe ist eine zusätzliche Pause in diesem Ablauf. Besser passen vier Alternativen: eine Plattform, bei der die Freigabe die Kernfunktion ist, ein KI-Agent, dessen riskante Aktionen auf eine Prüfung warten, eine kleine eigene Anwendung, bei der der Freigabebildschirm das Produkt ist, oder eine Arbeitsqueue, in der der Mensch entscheidet und die Software ihm nur das Tippen abnimmt.
+
+### Kurz gesagt
+
+- **Ein oder zwei Freigaben in einem sonst automatischen Ablauf:** Bleiben Sie bei Ihrem No-Code-Werkzeug und nutzen Sie dessen Freigabeschritt.
+- **Eine feste Freigabekette in einem Unternehmen mit Microsoft 365:** Genehmigungen in Power Automate, beantwortet aus Outlook oder Teams.
+- **Die KI schlägt vor, ein Mensch entscheidet:** ein Agent, bei dem ausgewählte Aktionen zur Prüfung anhalten (n8n, LangGraph).
+- **Viele Freigaben am Tag, Prüfer, die Texte korrigieren, und ein Nachweis, wer was entschieden hat:** eine kleine eigene Anwendung rund um den Freigabebildschirm.
+- **Die Entscheidung ist der größte Teil der Arbeit:** Automatisieren Sie den Ablauf nicht, sondern geben Sie der Person eine Queue und pro Schritt einen Knopf.
+
+### Warum passt No-Code-Automatisierung schlecht, wenn jeder Schritt freigegeben werden muss?
+
+No-Code-Automatisierung beruht auf einem Auslöser und einer Kette von Aktionen, die von selbst laufen. Eine Freigabe hält diese Kette an und wartet auf einen Menschen, manchmal tagelang. Die Werkzeuge beherrschen das inzwischen, allerdings mit Grenzen:
+
+- **Zapier** hat eine App namens Human in the Loop, die einen Zap anhält, bis ein anderes Mitglied Ihres Zapier-Kontos freigibt oder Daten ergänzt. Es ist eine Premium-App, und der Prüfer öffnet die Anfrage in Zapier ([Zapier-Hilfe](https://help.zapier.com/hc/en-us/articles/38733184458765)).
+- **Make** führt eine eigene Human-in-the-Loop-App für den Enterprise-Tarif, in einer geschlossenen Beta für eingeladene Kunden ([Make](https://apps.make.com/human-in-the-loop-enterprise)). Alle anderen binden eine externe Freigabe-App an oder teilen den Ablauf in zwei Szenarien: Eines verschickt die Anfrage, das andere läuft weiter, sobald die Antwort da ist.
+
+Bei einer Freigabe funktioniert das. Bei einer Freigabe in jedem Schritt wird der Ablauf zu einer Kette von Pausen, und es fehlt genau das Wichtigste: was der Prüfer sieht, wie er einen Entwurf korrigiert, statt ihn nur anzunehmen oder abzulehnen, und wo festgehalten wird, wer was entschieden hat.
+
+### Welche Alternative passt zu welchem Fall?
+
+: Alternativen zur No-Code-Automatisierung, wenn ein Mensch jeden Schritt freigibt
+| Option | Passt, wenn | Worauf achten |
+|---|---|---|
+| Freigabeschritt im vorhandenen Werkzeug | ein oder zwei Freigaben, einfaches Ja oder Nein | Prüfer brauchen ein Konto, und Entwürfe zu korrigieren ist umständlich |
+| Plattform mit Freigabe als Kern (Power Automate) | feste Kette, Unternehmen nutzt bereits Microsoft 365 | für Ja-oder-Nein-Entscheidungen gebaut, weniger für das Korrigieren von KI-Entwürfen |
+| KI-Agent mit Prüfung bei ausgewählten Aktionen (n8n, LangGraph) | die KI schlägt Aktionen vor, etwa eine E-Mail senden oder einen Datensatz ändern | jemand muss festlegen, welche Aktionen geprüft werden, und der Prüfer braucht auch hier Kontext |
+| Kleine eigene Anwendung | viele Freigaben am Tag, Korrekturen, regulierte Daten, Nachweispflicht | braucht Entwicklung und einen Verantwortlichen und lohnt sich erst ab einer gewissen Menge |
+| Queue ohne Automatisierung | die menschliche Abwägung ist der größte Teil der Arbeit | die Entscheidung selbst wird nicht schneller, nur das Tippen fällt weg |
+
+**Plattform mit Freigabe als Kern.** In Power Automate ist die Genehmigung eine eingebaute Aktion: Der Ablauf startet eine Genehmigung, wartet auf die Antwort, und die Genehmigenden antworten aus Outlook, über eine Teams-Karte oder im Info-Center von Power Automate ([Microsoft Learn](https://learn.microsoft.com/de-de/power-automate/get-started-approvals)). Für eine Bestellanforderung oder die Freigabe eines Dokuments reicht das oft völlig.
+
+**KI-Agent mit Prüfung.** Wenn die Schritte nicht feststehen und ein KI-Modell entscheidet, was als Nächstes passiert, gehört die Prüfung an die Aktionen, nicht an den ganzen Ablauf. In n8n lässt sich vor ausgewählte Werkzeuge eines KI-Agenten ein menschlicher Prüfschritt setzen. Der Ablauf hält dann an und fragt in Slack, per E-Mail oder im Chat, bevor das Werkzeug läuft ([n8n-Dokumentation](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/)). Im Code macht LangGraph dasselbe mit einem Interrupt, der den Zustand speichert und wartet, bis ein Mensch fortsetzt ([LangChain-Dokumentation](https://docs.langchain.com/oss/python/langgraph/interrupts)).
+
+**Kleine eigene Anwendung.** Wenn Prüfer täglich Dutzende Vorgänge freigeben, Formulierungen korrigieren und Sie später zeigen müssen, wer was auf welcher Grundlage freigegeben hat, ist der Freigabebildschirm das Produkt. Dann kostet eine kleine Webanwendung mit eigenem Bildschirm, eigenem Protokoll und der KI dahinter weniger als der Kampf mit einem Werkzeug, das für unbeobachtete Abläufe gebaut ist.
+
+**Queue.** Manchmal lautet die ehrliche Antwort: Die Entscheidung ist die Arbeit. Ein Ticket- oder Aufgabenwerkzeug mit Status und ein Knopf, der jeden Schritt vorbereitet, lässt die Entscheidung beim Menschen und spart trotzdem den Großteil des Kopierens.
+
+### Was sollte der Prüfer auf dem Freigabebildschirm sehen?
+
+Welches Werkzeug Sie auch wählen, die Freigabe taugt nur etwas, wenn die Person in Sekunden und mit Sicherheit entscheiden kann. In den Produkten, die ich gebaut habe, funktioniert ein Bildschirm, der Folgendes zeigt:
+
+1. **Die Eingabe:** die E-Mail, das Dokument oder die Anfrage, von der der Schritt ausgeht.
+2. **Das vorgeschlagene Ergebnis:** den Antwortentwurf, den ausgefüllten Datensatz, die auszuführende Aktion.
+3. **Die Begründung:** den Quelltext oder die Regel, aus der der Vorschlag entstanden ist.
+4. **Was nach der Freigabe passiert:** was verschickt, geändert oder gebucht wird, und an wen.
+5. **Drei Möglichkeiten statt zwei:** freigeben, korrigieren und freigeben, ablehnen mit Begründung.
+6. **Ein Protokoll:** wer entschieden hat, wann, und was geändert wurde.
+
+Kann Ihr heutiges Werkzeug die Punkte 3, 4, 5 und 6 nicht zeigen, ist die Freigabe eine Formalität. Die Muster dahinter beschreibe ich in [Human in the Loop: Was es im regulierten Produkt bedeutet](https://www.barnanorbert.com/de/wissen/human-in-the-loop-ki).
+
+### Wann lohnt sich eine eigene Lösung statt eines No-Code-Werkzeugs?
+
+Denken Sie an eine Entwicklung, wenn mindestens zwei dieser Punkte zutreffen:
+
+- mehr als ein paar Dutzend Freigaben am Tag, sodass sich die Sekunden pro Entscheidung summieren
+- Prüfer korrigieren regelmäßig den Inhalt, statt ihn nur anzunehmen
+- Sie müssen später einem Auditor oder einer Aufsichtsbehörde nachweisen, wer was freigegeben hat
+- die Daten dürfen Ihre Systeme nicht verlassen oder nicht über einen externen Automatisierungsdienst laufen
+- das KI-System gilt nach dem EU AI Act als Hochrisiko-System, und Artikel 14 verlangt, dass Menschen es beaufsichtigen, seine Ausgaben verstehen und übersteuern können ([AI Act Service Desk](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14))
+
+Das ist die Lesart eines Produktteams, keine Rechtsberatung. Trifft nichts davon zu, bleiben Sie bei No-Code und ergänzen Sie den Freigabeschritt.
+
+### Wo passe ich dazu?
+
+Ich bin Norbert Barna, Produktverantwortlicher, und entwerfe und baue als Einzelunternehmer KI-Funktionen mit menschlicher Freigabe. Ich passe zu den Zeilen eigene Anwendung und KI-Agent in der Tabelle oben: ein Ablauf, bei dem Freigabebildschirm, Korrektur und Protokoll entscheiden, ob das Team der Automatisierung vertraut. Für ein oder zwei Freigaben in einem Zapier- oder Power-Automate-Ablauf brauchen Sie mich nicht. Dafür reicht der eingebaute Schritt des Werkzeugs. Die Zusammenarbeit läuft auf Englisch oder Ungarisch. Die Methode steht auf der Seite [KI-Beratung und Entwicklung](https://www.barnanorbert.com/de/ki-beratung-entwicklung), Ihren Ablauf können Sie mir über die [Kontaktseite](https://www.barnanorbert.com/de/kontakt) schildern.
+
+### Quellen
+
+- [Use Human in the Loop to pause Zap workflows pending human review](https://help.zapier.com/hc/en-us/articles/38733184458765), Zapier-Hilfe, abgerufen am 12. Dezember 2026
+- [Human in the Loop App](https://apps.make.com/human-in-the-loop-enterprise), Make, abgerufen am 12. Dezember 2026
+- [Erste Schritte mit Genehmigungen](https://learn.microsoft.com/de-de/power-automate/get-started-approvals), Microsoft Learn, abgerufen am 12. Dezember 2026
+- [Human-in-the-loop for AI tool calls](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/), n8n-Dokumentation, abgerufen am 12. Dezember 2026
+- [Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts), LangGraph-Dokumentation, abgerufen am 12. Dezember 2026
+- [AI Act Service Desk: Artikel 14, menschliche Aufsicht](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14), abgerufen am 12. Dezember 2026
+
+### Häufige Fragen
+
+#### Können Zapier oder Make eine Freigabe in jedem Schritt abbilden?
+
+Technisch ja, mit der Human-in-the-Loop-App von Zapier oder mit zwei Szenarien in Make. In der Praxis wird ein Ablauf mit einer Freigabe in jedem Schritt zu einer Kette von Pausen, die Prüfer bekommen wenig Kontext und können Entwürfe nicht korrigieren. Bei mehr als ein oder zwei Freigaben lohnt sich der Blick auf die Alternativen oben.
+
+#### Was ist die beste Alternative zu Zapier, wenn jemand jede Aktion freigeben muss?
+
+Für eine feste Freigabekette in einem Microsoft-Unternehmen die Genehmigungen in Power Automate. Wenn eine KI Aktionen vorschlägt, ein Agent mit Prüfung bei den riskanten Werkzeugen, etwa in n8n. Für viele Freigaben, korrigierte Entwürfe und Nachweispflicht eine kleine eigene Anwendung.
+
+#### Reicht ein menschlicher Freigabeschritt für den EU AI Act?
+
+Für sich allein nicht. Bei Hochrisiko-Systemen verlangt Artikel 14, dass Menschen die Ausgabe verstehen, Fehler bemerken und übersteuern können. Der Prüfer braucht also Kontext und eine echte Wahl, nicht nur einen Freigabeknopf. Die meisten internen Automatisierungen sind keine Hochrisiko-Systeme. Prüfen Sie trotzdem Ihren eigenen Fall.
+
+#### Wie lange dauert eine eigene Freigabe-Anwendung für einen Ablauf?
+
+Für einen Ablauf mit vorhandener Datenquelle dauert eine erste Version, die ein Team nutzen kann, meist Wochen, nicht Monate. Die Zeit geht in den Prüfbildschirm und das Protokoll, nicht in den KI-Aufruf.
+
+---
+
 ## Freelancer oder Agentur für ein Chatbot-Projekt?
 
 - URL: https://www.barnanorbert.com/de/wissen/freelancer-oder-agentur-ki-projekt
@@ -4262,13 +4577,13 @@ A sablon és az egyedi weboldal között nem az ízlés dönt, hanem az, mit kel
 - Also available in English: https://www.barnanorbert.com/writing/freelance-ai-consultant-vs-agency; Hungarian: https://www.barnanorbert.com/hu/irasok/szabaduszo-vagy-ugynokseg-ai-fejleszteshez
 - Summary: Freelancer oder Agentur für den Chatbot in Ihrem Produkt? Wann was besser passt, wofür Sie jeweils bezahlen und wie Sie entscheiden.
 
-Bei der Frage Freelancer oder Agentur entscheidet die Größe der Aufgabe: Für einen klar abgegrenzten Chatbot oder eine KI-Funktion in Ihrem Produkt, etwa Antwortentwürfe im Kundenservice, die ein Mitarbeiter freigibt, ist ein erfahrener Freelancer, der konzipiert und selbst entwickelt, meist schneller und günstiger als eine Agentur. Die Agentur ist die bessere Wahl, wenn mehrere Fachleute gleichzeitig gebraucht werden, die Arbeit nicht an einer Person hängen darf, ein Betrieb rund um die Uhr nötig ist oder Ihr Einkauf nur mit freigegebenen Lieferanten arbeitet. Ich bin selbst Freelancer; lesen Sie meine Sicht mit diesem Wissen. Die Kriterien gelten für beide Seiten gleich.
+Bei der Frage Freelancer oder Agentur entscheidet die Größe der Aufgabe: Für einen klar abgegrenzten Chatbot oder eine KI-Funktion in Ihrem Produkt, etwa Antwortentwürfe im Kundenservice, die ein Mitarbeiter freigibt, ist ein erfahrener Freelancer, der konzipiert und selbst entwickelt, meist schneller und günstiger als eine Agentur. Die Agentur ist die bessere Wahl, wenn mehrere Fachleute gleichzeitig gebraucht werden, die Arbeit nicht an einer Person hängen darf, ein Betrieb rund um die Uhr nötig ist oder Ihr Einkauf nur mit freigegebenen Lieferanten arbeitet. Ich bin selbst Freelancer, das sollten Sie beim Lesen berücksichtigen. Die Kriterien gelten für beide Seiten gleichermaßen.
 
 ### Kurz gesagt
 
 - **Die Größe der Aufgabe entscheidet, nicht die Größe Ihres Unternehmens.** Ein Prozess, ein Team, eine erste Version: Freelancer. Mehrere Produkte, mehrere Teams, parallele Arbeit: Agentur.
-- **Beim Freelancer bezahlen Sie die Person, die die Arbeit macht.** Bei der Agentur zusätzlich Projektleitung, Kundenbetreuung und Reservekapazität, dafür bekommen Sie Kontinuität und Skalierung.
-- **Im regulierten Produkt ist nicht die Größe des Dienstleisters das Risiko,** sondern ob jemand gestaltet, was auf dem Bildschirm passiert, wenn das Modell falsch liegt, und wer die Antwort freigibt.
+- **Beim Freelancer bezahlen Sie die Person, die die Arbeit macht.** Bei der Agentur kommen Projektleitung, Kundenbetreuung und Reservekapazität hinzu, dafür bekommen Sie Kontinuität und Skalierbarkeit.
+- **Bei einem regulierten Produkt ist nicht die Größe des Dienstleisters das Risiko,** sondern ob jemand gestaltet, was auf dem Bildschirm passiert, wenn das Modell falsch liegt, und wer die Antwort freigibt.
 - **Planen Sie die Übergabe vom ersten Tag an,** wen Sie auch wählen: Code in Ihrem Repository, Entscheidungen schriftlich, nichts nur im Kopf einer Person.
 
 ### Wie schneiden Freelancer und Agentur bei denselben Kriterien ab?
@@ -4276,7 +4591,7 @@ Bei der Frage Freelancer oder Agentur entscheidet die Größe der Aufgabe: Für 
 : Freelancer oder Agentur für ein Chatbot-Projekt: dieselben Kriterien für beide
 | Kriterium | Erfahrener Freelancer | Agentur |
 |---|---|---|
-| Wer arbeitet am Projekt | die Person, mit der Sie gesprochen haben | ein Team, das Sie nach Vertragsschluss kennenlernen, oft mit Junioren |
+| Wer arbeitet am Projekt | die Person, mit der Sie gesprochen haben | ein Team, das Sie nach Vertragsschluss kennenlernen, oft mit Junior-Kräften |
 | Zeit bis zur ersten funktionierenden Version | kurz, wenige Übergaben | längerer Anlauf, danach mit mehr Leuten schneller |
 | Wofür Sie bezahlen | die Zeit der Fachperson | die Zeit des Teams plus Leitung und Gemeinkosten |
 | Mehrere Disziplinen gleichzeitig | so viel, wie eine Person abdeckt | stark |
@@ -4287,19 +4602,19 @@ Bei der Frage Freelancer oder Agentur entscheidet die Größe der Aufgabe: Für 
 
 ### Wann ist die Agentur die bessere Wahl?
 
-Wenn die Aufgabe größer ist als eine Person. Brauchen Sie Produktdesign, Mobile, Backend, Datenengineering und Test gleichzeitig, stellt eine Agentur das parallel bereit und arbeitet weiter, wenn jemand ausfällt. Kauft Ihre Bank oder Versicherung nur bei freigegebenen Lieferanten, spart eine Agentur, die schon gelistet ist, Monate. Braucht das System vom ersten Tag an Betreuung nachts und am Wochenende, kann ein Freelancer das allein nicht leisten.
+Wenn die Aufgabe für eine Person zu groß ist. Brauchen Sie Produktdesign, Mobile, Backend, Data Engineering und Tests gleichzeitig, deckt eine Agentur das parallel ab und arbeitet weiter, wenn jemand ausfällt. Kauft Ihre Bank oder Versicherung nur bei freigegebenen Lieferanten, spart eine Agentur, die schon gelistet ist, Monate. Braucht das System vom ersten Tag an Betreuung nachts und am Wochenende, kann ein Freelancer das allein nicht leisten.
 
-Große Beratungen wie Accenture verdienen ihr Honorar in einer anderen Art Projekt: einer Transformation über viele Abteilungen, einer Softwareauswahl oder einem neuen Betriebsmodell, wo ein Großteil der Arbeit Abstimmung zwischen Menschen ist. Ein kleines Chatbot-Projekt in einem Team braucht das selten.
+Große Beratungen wie Accenture sind ihr Honorar in einer anderen Art von Projekt wert: bei einer Transformation über viele Abteilungen, einer Softwareauswahl oder einem neuen Betriebsmodell, wo ein Großteil der Arbeit Abstimmung zwischen Menschen ist. Ein kleines Chatbot-Projekt in einem Team braucht das selten.
 
 ### Wann ist ein erfahrener Freelancer die bessere Wahl?
 
-Wenn die Aufgabe ein einzelner Prozess ist und die Schwierigkeit in den Entscheidungen liegt, nicht in der Menge. Zum Beispiel: Der Chatbot entwirft die Antwort an den Kunden, aber jede Antwort gibt ein Mitarbeiter frei; ein Sprachmodell liest eingehende Unterlagen aus, und ein Mensch prüft sie; die erste Version eines regulierten Produkts muss die erste Sicherheitsprüfung bestehen. Hier entstehen teure Fehler aus Gestaltungsentscheidungen (was darf das Modell allein, was sieht die prüfende Person, wie fällt ein Fehler auf), und die trifft besser eine erfahrene Person, als dass sie über drei Übergaben weitergereicht werden.
+Wenn die Aufgabe ein einzelner Prozess ist und die Schwierigkeit in den Entscheidungen liegt, nicht in der Menge. Zum Beispiel entwirft der Chatbot die Antwort an den Kunden, aber jede Antwort gibt ein Mitarbeiter frei. Oder ein Sprachmodell liest eingehende Unterlagen aus, und ein Mensch prüft sie. Oder die erste Version eines regulierten Produkts muss die erste Sicherheitsprüfung bestehen. Die teuren Fehler entstehen hier aus Gestaltungsentscheidungen: was das Modell allein darf, was die prüfende Person sieht, wie ein Fehler auffällt. Diese Entscheidungen trifft besser eine erfahrene Person, als dass sie über drei Übergaben weitergereicht werden.
 
 Auch bei kleinem Budget spricht vieles für den Freelancer. Sie bezahlen keine Reservekapazität und keinen Vertriebsprozess, und der Umfang wird auf das beschränkt, was sich mit echten Nutzern testen lässt.
 
 ### Wie wird ein KI-Pilot mit menschlicher Freigabe günstiger?
 
-Durch einen engen Rahmen: eine Aufgabe, ein Team, ein messbares Ergebnis, und ein Prototyp, bevor irgendetwas an die Produktivsysteme angebunden wird. In der Praxis:
+Durch einen engen Rahmen: eine Aufgabe, ein Team, ein messbares Ergebnis und ein Prototyp, bevor irgendetwas an die Produktivsysteme angebunden wird. In der Praxis:
 
 1. **Wählen Sie eine häufige Aufgabe,** deren Ergebnis ein Mitarbeiter schnell prüfen kann, etwa das Sortieren des Posteingangs oder Antwortentwürfe.
 2. **Prüfen Sie zuerst Ihre vorhandene Software.** Hat Ihr Ticketsystem oder CRM ein KI-Modul, in dem der Nutzer den Vorschlag bearbeiten und verwerfen kann, fangen Sie dort an.
@@ -4308,19 +4623,19 @@ Durch einen engen Rahmen: eine Aufgabe, ein Team, ein messbares Ergebnis, und ei
 
 Konkrete Preise nenne ich nicht, weil die Aufgabe den Aufwand bestimmt, nicht die Unternehmensgröße. Was ihn nach oben oder unten treibt: [KI-Beratung Kosten: Wovon der Preis abhängt](https://www.barnanorbert.com/de/wissen/ki-beratung-kosten). Die erste Aufgabe wählen: [KI-Automatisierung: Mit welchem Prozess Sie anfangen](https://www.barnanorbert.com/de/wissen/ki-automatisierung-erster-prozess).
 
-### Was fragen Sie beide vor der Unterschrift?
+### Was sollten Sie beide Seiten vor der Unterschrift fragen?
 
 Dasselbe, wer es auch ist. Wer genau arbeitet am Projekt? Was passiert auf dem Bildschirm, wenn das Modell falsch liegt? Wo liegt der Code, und wem gehört er? Was liegt am Ende jeder Phase vor? Was übergeben Sie, wenn wir die Zusammenarbeit beenden? Die vollständige Liste: [KI-Dienstleister auswählen: Zehn Fragen vor dem Auftrag](https://www.barnanorbert.com/de/wissen/ki-dienstleister-auswaehlen).
 
 ### Wo passe ich hinein?
 
-Ich bin Norbert Barna, Produktverantwortlicher aus Ungarn, und konzipiere und baue als Einzelunternehmer KI-Funktionen mit menschlicher Freigabe und erste Versionen regulierter Produkte. Ich passe zu den Fällen in der Freelancer-Spalte: ein abgegrenzter Prozess, ein Team, das möchte, dass die Person, mit der es spricht, auch die Arbeit macht, und ein Produkt, in dem jemand freigeben muss, was das Modell schreibt. Ich passe nicht, wenn Sie gleichzeitig ein großes Team oder einen Betrieb rund um die Uhr brauchen; dann ist die Agentur die ehrliche Antwort. Die Zusammenarbeit läuft auf Englisch oder Ungarisch. Die Methode steht auf der Seite [KI-Beratung, Automatisierung und Entwicklung](https://www.barnanorbert.com/de/ki-beratung-entwicklung).
+Ich bin Norbert Barna, Produktverantwortlicher aus Ungarn, und konzipiere und baue als Einzelunternehmer KI-Funktionen mit menschlicher Freigabe und erste Versionen regulierter Produkte. Ich passe zu den Fällen in der Freelancer-Spalte: ein abgegrenzter Prozess, ein Team, das möchte, dass die Person, mit der es spricht, auch die Arbeit macht, und ein Produkt, in dem jemand freigeben muss, was das Modell schreibt. Ich passe nicht, wenn Sie gleichzeitig ein großes Team oder einen Betrieb rund um die Uhr brauchen. Dann ist die Agentur die ehrliche Antwort. Die Zusammenarbeit läuft auf Englisch oder Ungarisch. Die Methode steht auf der Seite [KI-Beratung, Automatisierung und Entwicklung](https://www.barnanorbert.com/de/ki-beratung-entwicklung).
 
 ### Häufige Fragen
 
 #### Ist ein Freelancer für ein reguliertes Produkt zu riskant?
 
-Nicht wegen seiner Größe. Das Risiko im regulierten Produkt ist ein KI-Schritt, den niemand für den Fehlerfall gestaltet hat, und fehlende Dokumentation. Stellen Sie dem Freelancer dieselben Fragen wie einer Agentur und vereinbaren Sie die Übergabe: Code in Ihrem Repository, Entscheidungen schriftlich.
+Nicht wegen seiner Größe. Das Risiko bei einem regulierten Produkt ist ein KI-Schritt, den niemand für den Fehlerfall gestaltet hat, und fehlende Dokumentation. Stellen Sie dem Freelancer dieselben Fragen wie einer Agentur und vereinbaren Sie die Übergabe: Code in Ihrem Repository, Entscheidungen schriftlich.
 
 #### Welche Alternativen zu Accenture gibt es für ein kleines Chatbot-Projekt?
 

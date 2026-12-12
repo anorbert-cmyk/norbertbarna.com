@@ -8,6 +8,8 @@ updated: 2026-11-28T12:00:00+01:00
 tags: [ai automatizálás, könyvelőiroda ai, ai könyvelés, emberi jóváhagyás, számlafeldolgozás ai, ai bevezetés, human in the loop]
 service: /hu/ai-tanacsadas-fejlesztes
 service_label: AI tanácsadás, automatizálás és fejlesztés cégeknek
+cover: /assets/images/og/writing/ai-automation-accounting-firm.jpg
+cover_alt: "Öt hajtogatott papíroszlop áll oszlopdiagramként halvány levendula háttér előtt, az olívzöld oszlop fölött kis papírbélyegző lebeg, ami a könyvelőirodai AI automatizálás emberi jóváhagyását jelképezi."
 pair: [de/ki-automatisierung-steuerkanzlei, en/ai-automation-accounting-firm]
 ---
 Az AI automatizálás könyvelőirodának akkor működik jól, ha az AI csak előkészít: kiolvassa a számlák és bizonylatok adatait, kontírozási javaslatot ad, szétválogatja a bejövő leveleket, és megírja a hiányzó iratokat bekérő levél vázlatát. A könyvelést, a bevallást és minden ügyfélnek vagy hatóságnak szóló üzenetet egy kolléga hagyja jóvá, mielőtt bárhová eljutna. Bevezetni háromféle szereplő tudja: egy belső kolléga, a könyvelőprogram gyártója a saját kiegészítőjével, vagy egy független szakértő.

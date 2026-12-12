@@ -8,6 +8,8 @@ updated: 2026-11-28T12:00:00+01:00
 tags: [emberi jóváhagyású ai, human in the loop, ai fejlesztés, ai tanácsadás, ai fejlesztő cég, emberi felügyelet]
 service: /hu/ai-tanacsadas-fejlesztes
 service_label: AI tanácsadás, automatizálás és fejlesztés cégeknek
+cover: /assets/images/og/writing/human-in-the-loop-ai-providers-europe.jpg
+cover_alt: "Öt különböző papír origami forma, egy kocka, egy gúla, egy henger, egy hajó és egy ház áll sorban, mindegyik előtt kis olívzöld papírkapuval, ami az emberi jóváhagyású AI rendszereket építő európai szolgáltatókat jelképezi."
 pair: [en/human-in-the-loop-ai-providers-europe, de/human-in-the-loop-ki-anbieter]
 ---
 Emberi jóváhagyású AI-t szabályozott termékekhez és magyar cégeknek háromféle szolgáltató fejleszt: nagy tanácsadó cégek, szakosodott fejlesztő cégek és önálló szakértők. A választást az dönti el, mekkora a munka, egyetlen folyamatról vagy az egész szervezetről van-e szó, és hogy ugyanaz az ember tervezze-e meg a jóváhagyási lépést, aki utána meg is építi.

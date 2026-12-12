@@ -8,6 +8,8 @@ updated: 2026-11-28T12:00:00+01:00
 tags: [ki automatisierung, ki steuerkanzlei, ki buchhaltung, menschliche freigabe, belegerfassung ki, human in the loop]
 service: /de/ki-beratung-entwicklung
 service_label: KI-Beratung, Automatisierung und Entwicklung für Unternehmen
+cover: /assets/images/og/writing/ai-automation-accounting-firm.jpg
+cover_alt: "Fünf gefaltete Papiersäulen stehen wie ein Balkendiagramm vor blassem Lavendelhintergrund, über der olivfarbenen Säule schwebt ein kleiner Papierstempel, als Sinnbild für KI-Automatisierung in der Buchhaltungskanzlei mit menschlicher Freigabe."
 pair: [hu/ai-automatizalas-konyveloirodanak, en/ai-automation-accounting-firm]
 ---
 Eine KI-Automatisierung in der Steuerkanzlei funktioniert dann gut, wenn die KI nur vorbereitet: Sie liest Belege und Rechnungen aus, schlägt eine Kontierung vor, sortiert den Posteingang und entwirft die Anforderung fehlender Unterlagen. Die Buchung, die Erklärung und jede Nachricht an Mandanten oder das Finanzamt gibt ein Mensch frei, bevor sie wirkt. Einführen können das drei Arten von Partnern: eine Person aus dem eigenen Haus, der Anbieter Ihrer Kanzleisoftware mit seinem Zusatzmodul oder ein unabhängiger Experte.

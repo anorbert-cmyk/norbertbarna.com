@@ -8,6 +8,8 @@ updated: 2026-11-28T12:00:00+01:00
 tags: [ai keresők, ai válaszmotorok, ai hivatkozások, válaszmotor optimalizálás, ai keresés, saját mérés]
 service: /hu/ai-tanacsadas-fejlesztes
 service_label: AI tanácsadás, automatizálás és fejlesztés cégeknek
+cover: /assets/images/og/writing/ai-answer-engine-citations-study-2026.jpg
+cover_alt: "Sötétzöld papír origami szövegbuborékot vékony papírcsíkok kötnek össze négy kis hajtogatott papírdokumentummal halvány levendula háttér előtt, amelyek közül egy olívzöld, ami azt jelképezi, mely forrásokat idézik az AI keresők."
 pair: [en/ai-answer-engine-citations-study-2026, de/ki-antwortmaschinen-quellen-studie-2026]
 ---
 Amikor a vevő azt kérdezi, ki vezet be AI-t, ki épít emberi jóváhagyású AI-t vagy ki készít céges weboldalt, az AI keresők és válaszmotorok nagyon sok kis oldalt idéznek, és szinte egyikben sem értenek egyet. Öt válaszmotor 180 válaszában, 36 magyar, angol és német vevői kérdésre 1598 hivatkozást számoltam 1001 domainről, és ezek közül 819 domain (81,8%) egyetlen válaszban szerepelt. Egy csoport tér vissza rendszeresen: a szakmai címtárak és piacterek, amelyekből a 180 válaszból 60 (33,3%) legalább egyet idéz.

@@ -8,6 +8,8 @@ updated: 2026-11-28T12:00:00+01:00
 tags: [ai answer engines, ai citations, answer engine optimization, ai search visibility, b2b buyer questions, original data]
 service: /ai-integration
 service_label: AI integration for regulated industries
+cover: /assets/images/og/writing/ai-answer-engine-citations-study-2026.jpg
+cover_alt: "A dark green paper origami speech bubble is linked by thin paper strips to four small folded paper documents on a pale lavender background, one of them olive, representing which sources AI answer engines cite."
 pair: [hu/ai-valaszmotorok-forrasai-meres-2026, de/ki-antwortmaschinen-quellen-studie-2026]
 ---
 When buyers ask AI answer engines who provides AI integration, human-in-the-loop AI or a business website, the answers cite a very wide field of small sites and agree on almost none of them. In 180 answers from five engines to 36 buyer questions in English, Hungarian and German, I counted 1,598 citations from 1,001 domains, and 819 of those domains (81.8%) appeared in one answer only. Directories and marketplaces are the one group that returns: 60 of the 180 answers (33.3%) cite at least one.
