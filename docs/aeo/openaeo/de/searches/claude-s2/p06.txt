@@ -1,0 +1,6 @@
+# searches
+BSI TR-03161 Zertifizierung DiGA Prüfstellen anerkannte Prüfstelle Liste 2026
+DiGA Entwicklung Agentur BSI TR-03161 Penetrationstest Gesundheits-App Anforderungen Datensicherheit BfArM
+Gesundheits-App Penetrationstest Anbieter OWASP MASVS Medizinprodukt MDR IEC 81001-5-1
+BSI anerkannte Prüfstellen TR-03161 Zertifizierung nach Technischen Richtlinien Prüfstelle DiGA TÜVIT secuvera SRC
+# fetched

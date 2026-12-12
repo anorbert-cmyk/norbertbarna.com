@@ -1,0 +1,5 @@
+# searches
+reduce hallucinations customer-facing chatbot best practices RAG grounding guardrails
+Anthropic docs reduce hallucinations allow "I don't know" quotes citations
+Moffatt v. Air Canada chatbot tribunal ruling negligent misrepresentation
+# fetched

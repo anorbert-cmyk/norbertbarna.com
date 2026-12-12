@@ -1,0 +1,7 @@
+# searches
+DiGA BSI TR-03161 Zertifikat Pflicht Prüfstelle anerkannte Prüfstellen Liste 2026
+Gesundheits-App Penetrationstest Anbieter Deutschland OWASP MASVS DiGA Pentest
+DiGA Datenschutzzertifikat BfArM Prüfkriterien Art. 42 DSGVO Pflicht ab wann
+BSI anerkannte Prüfstellen TR-03161 Anwendungen im Gesundheitswesen secuvera TÜViT SRC datenschutz cert
+netzpolitik 2026 Interview wie die Sicherheit von digitalen Gesundheitsanwendungen geprüft wird TR-03161
+# fetched

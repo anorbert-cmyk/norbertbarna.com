@@ -1,0 +1,4 @@
+# searches
+human-in-the-loop approval every step workflow: no-code automation vs durable workflow engine vs BPM tools
+Zapier human in the loop approval step, n8n wait for approval, Power Automate approvals limitations
+# fetched

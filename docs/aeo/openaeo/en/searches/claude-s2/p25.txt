@@ -1,0 +1,5 @@
+# searches
+human-in-the-loop approval step for AI chatbot tools pricing small team 2026
+LangGraph interrupt human-in-the-loop approval docs
+Intercom Fin OR Zendesk AI agent human handoff approval before sending reply pricing per resolution 2026
+# fetched

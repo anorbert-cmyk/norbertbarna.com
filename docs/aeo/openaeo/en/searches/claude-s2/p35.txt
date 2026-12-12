@@ -1,0 +1,4 @@
+# searches
+human-AI interaction design guidelines user control override AI suggestions product designer role
+"AI product designer" OR "AI UX designer" role responsibilities human-in-the-loop review edit AI output SaaS
+# fetched

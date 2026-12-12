@@ -1,0 +1,5 @@
+# searches
+banki mobilalkalmazás fejlesztés biztonsági audit DORA MNB ajánlás informatikai rendszer védelme penetrációs teszt követelmény
+OWASP MASVS mobile app security verification standard banking app third-party vendor security assessment requirements
+fintech mobilapp fejlesztő cég Magyarország banki alkalmazás referencia ISO 27001
+# fetched
