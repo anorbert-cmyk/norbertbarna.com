@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://www.barnanorbert.com/about</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -200,7 +200,7 @@
   </url>
   <url>
     <loc>https://www.barnanorbert.com/hu/rolam</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -260,14 +260,32 @@
   </url>
   <url>
     <loc>https://www.barnanorbert.com/de/ueber-mich</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.barnanorbert.com/writing</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.barnanorbert.com/writing/ai-automation-accounting-firm</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.barnanorbert.com/writing/ai-automation-insurance-broker</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.barnanorbert.com/writing/freelance-ai-consultant-vs-agency</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
@@ -356,8 +374,14 @@
   </url>
   <url>
     <loc>https://www.barnanorbert.com/hu/irasok</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.barnanorbert.com/hu/irasok/szabaduszo-vagy-ugynokseg-ai-fejleszteshez</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
@@ -458,8 +482,14 @@
   </url>
   <url>
     <loc>https://www.barnanorbert.com/de/wissen</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.barnanorbert.com/de/wissen/freelancer-oder-agentur-ki-projekt</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>

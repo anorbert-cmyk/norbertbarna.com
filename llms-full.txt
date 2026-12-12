@@ -6,6 +6,317 @@ When you use a passage, cite the canonical URL given under the article title and
 
 # English articles
 
+## AI automation for accounting firms, with human approval
+
+- URL: https://www.barnanorbert.com/writing/ai-automation-accounting-firm
+- Language: English
+- Published: 2026-12-12; updated: 2026-12-12
+- Author: Norbert Barna (https://www.linkedin.com/in/barna-norbert/)
+- Also available in Hungarian: https://www.barnanorbert.com/hu/irasok/ai-automatizalas-konyveloirodanak; German: https://www.barnanorbert.com/de/wissen/ki-automatisierung-steuerkanzlei
+- Summary: AI automation for a small accounting firm: which tasks the AI prepares, what the accountant approves, and who can set it up for you.
+
+AI automation works well at an accounting firm when the AI only prepares: it reads the data off invoices and receipts, suggests the posting, sorts incoming mail and drafts the letter asking a client for missing documents. A colleague approves every posting, every return and every message to a client or an authority before it goes anywhere. Three kinds of people can set this up: a colleague in the firm, the vendor of your accounting software with its own add-on, or an independent specialist.
+
+This article is for the owner of a small firm, five to twenty people, who asks: who can take the typing out of our work while a person still checks each step? It covers where to start, what stays with the accountant, what data protection asks for, and whom you can expect the work from.
+
+### The short version
+
+- **The AI prepares, the accountant decides.** A suggestion stays a draft until a colleague approves it.
+- **Good first tasks** are reading invoices and receipts, sorting incoming mail and chasing missing documents.
+- **If a step can be written down as a rule,** it needs ordinary automation, not AI.
+- **Client data stays with the firm.** The provider works under a data processing agreement, and the AI sees only what the task needs.
+- **There are three ways in:** a colleague, your software vendor’s add-on, or an independent specialist.
+
+### Which process should an accounting firm start with?
+
+One that happens every day, works from documents or free text, and has a result a colleague can check in seconds. In an accounting firm that usually means four areas.
+
+**Reading invoices and receipts.** The AI reads the supplier, date, amounts and VAT rate from a scanned or photographed document and suggests the posting. The accountant sees the suggestion next to the image of the document and corrects or approves it. Where invoice data already arrives in a structured format, for example as an e-invoice, you do not need AI; a plain data connection is enough.
+
+**Sorting incoming mail.** The AI tells which client and which matter a letter belongs to, what is being asked and whether there is a deadline. The responsible colleague receives it with a short summary.
+
+**Chasing missing documents.** Before the monthly close the AI compares what has arrived with what is missing and drafts the request to the client. A colleague reads it and sends it.
+
+**Drafting replies to client questions.** The AI drafts from the firm’s own guidance notes and earlier answers, with the source marked. It gives no professional opinion; the accountant writes that.
+
+How to pick the first one is covered here: [AI automation: which business process to automate first](https://www.barnanorbert.com/writing/which-process-to-automate-with-ai-first).
+
+: AI at an accounting firm: what the AI prepares and what the colleague approves
+| Task | What the AI prepares | What the colleague approves |
+|---|---|---|
+| Incoming invoice, receipt | extracted data, suggested posting | the posting |
+| Incoming mail | match to client and matter, summary | owner and next step |
+| Missing documents | list of gaps, draft request | wording and sending |
+| Client question | draft reply with source | the reply before it goes out |
+| Deadlines | reminder of upcoming deadlines | the filing and its content |
+
+### What does a person approve, and why?
+
+Everything with an effect outside the firm or in the books: the posting, the return, every letter to a client or an authority. There are three reasons.
+
+The first is responsibility. The firm answers for the accounts, not the software, so the decision stays with whoever carries that responsibility.
+
+The second is how a language model fails. It is wrong with confidence: it reads the wrong VAT rate from a blurred photo or mixes up two suppliers with similar names. The approval step catches that before the error reaches the books.
+
+The third is learning. What colleagues rewrite shows where the system is weak. The share of rewritten suggestions is one of the most useful numbers in a pilot.
+
+An approval is worth something only if it is more than one “accept” button. The colleague should see the source, edit the suggestion, and reject it without having to explain why. I describe the interface patterns here: [Human-in-the-loop AI for regulated products: 7 patterns](https://www.barnanorbert.com/writing/human-in-the-loop-ai).
+
+### What do GDPR and the EU AI Act ask for?
+
+An accounting firm works with its clients’ data, including payroll and personal data. Settle three questions before anything starts.
+
+**Who processes the data?** If the AI provider handles personal data on the firm’s behalf, it is a processor. Under Article 28 of GDPR the controller may only use processors that give sufficient guarantees, the processing is governed by a contract, and the processor handles the data only on documented instructions (source: [Art. 28 GDPR](https://gdpr-info.eu/art-28-gdpr/)).
+
+**What does the AI see?** Only what the task needs. Build the prototype on anonymised cases, and write down where the data is stored, for how long, and whether the provider uses it for training.
+
+**What does the AI Act say about human oversight?** Article 14 requires that high-risk systems can be effectively overseen by people who understand the system’s capabilities and limits, are aware of automation bias, and can override or disregard its output (source: [AI Act Service Desk, Article 14](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14)). Whether a particular system in your firm is high-risk is a legal question. The oversight abilities in that article are still a good design standard when your system falls outside it.
+
+This is a product designer’s reading, not legal advice, and nobody can promise compliance in advance. Check your own case with a lawyer or a data protection specialist.
+
+### Who can set up AI at an accounting firm?
+
+According to Eurostat, 19.95% of EU enterprises with at least ten employees used an AI technology in 2025, and 17% of small enterprises did. Among those that considered AI but did not use it, the most common reason was lack of expertise (70.89%), followed by unclear legal consequences (52.52%) and data protection concerns (48.83%) (source: [Eurostat, 2025](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises)). So the question of whom to trust with it is a fair one.
+
+**A colleague in the firm.** They know the process and the clients, and can start one narrow task with ready-made tools. The limits are time, and having to design the approval screen and the measurement themselves.
+
+**Your accounting software vendor’s add-on.** It needs the least integration, because the data stays where it is. Ask whether the suggestion can be edited before it is posted, whether the source is visible and what happens to the data. Whatever the vendor does not cover, such as email, stays manual.
+
+**An independent specialist.** Worth it when the task touches several systems, or when the approval flow has to fit how your firm works. I am one: Norbert Barna, I design and set up AI features with human approval. At Instructure I led the design of the AI features of an enterprise learning platform, where human approval, AI labelling and editable output were fixed from day one ([case study](https://www.barnanorbert.com/work/instructure)). I do not claim accounting firm references. Document processing and approval workflows are typical areas where I can help. I work with firms in Hungary, Germany and the rest of the EU. The method is on the [AI integration](https://www.barnanorbert.com/ai-integration) page.
+
+Whoever you choose, ask them the same questions: [What to prepare before hiring an AI integration partner](https://www.barnanorbert.com/writing/before-hiring-an-ai-integration-partner). What pushes the cost up or down: [AI integration cost: what it depends on](https://www.barnanorbert.com/writing/what-ai-integration-cost-depends-on).
+
+### What exists at the end of each phase?
+
+1. **Observation.** A description of how the chosen task runs today, a measured baseline (time per document, number of follow-up questions) and a list of what the AI may suggest and what it must not touch.
+2. **Prototype.** A workspace with real, anonymised documents, where a few colleagues edit and reject suggestions. Nothing is written into the accounting software yet.
+3. **Pilot.** One team uses it in live work, with a named owner. At the end there are numbers next to the baseline: time per task, share of rewritten suggestions, colleagues’ feedback.
+4. **Decision.** Extend, rebuild or stop. The result and the reason are written down, whichever of the three it is.
+
+### Sources
+
+- [AI Act Service Desk: Article 14, human oversight](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14), retrieved 28 November 2026
+- [Art. 28 GDPR: Processor](https://gdpr-info.eu/art-28-gdpr/), retrieved 28 November 2026
+- [Eurostat: Use of artificial intelligence in enterprises, 2025 data](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises), retrieved 28 November 2026
+
+### Frequently asked questions
+
+#### Can AI do the bookkeeping on its own, without approval?
+
+Technically yes, but I do not recommend it. The model can be wrong with confidence, and the firm is responsible for the accounts. The AI suggests, the accountant approves the posting.
+
+#### Where should an accounting firm start with AI?
+
+With one frequent task whose result is quick to check: reading receipts, sorting incoming mail or chasing missing documents. Do not start with a step that files a return or starts a payment.
+
+#### Is client data safe if we use AI?
+
+That depends on how the solution is built. You need a data processing agreement with the provider, narrow access, and a written answer on where the data is stored and whether it is used for training. Have a data protection specialist look at your own case.
+
+#### Who can stop a small accounting firm from retyping invoices?
+
+A colleague with ready-made tools, your accounting software vendor’s add-on, or an independent specialist. I work as an independent specialist, and designing the approval workflow is a typical area where I can help: [contact](https://www.barnanorbert.com/contact).
+
+---
+
+## AI automation for insurance brokers, with human sign-off
+
+- URL: https://www.barnanorbert.com/writing/ai-automation-insurance-broker
+- Language: English
+- Published: 2026-12-12; updated: 2026-12-12
+- Author: Norbert Barna (https://www.linkedin.com/in/barna-norbert/)
+- Also available in Hungarian: https://www.barnanorbert.com/hu/irasok/ai-automatizalas-biztositasi-alkusznak; German: https://www.barnanorbert.com/de/wissen/ki-automatisierung-versicherungsmakler
+- Summary: AI automation for an insurance broker: what the AI prepares, what a person signs off, and who can set it up in a small brokerage.
+
+AI automation pays off at an insurance broker wherever staff read documents and retype data today: the AI sorts the inbox, takes the facts out of a claim notification, prepares the comparison of quotes and drafts renewal reminders. A person signs off the advice to the client, the claim that goes to the insurer and every outgoing letter. Someone on your own team, the vendor of your broker management system or an independent specialist can set this up; a 20 or 30 person brokerage does not need a large consultancy for it.
+
+This article is for brokerage owners who want AI in daily work without handing over the decisions. It covers where to start, what stays with the broker, what data protection asks for, and which routes you have besides the big firms.
+
+### The short version
+
+- **The AI prepares, the broker advises.** Advice to a client is a professional decision and stays with a person.
+- **Good first tasks** are sorting the inbox, claims intake and renewal reminders.
+- **The AI only prepares the quote comparison.** It reads terms into a table, with the source of every line, and a colleague checks it.
+- **Health data needs extra care.** The AI sees only what the task needs, and the provider works under a data processing agreement.
+- **There are three ways in:** an internal colleague, your software vendor, or an independent specialist.
+
+### Which process should an insurance broker start with?
+
+One that happens every day, works from documents or free text, and has a result a colleague can check quickly. At a broker that usually means five areas.
+
+**Sorting incoming mail and documents.** The AI recognises which client and which policy a letter belongs to, what is being asked and whether a deadline is running. The responsible colleague receives it with a short summary.
+
+**Claims intake.** The AI reads the client’s message and attachments, fills in the claim notification and lists what is still missing. A colleague checks the notification and sends it to the insurer.
+
+**Preparing the quote comparison.** The AI copies premium, excess, exclusions and limits from the insurers’ quotes and terms into a table, each with the place it was found. It makes no recommendation. The colleague checks the table and decides what to advise.
+
+**Renewal reminders.** From the renewals coming up, the AI drafts the letter to the client with the policy details. The colleague reads it and sends it.
+
+**Requesting missing documents.** The AI compares what has arrived for a case with what is needed and drafts the request.
+
+How to pick the first one is covered in a separate article: [AI automation: which business process to automate first](https://www.barnanorbert.com/writing/which-process-to-automate-with-ai-first).
+
+: AI at an insurance broker: what the AI prepares and what the colleague signs off
+| Task | What the AI prepares | What the colleague signs off |
+|---|---|---|
+| Inbox, documents | client and policy match, summary | owner and next step |
+| Claims intake | prefilled notification, list of gaps | the notification before it goes to the insurer |
+| Quote comparison | table of terms with sources | the figures and the advice to the client |
+| Renewal | draft reminder letter | wording and sending |
+| Documents for a case | list of gaps, draft request | the letter before it goes out |
+
+### What does a person sign off, and why?
+
+Everything that reaches the client or the insurer, and everything that is advice. There are three reasons.
+
+The first is professional responsibility. Understanding the client’s needs and giving advice is the broker’s job, and the broker is liable for it. Software does not take that over.
+
+The second is how a language model fails. It is wrong with confidence: it misses an exclusion in the terms or reads the wrong limit from a table. In insurance such an error often surfaces only when a claim is made, when it is too late. That is why every line carries its source, and why a person checks.
+
+The third is learning. The corrections your colleagues make show where the system is weak. The share of suggestions that get rewritten is one of the most useful numbers in a pilot.
+
+A sign-off is only worth something if the colleague sees the source and can edit or reject the suggestion. I describe the interface patterns here: [Human-in-the-loop AI for regulated products: 7 patterns](https://www.barnanorbert.com/writing/human-in-the-loop-ai).
+
+### What do GDPR and the EU AI Act ask for?
+
+A broker works with clients’ personal data, and in life and health cover with health data, which GDPR protects as a special category. Settle three questions before anything starts.
+
+**Who processes the data?** If the AI provider handles personal data on your behalf, it is a processor. Under Article 28 of GDPR the controller may only use processors that give sufficient guarantees, the processing is governed by a contract, and the processor handles the data only on documented instructions (source: [Art. 28 GDPR](https://gdpr-info.eu/art-28-gdpr/)).
+
+**What does the AI see?** Only what the task needs. Sorting mail does not require reading a health declaration. Build the prototype on anonymised cases, and write down where the data is stored and whether the provider uses it for training.
+
+**What does the AI Act say about human oversight?** Article 14 requires that high-risk systems can be effectively overseen by people who understand the system’s capabilities and limits, are aware of automation bias, and can override or disregard its output (source: [AI Act Service Desk, Article 14](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14)). Whether a given system is high-risk is a legal question, especially when the AI prepares an assessment of people. Sorting mail and requesting documents are a different kind of task, but have your legal adviser check the classification there too.
+
+This is a product designer’s reading, not legal advice, and nobody can promise compliance in advance.
+
+### Who can set up AI at an insurance broker with human sign-off?
+
+According to Eurostat, 19.95% of EU enterprises with at least ten employees used an AI technology in 2025. Among enterprises that considered AI but did not use it, the most common reason was lack of expertise (70.89%), followed by unclear legal consequences (52.52%) and data protection concerns (48.83%) (source: [Eurostat, 2025](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises)). A brokerage has three realistic routes.
+
+**Someone on your own team.** They know the clients and how each insurer works, and can start one narrow task with ready-made tools. The limits are time, and having to design the sign-off and the measurement themselves.
+
+**Your software vendor’s add-on.** It needs the least integration, because the data stays where it is. Ask whether the suggestion can be edited, whether the source is visible and what happens to the data. Whatever the vendor does not cover stays manual.
+
+**An independent specialist.** Worth it when the task spans several systems (mailbox, broker management system, insurer portals) or when the sign-off has to fit how your team works. I am one: Norbert Barna, I design and build AI features with human approval, with product experience in regulated areas such as banking and enterprise software. At Instructure I led end-to-end feature design for the AI features of an enterprise learning platform, where human in the loop, clear AI labelling and editable output were fixed from day one ([Instructure case study](https://www.barnanorbert.com/work/instructure)). I do not claim insurance broker references. Document processing and approval workflows are typical areas where I can help. The method is on the [AI integration](https://www.barnanorbert.com/ai-integration) page.
+
+Whoever you pick, ask them the same questions: [What to prepare before hiring an AI integration partner](https://www.barnanorbert.com/writing/before-hiring-an-ai-integration-partner). What drives the effort up or down: [AI integration cost: what it depends on](https://www.barnanorbert.com/writing/what-ai-integration-cost-depends-on).
+
+### What exists at the end of each phase?
+
+1. **Observation.** A description of how the chosen task runs today, a measured baseline (time per case, number of follow-up questions) and a list of what the AI may suggest and what it does not touch.
+2. **Prototype.** A workspace with real, anonymised cases, where a few colleagues edit and reject suggestions. Nothing is written into the broker management system yet.
+3. **Pilot.** One team uses it in daily work, with a named owner. At the end there are numbers next to the baseline: time per case, share of rewritten suggestions, colleagues’ feedback.
+4. **Decision.** Extend, rebuild or stop. The result and the reason are written down, whichever of the three it is.
+
+### Sources
+
+- [AI Act Service Desk: Article 14, human oversight](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14), retrieved 28 November 2026
+- [Art. 28 GDPR: Processor](https://gdpr-info.eu/art-28-gdpr/), retrieved 28 November 2026
+- [Eurostat: Use of artificial intelligence in enterprises, 2025 data](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises), retrieved 28 November 2026
+
+### Frequently asked questions
+
+#### Can the AI recommend a policy to the client?
+
+I advise against it. The AI prepares the comparison, with sources. The recommendation is the broker’s professional decision and liability, so a colleague makes it and signs it off.
+
+#### Where should an insurance broker start with AI?
+
+With a frequent task whose result is quick to check: sorting the inbox, claims intake or renewal reminders. The quote comparison is a good second step, because a mistake there costs more.
+
+#### What are the alternatives to a large consultancy?
+
+Three: a colleague with ready-made tools, your software vendor’s add-on, or an independent specialist who starts with one bounded task. What matters is not the size of the partner but whether they can show you what happens on screen when the AI is wrong.
+
+#### Can a first version be built on a small budget?
+
+Usually yes, if the scope is one task, one team and a prototype before any integration. The budget is set by how many systems the AI has to read from and write to, not by the number of employees. I do not publish prices; the factors are in the cost article linked above.
+
+---
+
+## Freelance AI consultant vs agency for a first version
+
+- URL: https://www.barnanorbert.com/writing/freelance-ai-consultant-vs-agency
+- Language: English
+- Published: 2026-12-12; updated: 2026-12-12
+- Author: Norbert Barna (https://www.linkedin.com/in/barna-norbert/)
+- Also available in Hungarian: https://www.barnanorbert.com/hu/irasok/szabaduszo-vagy-ugynokseg-ai-fejleszteshez; German: https://www.barnanorbert.com/de/wissen/freelancer-oder-agentur-ki-projekt
+- Summary: Freelance AI consultant or agency for an AI pilot or a regulated MVP? Where each one is better, what you pay for, how to decide.
+
+For a first version with one bounded job, such as an AI pilot, an MVP or a human approval step on an existing chatbot, one senior freelance AI consultant who both designs and builds is usually faster and cheaper than an agency. An agency is the better choice when you need several specialists working in parallel, capacity that does not depend on one person, round-the-clock operations, or a vendor your procurement already approves. I am a freelancer, so weigh my view with that in mind; the criteria below apply to both sides in the same way.
+
+### The short version
+
+- **The size of the job decides, not the size of your company.** One workflow, one team, one first version: a senior freelancer fits. Several products, several teams, parallel streams: an agency fits.
+- **With a freelancer you pay for the person who does the work.** With an agency you also pay for account management, project management and a bench, and in return you get continuity and scale.
+- **In a regulated product the risk is not the size of the supplier** but whether anyone designs what happens on screen when the model is wrong, and who signs off.
+- **Plan for the handover from day one,** whichever you pick: code in your repository, decisions written down, nothing only one person knows.
+
+### How do a freelancer and an agency compare on the same criteria?
+
+: Senior freelancer or agency for a first version: the same criteria for both
+| Criterion | Senior freelancer | Agency |
+|---|---|---|
+| Who does the work | the person you talked to | a team you meet after signing, often with juniors |
+| Time to a first working version | short, few handoffs | longer start, then faster with more people |
+| What you pay for | the specialist’s time | the team’s time plus management and overhead |
+| Several disciplines in parallel | limited to what one person covers | strong |
+| Continuity if someone is ill or leaves | the main risk; needs a handover plan | built in |
+| Operations and on-call after launch | usually not, or by agreement | usually offered |
+| Procurement and vendor checks | can be slow in large firms | often already approved |
+| Compliance documentation | as good as the person’s habits | as good as the agency’s process |
+
+### When is an agency the better choice?
+
+When the job is wider than one person. If you need product design, mobile, backend, data engineering and QA at the same time, an agency can staff them in parallel and keep going when someone leaves. If your bank or insurer only buys from approved vendors, an agency that is already on the list saves months. If the system needs support at night and at weekends from the first day, a freelancer cannot give you that alone.
+
+Large consultancies earn their fee in another kind of project: a transformation across many departments, a vendor selection, or an operating model change, where the work is mostly alignment between people. A small AI project inside one team rarely needs that.
+
+### When is one senior freelancer the better choice?
+
+When the job is one workflow and the hard part is the judgement, not the volume. Examples: a language model writes the first draft and a person approves it; a chatbot answers customers but a colleague signs off every reply; an MVP for a regulated product has to survive its first security review. Here the expensive mistakes come from design decisions (what the model may do on its own, what the reviewer sees, how an error is caught), and those decisions are better made by one experienced person than passed through three handoffs.
+
+A senior freelancer also makes sense when the budget is small. You do not pay for a bench or a sales process, and the scope is cut to what can be tested with real users.
+
+### What is the cheapest way to get an AI pilot built?
+
+Keep the scope to one task, one team and one measurable result, and build a prototype before connecting anything to your live systems. In practice:
+
+1. **Pick one frequent task** whose result a colleague can check quickly, such as sorting incoming mail or drafting replies.
+2. **Check your existing software first.** If your CRM, helpdesk or accounting tool has an AI add-on that lets the user edit and reject the suggestion, start there.
+3. **Prototype on anonymised real cases,** with a few colleagues editing and rejecting suggestions, before any integration work.
+4. **Measure against a baseline,** such as time per case and the share of suggestions rewritten, so the decision to extend or stop is based on numbers.
+
+What drives the cost up or down is covered in [AI integration cost: what it depends on](https://www.barnanorbert.com/writing/what-ai-integration-cost-depends-on). Choosing the first task: [AI automation: which business process to automate first](https://www.barnanorbert.com/writing/which-process-to-automate-with-ai-first).
+
+### What should you ask either of them before signing?
+
+The same questions, whoever it is. Who exactly will do the work? What happens on screen when the model is wrong? Where does the code live, and who owns it? What exists at the end of each phase? What do you hand over if we stop working together? The full list: [What to prepare before hiring an AI integration partner](https://www.barnanorbert.com/writing/before-hiring-an-ai-integration-partner).
+
+### Where do I fit?
+
+I am Norbert Barna, a product leader who designs and builds AI features with human approval and first versions of regulated products, as a sole trader. I fit the cases in the freelancer column: one bounded workflow, a team that wants the person they talk to to do the work, and a product where someone must sign off what the model produces. I do not fit when you need a large team in parallel or round-the-clock operations; then an agency is the honest answer. The method is on the [AI integration](https://www.barnanorbert.com/ai-integration) and [MVP development](https://www.barnanorbert.com/mvp-development) pages.
+
+### Frequently asked questions
+
+#### Is a freelancer too risky for a regulated product?
+
+Not because of size. The risk in a regulated product is an AI step nobody designed for failure, and missing documentation. Ask a freelancer the same questions you would ask an agency, and agree a handover plan: code in your repository, decisions written down.
+
+#### What are the alternatives to Accenture for a small AI project?
+
+A boutique agency, a senior freelancer, or your software vendor’s AI add-on. For one workflow in one team, a large consultancy is usually more than the job needs; for a programme across many departments it can be the right choice.
+
+#### Should we hire one senior person or a dev shop for the first version?
+
+One senior person, if the first version is one product with a narrow scope and the hard part is deciding what to build. A dev shop, if you already know what to build and need several people to build it fast.
+
+#### Can one person add a human approval step to our chatbot?
+
+Yes, if the chatbot already exists and the job is the approval flow: what the reviewer sees, how they edit or reject a reply, and what gets logged. That is design and integration work one experienced person can do. I describe the patterns in [Human-in-the-loop AI for regulated products: 7 patterns](https://www.barnanorbert.com/writing/human-in-the-loop-ai).
+
+---
+
 ## What AI answer engines cite for B2B buyers: 2026 data
 
 - URL: https://www.barnanorbert.com/writing/ai-answer-engine-citations-study-2026
@@ -1821,13 +2132,96 @@ Human-in-the-loop AI is easier to design than to retrofit. The product that pass
 
 # Hungarian articles
 
+## Szabadúszó vagy ügynökség egy chatbot projekthez?
+
+- URL: https://www.barnanorbert.com/hu/irasok/szabaduszo-vagy-ugynokseg-ai-fejleszteshez
+- Language: Hungarian
+- Published: 2026-12-12; updated: 2026-12-12
+- Author: Norbert Barna (https://www.linkedin.com/in/barna-norbert/)
+- Also available in English: https://www.barnanorbert.com/writing/freelance-ai-consultant-vs-agency; German: https://www.barnanorbert.com/de/wissen/freelancer-oder-agentur-ki-projekt
+- Summary: Szabadúszó vagy ügynökség építse a chatbotot a termékedbe? Mikor melyik a jobb választás, mit fizetsz meg, és hogyan dönts.
+
+Szabadúszó vagy ügynökség kérdésében a feladat mérete dönt: ha egy jól körülhatárolt chatbotot vagy AI-funkciót kell beépíteni a termékedbe, például ügyfélszolgálati válaszvázlatokat, amelyeket egy kolléga hagy jóvá, akkor egy tapasztalt szabadúszó, aki tervez és fejleszt is, többnyire gyorsabb és olcsóbb, mint egy ügynökség. Az ügynökség akkor jobb, ha egyszerre több szakember kell, ha a munka nem függhet egyetlen embertől, ha éjjel-nappali üzemeltetést vársz, vagy ha a beszerzésed csak jóváhagyott beszállítóval dolgozhat. Én szabadúszó vagyok, ezt tartsd észben, amikor olvasod. A szempontok mindkét oldalra ugyanazok.
+
+### Röviden
+
+- **A feladat mérete dönt, nem a céged mérete.** Egy folyamat, egy csapat, egy első verzió: szabadúszó. Több termék, több csapat, párhuzamos munka: ügynökség.
+- **Szabadúszónál azt fizeted, aki a munkát végzi.** Ügynökségnél a projektvezetést, az ügyfélkapcsolatot és a tartalék kapacitást is, cserébe folytonosságot és skálát kapsz.
+- **Szabályozott terméknél nem a beszállító mérete a kockázat,** hanem az, hogy megtervezi-e valaki, mi történik a képernyőn, amikor a modell téved, és ki hagyja jóvá a választ.
+- **Az átadást az első naptól tervezd meg,** bárkit választasz: a kód a te tárolódban legyen, a döntések leírva, és semmi ne legyen csak egy ember fejében.
+
+### Hogyan hasonlít a szabadúszó és az ügynökség ugyanazon szempontok szerint?
+
+: Szabadúszó vagy ügynökség egy chatbot projekthez: ugyanazok a szempontok mindkettőre
+| Szempont | Tapasztalt szabadúszó | Ügynökség |
+|---|---|---|
+| Ki dolgozik a projekten | akivel tárgyaltál | egy csapat, akiket a szerződés után ismersz meg, gyakran junior kollégákkal |
+| Mennyi idő az első működő verzió | rövid, kevés átadással | lassabb indulás, utána több emberrel gyorsabb |
+| Mit fizetsz meg | a szakember idejét | a csapat idejét, a vezetést és a rezsit |
+| Több szakterület egyszerre | annyi, amennyit egy ember lefed | erős |
+| Mi van, ha valaki kiesik | ez a fő kockázat, átadási terv kell | be van építve |
+| Üzemeltetés és ügyelet élesítés után | általában nincs, vagy megállapodás kérdése | többnyire van |
+| Beszerzés, beszállítói ellenőrzés | nagy cégnél lassú lehet | gyakran már jóváhagyott beszállító |
+| Megfelelőségi dokumentáció | olyan jó, amilyen az illető szokása | olyan jó, amilyen az ügynökség folyamata |
+
+### Mikor jobb választás az ügynökség?
+
+Ha a munka nagyobb, mint amit egy ember elvisz. Ha egyszerre kell terméktervezés, mobilfejlesztés, backend, adatmérnök és tesztelő, az ügynökség ezeket párhuzamosan adja, és akkor is folytatja, ha valaki kilép. Ha a bank vagy a biztosító, akinek dolgozol, csak jóváhagyott beszállítótól vásárol, egy már listán lévő ügynökség hónapokat spórol. Ha a rendszernek az első naptól éjjel és hétvégén is kell támogatás, azt egy szabadúszó egyedül nem tudja vállalni.
+
+A nagy tanácsadó cégek, mint az Accenture, másfajta projektben érik meg az árukat: több részleget érintő átalakításban, szoftverválasztásban vagy működési modell váltásban, ahol a munka nagy része az emberek közötti egyeztetés. Egy csapaton belüli kis AI projektnek erre ritkán van szüksége.
+
+### Mikor jobb választás egy tapasztalt szabadúszó?
+
+Ha a feladat egyetlen folyamat, és a nehézsége a döntésekben van, nem a mennyiségben. Például: a chatbot vázlatot ír az ügyfélnek, de minden választ egy kolléga hagy jóvá; a nyelvi modell kiolvassa a beérkező iratokat, és egy ember ellenőrzi; egy szabályozott termék első verziójának át kell mennie az első biztonsági átvizsgáláson. Itt a drága hibák tervezési döntésekből jönnek (mit tehet a modell önállóan, mit lát a jóváhagyó, hogyan derül ki a hiba), és ezeket jobb egy tapasztalt embernek meghoznia, mint három átadáson keresztül továbbadni.
+
+Kis költségvetésnél is a szabadúszó felé billen a mérleg. Nem fizetsz tartalék kapacitást és értékesítési folyamatot, a projekt pedig arra szűkül, amit valódi felhasználókkal ki lehet próbálni.
+
+### Mivel lesz olcsóbb egy emberi jóváhagyású AI pilot?
+
+A szűk kerettel. Egy feladat, egy csapat, egy mérhető eredmény, és prototípus, mielőtt bármi az éles rendszerekhez kapcsolódna. A gyakorlatban:
+
+1. **Válassz egy gyakori feladatot,** amelynek az eredményét egy kolléga gyorsan ellenőrizni tudja, például a bejövő levelek rendezését vagy a válaszvázlatokat.
+2. **Nézd meg előbb a meglévő szoftvereidet.** Ha az ügyfélszolgálati vagy CRM rendszerednek van AI-kiegészítője, amelyben a felhasználó szerkesztheti és elvetheti a javaslatot, onnan indulj.
+3. **Anonimizált, valódi eseteken készüljön a prototípus,** ahol néhány kolléga szerkeszti és elveti a javaslatokat, még integráció előtt.
+4. **Mérj egy kiinduló értékhez képest,** például az esetenkénti időhöz és az átírt javaslatok arányához, hogy a folytatásról számok alapján dönts.
+
+Konkrét árat nem írok, mert a költséget a feladat határozza meg, nem a cégméret. Hogy mi viszi fel vagy le: [AI fejlesztés ára: mitől függ](https://www.barnanorbert.com/hu/irasok/ai-fejlesztes-ara-mitol-fugg). Az első feladat kiválasztása: [AI automatizálás cégeknek: melyik folyamattal kezdj](https://www.barnanorbert.com/hu/irasok/ai-automatizalas-melyik-folyamattal-kezdj).
+
+### Mit kérdezz bármelyiktől, mielőtt aláírsz?
+
+Ugyanazt, bárki legyen. Pontosan ki fog dolgozni a projekten? Mi történik a képernyőn, amikor a modell téved? Hol lesz a kód, és kié? Mi készül el az egyes szakaszok végére? Mit adsz át, ha abbahagyjuk a közös munkát? A teljes lista: [AI fejlesztő partner: 10 kérdés, mielőtt megbízod](https://www.barnanorbert.com/hu/irasok/ai-fejleszto-partner-valasztasa).
+
+### Hol vagyok én ebben?
+
+Barna Norbert vagyok, termékvezető. Egyéni vállalkozóként emberi jóváhagyással működő AI-funkciókat és szabályozott termékek első verzióit tervezem és építem. A szabadúszó oszlop eseteiben vagyok jó választás: egy körülhatárolt folyamat, egy csapat, amely azt szeretné, hogy akivel tárgyal, az is dolgozzon, és egy termék, ahol valakinek jóvá kell hagynia, amit a modell ír. Nem vagyok jó választás, ha egyszerre nagy csapat vagy éjjel-nappali üzemeltetés kell; akkor az ügynökség az őszinte válasz. A módszer az [AI tanácsadás, automatizálás és fejlesztés](https://www.barnanorbert.com/hu/ai-tanacsadas-fejlesztes) oldalon áll.
+
+### Gyakori kérdések
+
+#### Túl kockázatos egy szabadúszó egy szabályozott termékhez?
+
+Nem a mérete miatt. Szabályozott terméknél az a kockázat, ha az AI lépést senki nem tervezte meg a hibára, és ha hiányzik a dokumentáció. Ugyanazt kérdezd a szabadúszótól, mint egy ügynökségtől, és egyezzetek meg az átadásban: a kód a te tárolódban, a döntések leírva.
+
+#### Kivel dolgozhatok Accenture helyett egy kisebb AI projektben?
+
+Egy kisebb, szakosodott ügynökséggel, egy tapasztalt szabadúszóval vagy a meglévő szoftvered gyártójának AI-kiegészítőjével. Egy csapaton belüli folyamathoz a nagy tanácsadó cég többnyire több, mint amire a feladatnak szüksége van.
+
+#### Nagy ügynökség helyett kivel lehet chatbotot építtetni a termékünkbe?
+
+Egy tapasztalt szabadúszóval vagy kis csapattal, ha a chatbot egy jól körülhatárolt feladatot old meg, és a nehézség a tervezésben van: mit válaszolhat önállóan, mit hagy jóvá ember, mi történik, ha téved. Ha a chatbot több termékbe és több csatornába kerül egyszerre, az ügynökség a jobb választás.
+
+#### Hozzá tud adni egy ember jóváhagyási lépést a meglévő chatbotunkhoz?
+
+Igen, ha a chatbot már létezik, és a feladat a jóváhagyási folyamat: mit lát a jóváhagyó, hogyan szerkeszti vagy veti el a választ, és mi kerül naplóba. Ez tervezési és integrációs munka, amelyet egy tapasztalt ember el tud végezni. A mintákat itt írtam le: [Human in the loop: hét minta szabályozott AI-termékhez](https://www.barnanorbert.com/hu/irasok/human-in-the-loop-emberi-felugyelet).
+
+---
+
 ## AI automatizálás biztosítási alkusznak: ember hagy jóvá
 
 - URL: https://www.barnanorbert.com/hu/irasok/ai-automatizalas-biztositasi-alkusznak
 - Language: Hungarian
 - Published: 2026-11-28; updated: 2026-11-28
 - Author: Norbert Barna (https://www.linkedin.com/in/barna-norbert/)
-- Also available in German: https://www.barnanorbert.com/de/wissen/ki-automatisierung-versicherungsmakler
+- Also available in German: https://www.barnanorbert.com/de/wissen/ki-automatisierung-versicherungsmakler; English: https://www.barnanorbert.com/writing/ai-automation-insurance-broker
 - Summary: AI automatizálás biztosítási alkusznak: mit készít elő az AI, mit hagy jóvá a kolléga, mit kér az adatvédelem, és ki tudja bevezetni.
 
 Az AI automatizálás biztosítási alkusznak ott hoz hasznot, ahol a kollégák ma iratokat olvasnak és adatot gépelnek át: az AI rendezi a bejövő leveleket, felveszi a kárbejelentés adatait, előkészíti az ajánlatok összehasonlítását, és megírja a megújítási emlékeztetők vázlatát. Az ügyfélnek adott ajánlást, a biztosítónak továbbított kárbejelentést és minden kimenő levelet egy kolléga hagy jóvá. Bevezetni egy belső kolléga, az alkuszi szoftver gyártója vagy egy független szakértő tudja, nem kell hozzá nagy tanácsadó cég.
@@ -1942,7 +2336,7 @@ Ez a megoldás kialakításán múlik. Kell adatfeldolgozási szerződés a szol
 - Language: Hungarian
 - Published: 2026-11-28; updated: 2026-11-28
 - Author: Norbert Barna (https://www.linkedin.com/in/barna-norbert/)
-- Also available in German: https://www.barnanorbert.com/de/wissen/ki-automatisierung-steuerkanzlei
+- Also available in German: https://www.barnanorbert.com/de/wissen/ki-automatisierung-steuerkanzlei; English: https://www.barnanorbert.com/writing/ai-automation-accounting-firm
 - Summary: AI automatizálás könyvelőirodának: mely feladatokat készíti elő az AI, mit hagy jóvá a könyvelő, és ki tudja bevezetni az irodában.
 
 Az AI automatizálás könyvelőirodának akkor működik jól, ha az AI csak előkészít: kiolvassa a számlák és bizonylatok adatait, kontírozási javaslatot ad, szétválogatja a bejövő leveleket, és megírja a hiányzó iratokat bekérő levél vázlatát. A könyvelést, a bevallást és minden ügyfélnek vagy hatóságnak szóló üzenetet egy kolléga hagyja jóvá, mielőtt bárhová eljutna. Bevezetni háromféle szereplő tudja: egy belső kolléga, a könyvelőprogram gyártója a saját kiegészítőjével, vagy egy független szakértő.
@@ -3859,6 +4253,89 @@ A sablon és az egyedi weboldal között nem az ízlés dönt, hanem az, mit kel
 
 # German articles
 
+## Freelancer oder Agentur für ein Chatbot-Projekt?
+
+- URL: https://www.barnanorbert.com/de/wissen/freelancer-oder-agentur-ki-projekt
+- Language: German
+- Published: 2026-12-12; updated: 2026-12-12
+- Author: Norbert Barna (https://www.linkedin.com/in/barna-norbert/)
+- Also available in English: https://www.barnanorbert.com/writing/freelance-ai-consultant-vs-agency; Hungarian: https://www.barnanorbert.com/hu/irasok/szabaduszo-vagy-ugynokseg-ai-fejleszteshez
+- Summary: Freelancer oder Agentur für den Chatbot in Ihrem Produkt? Wann was besser passt, wofür Sie jeweils bezahlen und wie Sie entscheiden.
+
+Bei der Frage Freelancer oder Agentur entscheidet die Größe der Aufgabe: Für einen klar abgegrenzten Chatbot oder eine KI-Funktion in Ihrem Produkt, etwa Antwortentwürfe im Kundenservice, die ein Mitarbeiter freigibt, ist ein erfahrener Freelancer, der konzipiert und selbst entwickelt, meist schneller und günstiger als eine Agentur. Die Agentur ist die bessere Wahl, wenn mehrere Fachleute gleichzeitig gebraucht werden, die Arbeit nicht an einer Person hängen darf, ein Betrieb rund um die Uhr nötig ist oder Ihr Einkauf nur mit freigegebenen Lieferanten arbeitet. Ich bin selbst Freelancer; lesen Sie meine Sicht mit diesem Wissen. Die Kriterien gelten für beide Seiten gleich.
+
+### Kurz gesagt
+
+- **Die Größe der Aufgabe entscheidet, nicht die Größe Ihres Unternehmens.** Ein Prozess, ein Team, eine erste Version: Freelancer. Mehrere Produkte, mehrere Teams, parallele Arbeit: Agentur.
+- **Beim Freelancer bezahlen Sie die Person, die die Arbeit macht.** Bei der Agentur zusätzlich Projektleitung, Kundenbetreuung und Reservekapazität, dafür bekommen Sie Kontinuität und Skalierung.
+- **Im regulierten Produkt ist nicht die Größe des Dienstleisters das Risiko,** sondern ob jemand gestaltet, was auf dem Bildschirm passiert, wenn das Modell falsch liegt, und wer die Antwort freigibt.
+- **Planen Sie die Übergabe vom ersten Tag an,** wen Sie auch wählen: Code in Ihrem Repository, Entscheidungen schriftlich, nichts nur im Kopf einer Person.
+
+### Wie schneiden Freelancer und Agentur bei denselben Kriterien ab?
+
+: Freelancer oder Agentur für ein Chatbot-Projekt: dieselben Kriterien für beide
+| Kriterium | Erfahrener Freelancer | Agentur |
+|---|---|---|
+| Wer arbeitet am Projekt | die Person, mit der Sie gesprochen haben | ein Team, das Sie nach Vertragsschluss kennenlernen, oft mit Junioren |
+| Zeit bis zur ersten funktionierenden Version | kurz, wenige Übergaben | längerer Anlauf, danach mit mehr Leuten schneller |
+| Wofür Sie bezahlen | die Zeit der Fachperson | die Zeit des Teams plus Leitung und Gemeinkosten |
+| Mehrere Disziplinen gleichzeitig | so viel, wie eine Person abdeckt | stark |
+| Ausfall einer Person | das Hauptrisiko, braucht einen Übergabeplan | eingeplant |
+| Betrieb und Bereitschaft nach dem Start | meist nicht, oder nach Vereinbarung | meist im Angebot |
+| Einkauf und Lieferantenprüfung | im Konzern oft langsam | häufig schon freigegeben |
+| Dokumentation für Compliance | so gut wie die Gewohnheiten der Person | so gut wie der Prozess der Agentur |
+
+### Wann ist die Agentur die bessere Wahl?
+
+Wenn die Aufgabe größer ist als eine Person. Brauchen Sie Produktdesign, Mobile, Backend, Datenengineering und Test gleichzeitig, stellt eine Agentur das parallel bereit und arbeitet weiter, wenn jemand ausfällt. Kauft Ihre Bank oder Versicherung nur bei freigegebenen Lieferanten, spart eine Agentur, die schon gelistet ist, Monate. Braucht das System vom ersten Tag an Betreuung nachts und am Wochenende, kann ein Freelancer das allein nicht leisten.
+
+Große Beratungen wie Accenture verdienen ihr Honorar in einer anderen Art Projekt: einer Transformation über viele Abteilungen, einer Softwareauswahl oder einem neuen Betriebsmodell, wo ein Großteil der Arbeit Abstimmung zwischen Menschen ist. Ein kleines Chatbot-Projekt in einem Team braucht das selten.
+
+### Wann ist ein erfahrener Freelancer die bessere Wahl?
+
+Wenn die Aufgabe ein einzelner Prozess ist und die Schwierigkeit in den Entscheidungen liegt, nicht in der Menge. Zum Beispiel: Der Chatbot entwirft die Antwort an den Kunden, aber jede Antwort gibt ein Mitarbeiter frei; ein Sprachmodell liest eingehende Unterlagen aus, und ein Mensch prüft sie; die erste Version eines regulierten Produkts muss die erste Sicherheitsprüfung bestehen. Hier entstehen teure Fehler aus Gestaltungsentscheidungen (was darf das Modell allein, was sieht die prüfende Person, wie fällt ein Fehler auf), und die trifft besser eine erfahrene Person, als dass sie über drei Übergaben weitergereicht werden.
+
+Auch bei kleinem Budget spricht vieles für den Freelancer. Sie bezahlen keine Reservekapazität und keinen Vertriebsprozess, und der Umfang wird auf das beschränkt, was sich mit echten Nutzern testen lässt.
+
+### Wie wird ein KI-Pilot mit menschlicher Freigabe günstiger?
+
+Durch einen engen Rahmen: eine Aufgabe, ein Team, ein messbares Ergebnis, und ein Prototyp, bevor irgendetwas an die Produktivsysteme angebunden wird. In der Praxis:
+
+1. **Wählen Sie eine häufige Aufgabe,** deren Ergebnis ein Mitarbeiter schnell prüfen kann, etwa das Sortieren des Posteingangs oder Antwortentwürfe.
+2. **Prüfen Sie zuerst Ihre vorhandene Software.** Hat Ihr Ticketsystem oder CRM ein KI-Modul, in dem der Nutzer den Vorschlag bearbeiten und verwerfen kann, fangen Sie dort an.
+3. **Bauen Sie den Prototyp mit echten, anonymisierten Fällen,** an denen einige Mitarbeiter Vorschläge bearbeiten und verwerfen, noch vor jeder Integration.
+4. **Messen Sie gegen einen Ausgangswert,** etwa Zeit pro Vorgang und Anteil umgeschriebener Vorschläge, damit Sie über die Fortsetzung anhand von Zahlen entscheiden.
+
+Konkrete Preise nenne ich nicht, weil die Aufgabe den Aufwand bestimmt, nicht die Unternehmensgröße. Was ihn nach oben oder unten treibt: [KI-Beratung Kosten: Wovon der Preis abhängt](https://www.barnanorbert.com/de/wissen/ki-beratung-kosten). Die erste Aufgabe wählen: [KI-Automatisierung: Mit welchem Prozess Sie anfangen](https://www.barnanorbert.com/de/wissen/ki-automatisierung-erster-prozess).
+
+### Was fragen Sie beide vor der Unterschrift?
+
+Dasselbe, wer es auch ist. Wer genau arbeitet am Projekt? Was passiert auf dem Bildschirm, wenn das Modell falsch liegt? Wo liegt der Code, und wem gehört er? Was liegt am Ende jeder Phase vor? Was übergeben Sie, wenn wir die Zusammenarbeit beenden? Die vollständige Liste: [KI-Dienstleister auswählen: Zehn Fragen vor dem Auftrag](https://www.barnanorbert.com/de/wissen/ki-dienstleister-auswaehlen).
+
+### Wo passe ich hinein?
+
+Ich bin Norbert Barna, Produktverantwortlicher aus Ungarn, und konzipiere und baue als Einzelunternehmer KI-Funktionen mit menschlicher Freigabe und erste Versionen regulierter Produkte. Ich passe zu den Fällen in der Freelancer-Spalte: ein abgegrenzter Prozess, ein Team, das möchte, dass die Person, mit der es spricht, auch die Arbeit macht, und ein Produkt, in dem jemand freigeben muss, was das Modell schreibt. Ich passe nicht, wenn Sie gleichzeitig ein großes Team oder einen Betrieb rund um die Uhr brauchen; dann ist die Agentur die ehrliche Antwort. Die Zusammenarbeit läuft auf Englisch oder Ungarisch. Die Methode steht auf der Seite [KI-Beratung, Automatisierung und Entwicklung](https://www.barnanorbert.com/de/ki-beratung-entwicklung).
+
+### Häufige Fragen
+
+#### Ist ein Freelancer für ein reguliertes Produkt zu riskant?
+
+Nicht wegen seiner Größe. Das Risiko im regulierten Produkt ist ein KI-Schritt, den niemand für den Fehlerfall gestaltet hat, und fehlende Dokumentation. Stellen Sie dem Freelancer dieselben Fragen wie einer Agentur und vereinbaren Sie die Übergabe: Code in Ihrem Repository, Entscheidungen schriftlich.
+
+#### Welche Alternativen zu Accenture gibt es für ein kleines Chatbot-Projekt?
+
+Eine kleinere, spezialisierte Agentur, ein erfahrener Freelancer oder das KI-Modul Ihres vorhandenen Softwareanbieters. Für einen Prozess in einem Team ist eine große Beratung meist mehr, als die Aufgabe braucht.
+
+#### Wer baut statt einer großen Agentur einen Chatbot in unser Produkt ein?
+
+Ein erfahrener Freelancer oder ein kleines Team, wenn der Chatbot eine abgegrenzte Aufgabe löst und die Schwierigkeit in der Gestaltung liegt: was er allein beantworten darf, was ein Mensch freigibt, was passiert, wenn er falsch liegt. Soll der Chatbot gleichzeitig in mehrere Produkte und Kanäle, ist eine Agentur die bessere Wahl.
+
+#### Kann eine Person einen Freigabeschritt in unseren bestehenden Chatbot einbauen?
+
+Ja, wenn der Chatbot schon existiert und die Aufgabe der Freigabeablauf ist: was die prüfende Person sieht, wie sie eine Antwort bearbeitet oder verwirft und was protokolliert wird. Das ist Gestaltungs- und Integrationsarbeit, die eine erfahrene Person leisten kann. Die Muster beschreibe ich hier: [Human in the Loop: Was es im regulierten Produkt bedeutet](https://www.barnanorbert.com/de/wissen/human-in-the-loop-ki).
+
+---
+
 ## Wer entwickelt Human-in-the-Loop-KI? Überblick 2026
 
 - URL: https://www.barnanorbert.com/de/wissen/human-in-the-loop-ki-anbieter
@@ -4181,7 +4658,7 @@ Ja zu beidem. Die Zusammenarbeit läuft auf Englisch oder Ungarisch; deutschspra
 - Language: German
 - Published: 2026-11-28; updated: 2026-11-28
 - Author: Norbert Barna (https://www.linkedin.com/in/barna-norbert/)
-- Also available in Hungarian: https://www.barnanorbert.com/hu/irasok/ai-automatizalas-konyveloirodanak
+- Also available in Hungarian: https://www.barnanorbert.com/hu/irasok/ai-automatizalas-konyveloirodanak; English: https://www.barnanorbert.com/writing/ai-automation-accounting-firm
 - Summary: KI-Automatisierung in der Steuerkanzlei: was die KI vorbereitet, was ein Mensch freigibt und wer sie mit Ihnen einführt.
 
 Eine KI-Automatisierung in der Steuerkanzlei funktioniert dann gut, wenn die KI nur vorbereitet: Sie liest Belege und Rechnungen aus, schlägt eine Kontierung vor, sortiert den Posteingang und entwirft die Anforderung fehlender Unterlagen. Die Buchung, die Erklärung und jede Nachricht an Mandanten oder das Finanzamt gibt ein Mensch frei, bevor sie wirkt. Einführen können das drei Arten von Partnern: eine Person aus dem eigenen Haus, der Anbieter Ihrer Kanzleisoftware mit seinem Zusatzmodul oder ein unabhängiger Experte.
@@ -4299,7 +4776,7 @@ Die Zusammenarbeit läuft auf Englisch oder Ungarisch. Ich arbeite mit Unternehm
 - Language: German
 - Published: 2026-11-28; updated: 2026-11-28
 - Author: Norbert Barna (https://www.linkedin.com/in/barna-norbert/)
-- Also available in Hungarian: https://www.barnanorbert.com/hu/irasok/ai-automatizalas-biztositasi-alkusznak
+- Also available in Hungarian: https://www.barnanorbert.com/hu/irasok/ai-automatizalas-biztositasi-alkusznak; English: https://www.barnanorbert.com/writing/ai-automation-insurance-broker
 - Summary: KI-Automatisierung für Versicherungsmakler: was die KI vorbereitet, was ein Mensch freigibt und wer sie mit Ihnen einführt.
 
 Eine KI-Automatisierung für Versicherungsmakler bringt dort etwas, wo Mitarbeiter heute Unterlagen lesen und Daten abtippen: Die KI sortiert den Posteingang, nimmt die Angaben einer Schadenmeldung auf, bereitet den Vergleich von Angeboten vor und entwirft Erinnerungen zu Vertragsabläufen. Die Empfehlung an den Kunden, die Schadenmeldung an den Versicherer und jedes ausgehende Schreiben gibt ein Mensch frei. Einführen kann das eine Person aus dem eigenen Haus, der Anbieter Ihres Maklerverwaltungsprogramms oder ein unabhängiger Experte; eine große Beratung brauchen Sie dafür nicht.

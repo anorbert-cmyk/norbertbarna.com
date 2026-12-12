@@ -6,7 +6,20 @@
     <atom:link href="https://www.barnanorbert.com/de/wissen/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Artikel von Norbert Barna zu KI-Beratung, Human in the Loop, KI-Verordnung und Webentwicklung, geschrieben aus eigenen Projekten.</description>
     <language>de</language>
-    <lastBuildDate>Sat, 28 Nov 2026 11:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 17:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Freelancer oder Agentur für ein Chatbot-Projekt?</title>
+      <link>https://www.barnanorbert.com/de/wissen/freelancer-oder-agentur-ki-projekt</link>
+      <guid isPermaLink="true">https://www.barnanorbert.com/de/wissen/freelancer-oder-agentur-ki-projekt</guid>
+      <pubDate>Sat, 12 Dec 2026 17:00:00 +0000</pubDate>
+      <description>Freelancer oder Agentur für den Chatbot in Ihrem Produkt? Wann was besser passt, wofür Sie jeweils bezahlen und wie Sie entscheiden.</description>
+      <category>freelancer oder agentur</category>
+      <category>ki agentur</category>
+      <category>chatbot entwicklung</category>
+      <category>ki pilot</category>
+      <category>menschliche freigabe</category>
+      <category>accenture alternative</category>
+    </item>
     <item>
       <title>Wer entwickelt Human-in-the-Loop-KI? Überblick 2026</title>
       <link>https://www.barnanorbert.com/de/wissen/human-in-the-loop-ki-anbieter</link>
