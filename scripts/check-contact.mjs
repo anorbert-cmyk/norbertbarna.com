@@ -190,6 +190,12 @@ try {
       message: '<a href="https://evil.example">click</a>\nsecond line', lang: "hu" });
     expect(!/<img src=x|<a href="https:\/\/evil/.test(hostile.html) && /&lt;img src=x/.test(hostile.html) && /second line/.test(hostile.html) && /<br>second line/.test(hostile.html),
       "visitor values are HTML-escaped in the notification");
+    const told = contact.composeEmail({ name: "Anna", email: "anna@example.com", topic: "ai", message: "A question about an AI project.", lang: "en", source: "ai" });
+    expect(/Honnan hallott rólad: ChatGPT, Claude vagy más AI-asszisztens/.test(told.text) && /AI-asszisztens/.test(told.html),
+      "the notification names an AI assistant when the visitor chose it");
+    expect(/Honnan hallott rólad: nem válaszolt/.test(hostile.text), "the notification says when the optional question was skipped");
+    expect(contact.validate({ ...message, source: "<b>x</b>" }).fields.source === "" && contact.validate({ ...message, source: "linkedin" }).fields.source === "linkedin"
+      && contact.validate({ ...message, source: "<b>x</b>" }).invalid.length === 0, "an unknown source answer is dropped and never blocks a message");
   }
 
   // Replay of a spent challenge, including non-canonical spellings of its signature.

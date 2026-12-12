@@ -219,6 +219,23 @@ body.contact-page {
 }
 .contact-field[data-field="name"] .contact-input { max-width: 34ch; }
 .contact-field[data-field="email"] .contact-input { max-width: 40ch; }
+/* The one optional question: a native select drawn as a line on the paper,
+   with a small folded chevron in place of the platform arrow. */
+.contact-optional { font-weight: 400; color: var(--contact-muted); }
+.contact-select-wrap { position: relative; max-width: 40ch; }
+.contact-select-wrap::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid var(--contact-navy);
+  border-bottom: 1.5px solid var(--contact-navy);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.contact-select { padding-right: 28px; cursor: pointer; text-overflow: ellipsis; }
 /* The message field grows with its text instead of showing a resize grip. */
 .contact-textarea {
   min-height: 168px;

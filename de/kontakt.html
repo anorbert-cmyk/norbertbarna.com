@@ -40,7 +40,7 @@
   "name": "Kontakt | Webentwicklung und KI-Beratung | Norbert Barna",
   "description": "Schreiben Sie Norbert Barna zu Website- oder App-Entwicklung, KI-Integration oder einer Produktführungsrolle. Antwort auf Englisch.",
   "inLanguage": "de",
-  "dateModified": "2026-10-21",
+  "dateModified": "2026-12-12",
   "isPartOf": {
     "@id": "https://www.barnanorbert.com/#website"
   },
@@ -59,9 +59,9 @@
 <script defer src="/assets/js/analytics-config.js"></script>
 <script defer src="/assets/js/consent.js"></script>
 <script defer src="/assets/js/analytics.js"></script>
-<link rel="stylesheet" href="/assets/css/editorial-sections.35ddaa5c7d18.css"/><link rel="stylesheet" href="/assets/css/compact-navigation.b362bbac52cf.css"/><link rel="stylesheet" href="/assets/css/contact.9c9ae91fe8a1.css"/>
+<link rel="stylesheet" href="/assets/css/editorial-sections.35ddaa5c7d18.css"/><link rel="stylesheet" href="/assets/css/compact-navigation.b362bbac52cf.css"/><link rel="stylesheet" href="/assets/css/contact.5a703bc2a460.css"/>
 <script src="/assets/js/physics.887eb3e3fd2c.js" defer></script>
-<script defer src="/assets/js/contact.8208e5c1291f.js"></script>
+<script defer src="/assets/js/contact.f538f5a27e52.js"></script>
 <link rel="expect" href="#primary-navigation" blocking="render"/></head>
 <body class="works-index contact-page">
 <a class="skip-to-content" href="#main-content">Zum Inhalt springen</a>
@@ -83,7 +83,7 @@
 <p class="contact-noscript contact-unsent" id="contact-unsent">Ihre Nachricht wurde nicht gesendet, weil das Formular noch nicht fertig geladen war. Versuchen Sie es gleich noch einmal, oder schreiben Sie mir auf <a href="https://www.linkedin.com/in/barna-norbert/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="contact-sr"> (öffnet in neuem Tab)</span></a>.</p>
 <div class="contact-error-summary" role="group" tabindex="-1" aria-labelledby="contact-error-summary-title" hidden><h2 class="contact-error-summary-title" id="contact-error-summary-title">Das Formular enthält Fehler</h2><ul class="contact-error-summary-list"></ul></div>
 <fieldset class="contact-fields" role="presentation" disabled>
-<p class="contact-form-note">Alle Felder sind Pflichtfelder.</p>
+<p class="contact-form-note">Alle Felder außer der letzten Frage sind Pflichtfelder.</p>
 <div class="contact-field" data-field="name">
 <label class="contact-label" for="contact-name">Name</label>
 <input id="contact-name" class="contact-input" name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" autocapitalize="words" spellcheck="false" aria-invalid="false"/>
@@ -109,6 +109,10 @@
 <textarea id="contact-message" class="contact-textarea" name="message" rows="6" required minlength="20" maxlength="5000" aria-describedby="contact-message-hint" aria-invalid="false"></textarea>
 <div class="contact-field-foot"><p class="contact-hint" id="contact-message-hint">Mindestens 20 Zeichen, höchstens 3 Links. Ein paar Zeilen zu Ihrem Anliegen reichen völlig.</p><p class="contact-counter" id="contact-message-counter" aria-hidden="true"><span data-contact-count>0</span> / 5000</p><span class="contact-sr" aria-live="polite" data-contact-count-live></span></div>
 <p class="contact-error" id="contact-message-error" hidden></p>
+</div>
+<div class="contact-field contact-field-source" data-field="source">
+<label class="contact-label" for="contact-source">Wie sind Sie auf mich aufmerksam geworden? <span class="contact-optional">(optional)</span></label>
+<div class="contact-select-wrap"><select id="contact-source" class="contact-input contact-select" name="source"><option value="">Bitte auswählen</option><option value="ai">ChatGPT, Claude oder ein anderer KI-Assistent</option><option value="search">Google oder eine andere Suchmaschine</option><option value="linkedin">LinkedIn</option><option value="referral">Durch eine Empfehlung</option><option value="other">Anderswo</option></select></div>
 </div>
 <div class="contact-hp" aria-hidden="true"><label for="contact-website">Bitte leer lassen</label><input id="contact-website" name="hp_7f3" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore/></div>
 </fieldset>

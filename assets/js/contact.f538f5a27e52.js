@@ -291,6 +291,7 @@
     name: form.querySelector("#contact-name"),
     email: form.querySelector("#contact-email"),
     message: form.querySelector("#contact-message"),
+    source: form.querySelector("#contact-source"),
     honeypot: form.querySelector("#contact-website")
   };
   var topicGroup = form.querySelector(".contact-topics");
@@ -783,6 +784,7 @@
       email: fields.email.value.trim(),
       topic: topic ? topic.value : "",
       message: fields.message.value,
+      source: fields.source ? fields.source.value : "",
       hp_7f3: fields.honeypot ? fields.honeypot.value : "",
       "cf-turnstile-response": captcha.token || "",
       token: ready.token,
@@ -1048,7 +1050,11 @@
       return node;
     }
     Array.prototype.forEach.call(scope.querySelectorAll(".contact-label"), function (node) { place(node, node.textContent, false, true); });
-    Array.prototype.forEach.call(scope.querySelectorAll(".contact-input"), function (node) { place(node, node.value, true); });
+    Array.prototype.forEach.call(scope.querySelectorAll(".contact-input"), function (node) {
+      // A select prints the answer it shows, never its code.
+      var text = node.tagName === "SELECT" ? (node.value && node.selectedIndex > 0 ? node.options[node.selectedIndex].text : "") : node.value;
+      place(node, text, true);
+    });
     Array.prototype.forEach.call(scope.querySelectorAll(".contact-textarea"), function (node) { place(node, node.value, false); });
     var chosen = scope.querySelector(".contact-topic-input:checked");
     if (chosen) {
@@ -1458,6 +1464,7 @@
     // Name and address stay; the new message starts clean.
     topics.forEach(function (input) { input.checked = false; });
     if (fields.message) fields.message.value = "";
+    if (fields.source) fields.source.value = "";
     if (fields.honeypot) fields.honeypot.value = "";
     edited = {};
     ORDER.forEach(clearError);

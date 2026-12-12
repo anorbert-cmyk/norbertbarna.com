@@ -288,8 +288,8 @@ try {
       await open(`${probeUrl}/missing`, person);
       for (const headers of disguised) await open(`${probeUrl}/web-development`, headers);
       await open(`${probeUrl}/web-development?analytics_test=1`, { ...opened, "user-agent": chrome });
-      analytics.contactDelivered("de");
-      analytics.contactDelivered("fr");
+      analytics.contactDelivered("de", "ai");
+      analytics.contactDelivered("fr", "<script>");
       await new Promise((done) => setTimeout(done, 50));
       await analytics.flush();
     } finally {
@@ -311,7 +311,8 @@ try {
     assert(sent.slice(5).every((event) => event.distinct_id === "anonymous-visitor"), "server_pageview: every visitor shares one id");
     assert(campaign.properties.is_test === false && check.properties.is_test === true && check.properties.path === "/web-development", "server_pageview: only a page opened with ?analytics_test=1 is marked as a test");
     assert(enquiry.properties.page_language === "de" && other.properties.page_language === "en" && enquiry.properties.is_test === false, "server_contact_form_submitted carries the form language only");
-    assert(Object.keys(enquiry.properties).sort().join() === "$geoip_disable,$ip,$lib,$process_person_profile,agent,is_test,page_language", `server_contact_form_submitted: unexpected properties ${Object.keys(enquiry.properties).join()}`);
+    assert(enquiry.properties.heard_from === "ai" && other.properties.heard_from === "none", "server_contact_form_submitted carries only a known 'How did you hear about me?' answer");
+    assert(Object.keys(enquiry.properties).sort().join() === "$geoip_disable,$ip,$lib,$process_person_profile,agent,heard_from,is_test,page_language", `server_contact_form_submitted: unexpected properties ${Object.keys(enquiry.properties).join()}`);
     assert(campaign.properties.path === "/web-development" && campaign.properties.page_language === "en" && campaign.properties.page_type === "service" && campaign.properties.is_entry === true && campaign.properties.acquisition_source === "newsletter" && campaign.properties.$device_type === "Desktop", `server_pageview: campaign visit, got ${JSON.stringify(campaign.properties)}`);
     assert(search.properties.path === "/de/wissen" && search.properties.page_language === "de" && search.properties.page_type === "writing_index" && search.properties.acquisition_source === "google" && search.properties.acquisition_channel === "organic_search" && search.properties.$device_type === "Mobile", `server_pageview: search visit, got ${JSON.stringify(search.properties)}`);
     assert(inside.properties.is_entry === false && inside.properties.acquisition_channel === "internal", "server_pageview: a move inside the site is not a new visit");
