@@ -116,10 +116,10 @@ Ranked by how many buying prompts each can move; alternatives, vs and price prom
 2. **Done (PR #146): freelancer vs agency, EN/HU/DE.** Answers p11, p13, p15, p17, p31 in each market (15 prompts, 13 of 13 answers open ground on p15 and p17).
 3. **Done (PR #146): EN insurance broker and accounting firm pages.** p07, p09, p29, p30 in EN.
 4. **Get onto the editorial lists in `outreach-2026-12-12.md` group A** (drafts only, Norbi sends): kdconsulting.hu, drweb.de, businesscloud.co.uk, plus the HU business press. These lists are cited for p01, p11, p12, p33 (alternatives and best questions).
-5. **Decide on directory profiles** (group B). Clutch is the most cited source in HU and EN discovery answers. This conflicts with the LinkedIn-only decision of 2026-10-21, so it is Norbi's call.
+5. **Directory profiles: decided against** (Norbi, 2026-12-12). LinkedIn stays the only profile, so the outreach goes to editorial lists, press and LinkedIn articles.
 6. **Publish the three new articles as LinkedIn articles** linking back (LinkedIn is cited in EN and HU answers; no new profile needed).
 7. **Write the p14 page** (alternatives to no-code automation when a person approves each step), EN/HU/DE, with facts about the tools checked against their documentation.
-8. **Work pages: say in what role each case was done** (employer, client project, through which company) on the Bitpanda and Benker pages, so engines stop reading them as VP roles (Gemini EN b06). Needs the facts from Norbi.
+8. **Work pages: say in what role each case was done.** Done 2026-12-12: the Bitpanda and Benker pages now say he was the product lead, in all three languages, so engines stop reading them as VP roles (Gemini EN b06).
 9. **German market: answer the language objection on the page Gemini reads.** Gemini DE b05 calls EN/HU-only communication a reason to pick a large consultancy; `/de/ki-beratung-entwicklung` already states the languages; what is missing is how it works in practice for a German team (for example whether German source documents and German interface text are handled, and how). Needs the facts from Norbi.
 10. **Track the untracked competitors** in `brand.json` (section 6) so the next runs report share of voice against them.
 
