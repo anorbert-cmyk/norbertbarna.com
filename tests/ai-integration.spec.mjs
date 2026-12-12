@@ -402,11 +402,8 @@ for (const [language, path] of ROUTES) {
       await page.keyboard.press("Tab");
       await expectFocusedLinkPainted(page, page.locator(`${chapter} .ai-chapter-cta a.hero-work-link`));
     }
-    for (const slug of ["instructure", "raiffeisen", "kineticare"]) {
-      await page.keyboard.press("Tab");
-      await expectFocusedLinkPainted(page, page.locator(`#selected-work a[href="${caseHref(language, slug)}"]`));
-    }
-    for (const href of [caseHref(language, "sportsgambit"), `${aboutHref(language)}#perspective`]) {
+    // The section lede links the About perspective, then every project row is one link.
+    for (const href of [`${aboutHref(language)}#perspective`, ...["instructure", "raiffeisen", "kineticare", "sportsgambit"].map((slug) => caseHref(language, slug))]) {
       await page.keyboard.press("Tab");
       await expectFocusedLinkPainted(page, page.locator(`#selected-work a[href="${href}"]`));
     }

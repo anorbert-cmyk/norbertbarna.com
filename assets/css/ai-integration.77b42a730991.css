@@ -139,10 +139,8 @@ html:is([lang="hu"], [lang="de"]) .ai-hero h1 { font-size: clamp(3rem, 5.1vw, 5.
 .ai-related { padding: clamp(64px, 8vw, 120px) var(--ai-gutter); }
 .ai-related-head { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; align-items: start; margin-bottom: 48px; }
 .ai-related h2 { max-width: 17ch; font-size: clamp(2.125rem, 3.5vw, 3.5rem); line-height: 1.05; }
-.ai-related-context { max-width: 62ch; margin: 0 0 32px; font-size: 1rem; line-height: 1.65; }
-.ai-related-context p + p { margin-top: 18px; }
-.ai-related-context a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.ai-related-context-after { margin: 32px 0 0; }
+.ai-related-lede { max-width: 52ch; margin-top: 20px; font-size: 1rem; line-height: 1.65; text-wrap: pretty; }
+.ai-related-lede a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .ai-related-list { list-style: none; padding: 0; border-top: 1px solid var(--ai-rule); }
 .ai-related-list li { border-bottom: 1px solid var(--ai-rule); }
 .ai-related-list a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding: 24px 0; text-decoration: none; }
