@@ -115,13 +115,13 @@ Ranked by how many buying prompts each can move; alternatives, vs and price prom
 1. **Done (PR #146): identity.** One sentence on each About page saying who he is, in both name orders, and `alternateName`, nationality, languages and LinkedIn `sameAs` in the Person schema. Targets the 6 branded prompts in 3 markets, where Claude failed every time and three engines mixed in namesakes (section 9).
 2. **Done (PR #146): freelancer vs agency, EN/HU/DE.** Answers p11, p13, p15, p17, p31 in each market (15 prompts, 13 of 13 answers open ground on p15 and p17).
 3. **Done (PR #146): EN insurance broker and accounting firm pages.** p07, p09, p29, p30 in EN.
-4. **Get onto the editorial lists in `outreach-2026-12-12.md` group A** (drafts only, Norbi sends): kdconsulting.hu, drweb.de, businesscloud.co.uk, plus the HU business press. These lists are cited for p01, p11, p12, p33 (alternatives and best questions).
+4. **Get onto the editorial lists in `outreach-2026-12-12.md` group A** (drafts ready 2026-12-12 in the project files, `seo/outreach/aeo-2026-12-drafts.md`; Norbi sends): kdconsulting.hu, drweb.de, businesscloud.co.uk, plus the HU business press. These lists are cited for p01, p11, p12, p33 (alternatives and best questions).
 5. **Directory profiles: decided against** (Norbi, 2026-12-12). LinkedIn stays the only profile, so the outreach goes to editorial lists, press and LinkedIn articles.
-6. **Publish the three new articles as LinkedIn articles** linking back (LinkedIn is cited in EN and HU answers; no new profile needed).
-7. **Write the p14 page** (alternatives to no-code automation when a person approves each step), EN/HU/DE, with facts about the tools checked against their documentation.
+6. **Publish the three new articles as LinkedIn articles** linking back (LinkedIn is cited in EN and HU answers; no new profile needed). Drafts ready 2026-12-12 (EN and HU freelancer, EN no-code, plus feed posts) in the same drafts file; Norbi posts.
+7. **Done 2026-12-12: the p14 page** (alternatives to no-code automation when a person approves each step), EN/HU/DE, with facts about Zapier, Make, Power Automate, n8n and LangGraph checked against their documentation. Six articles also got origami covers the same day.
 8. **Work pages: say in what role each case was done.** Done 2026-12-12: the Bitpanda and Benker pages now say he was the product lead, in all three languages, so engines stop reading them as VP roles (Gemini EN b06).
-9. **German market: answer the language objection on the page Gemini reads.** Gemini DE b05 calls EN/HU-only communication a reason to pick a large consultancy; `/de/ki-beratung-entwicklung` already states the languages; what is missing is how it works in practice for a German team (for example whether German source documents and German interface text are handled, and how). Needs the facts from Norbi.
-10. **Track the untracked competitors** in `brand.json` (section 6) so the next runs report share of voice against them.
+9. **German market: language objection. Resolved by the existing decision** (communication in Hungarian or English, stated on the page; not reopened). Gemini DE b05 still calls EN/HU communication a reason to pick a large consultancy; watch it in the monthly run.
+10. **Done 2026-12-12: the untracked competitors** from section 6 are now in `brand.json` for each market, so the next runs report share of voice against them.
 
 ## 14. Limits
 

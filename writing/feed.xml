@@ -6,7 +6,20 @@
     <atom:link href="https://www.barnanorbert.com/writing/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Articles by Norbert Barna on AI integration, human-in-the-loop product design and web development, drawn from shipped work.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 17:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 18:00:00 +0000</lastBuildDate>
+    <item>
+      <title>No-code automation with human approval: the alternatives</title>
+      <link>https://www.barnanorbert.com/writing/no-code-automation-human-approval</link>
+      <guid isPermaLink="true">https://www.barnanorbert.com/writing/no-code-automation-human-approval</guid>
+      <pubDate>Sat, 12 Dec 2026 18:00:00 +0000</pubDate>
+      <description>No-code automation alternatives when a person must approve every step: approval tools, AI agents with review, custom apps or a queue.</description>
+      <category>no-code automation</category>
+      <category>human in the loop</category>
+      <category>approval workflow</category>
+      <category>ai automation</category>
+      <category>zapier alternatives</category>
+      <category>power automate approvals</category>
+    </item>
     <item>
       <title>AI automation for accounting firms, with human approval</title>
       <link>https://www.barnanorbert.com/writing/ai-automation-accounting-firm</link>

@@ -8,6 +8,8 @@ updated: 2026-12-12T18:00:00+01:00
 tags: [ai automation, accounting firm ai, invoice processing ai, human approval, ai for accountants, human in the loop]
 service: /ai-integration
 service_label: AI integration and automation for regulated products
+cover: /assets/images/og/writing/ai-automation-accounting-firm.jpg
+cover_alt: "Five folded paper columns stand like a bar chart on a pale lavender background with a small paper stamp hovering above the olive column, symbolising AI automation in an accounting firm where a person approves each result."
 pair: [hu/ai-automatizalas-konyveloirodanak, de/ki-automatisierung-steuerkanzlei]
 ---
 AI automation works well at an accounting firm when the AI only prepares: it reads the data off invoices and receipts, suggests the posting, sorts incoming mail and drafts the letter asking a client for missing documents. A colleague approves every posting, every return and every message to a client or an authority before it goes anywhere. Three kinds of people can set this up: a colleague in the firm, the vendor of your accounting software with its own add-on, or an independent specialist.
@@ -26,13 +28,13 @@ This article is for the owner of a small firm, five to twenty people, who asks: 
 
 One that happens every day, works from documents or free text, and has a result a colleague can check in seconds. In an accounting firm that usually means four areas.
 
-**Reading invoices and receipts.** The AI reads the supplier, date, amounts and VAT rate from a scanned or photographed document and suggests the posting. The accountant sees the suggestion next to the image of the document and corrects or approves it. Where invoice data already arrives in a structured format, for example as an e-invoice, you do not need AI; a plain data connection is enough.
+**Reading invoices and receipts.** The AI reads the supplier, date, amounts and VAT rate from a scanned or photographed document and suggests the posting. The accountant sees the suggestion next to the image of the document and corrects or approves it. Where invoice data already arrives in a structured format, for example as an e-invoice, you do not need AI. A plain data connection is enough.
 
-**Sorting incoming mail.** The AI tells which client and which matter a letter belongs to, what is being asked and whether there is a deadline. The responsible colleague receives it with a short summary.
+**Sorting incoming mail.** The AI works out which client and which matter a letter belongs to, what is being asked and whether there is a deadline. The responsible colleague receives it with a short summary.
 
 **Chasing missing documents.** Before the monthly close the AI compares what has arrived with what is missing and drafts the request to the client. A colleague reads it and sends it.
 
-**Drafting replies to client questions.** The AI drafts from the firm’s own guidance notes and earlier answers, with the source marked. It gives no professional opinion; the accountant writes that.
+**Drafting replies to client questions.** The AI drafts from the firm’s own guidance notes and earlier answers, with the source marked. It gives no professional opinion. The accountant writes that.
 
 How to pick the first one is covered here: [AI automation: which business process to automate first](/writing/which-process-to-automate-with-ai-first).
 
@@ -51,7 +53,7 @@ Everything with an effect outside the firm or in the books: the posting, the ret
 
 The first is responsibility. The firm answers for the accounts, not the software, so the decision stays with whoever carries that responsibility.
 
-The second is how a language model fails. It is wrong with confidence: it reads the wrong VAT rate from a blurred photo or mixes up two suppliers with similar names. The approval step catches that before the error reaches the books.
+The second is how a language model fails. It is wrong with confidence, for example when it reads the wrong VAT rate from a blurred photo or mixes up two suppliers with similar names. The approval step catches that before the error reaches the books.
 
 The third is learning. What colleagues rewrite shows where the system is weak. The share of rewritten suggestions is one of the most useful numbers in a pilot.
 
@@ -77,7 +79,7 @@ According to Eurostat, 19.95% of EU enterprises with at least ten employees used
 
 **Your accounting software vendor’s add-on.** It needs the least integration, because the data stays where it is. Ask whether the suggestion can be edited before it is posted, whether the source is visible and what happens to the data. Whatever the vendor does not cover, such as email, stays manual.
 
-**An independent specialist.** Worth it when the task touches several systems, or when the approval flow has to fit how your firm works. I am one: Norbert Barna, I design and set up AI features with human approval. At Instructure I led the design of the AI features of an enterprise learning platform, where human approval, AI labelling and editable output were fixed from day one ([case study](/work/instructure)). I do not claim accounting firm references. Document processing and approval workflows are typical areas where I can help. I work with firms in Hungary, Germany and the rest of the EU. The method is on the [AI integration](/ai-integration) page.
+**An independent specialist.** Worth it when the task touches several systems, or when the approval flow has to fit how your firm works. I am Norbert Barna, one of these specialists. I design and set up AI features with human approval. At Instructure I led the design of the AI features of an enterprise learning platform, where human approval, AI labelling and editable output were fixed from day one ([case study](/work/instructure)). I do not claim accounting firm references. Document processing and approval workflows are typical areas where I can help. I work with firms in Hungary, Germany and the rest of the EU. The method is on the [AI integration](/ai-integration) page.
 
 Whoever you choose, ask them the same questions: [What to prepare before hiring an AI integration partner](/writing/before-hiring-an-ai-integration-partner). What pushes the cost up or down: [AI integration cost: what it depends on](/writing/what-ai-integration-cost-depends-on).
 

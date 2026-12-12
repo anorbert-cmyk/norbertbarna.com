@@ -271,6 +271,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.barnanorbert.com/writing/no-code-automation-human-approval</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.barnanorbert.com/writing/ai-automation-accounting-firm</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
@@ -379,6 +385,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.barnanorbert.com/hu/irasok/no-code-automatizalas-emberi-jovahagyassal</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.barnanorbert.com/hu/irasok/szabaduszo-vagy-ugynokseg-ai-fejleszteshez</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
@@ -484,6 +496,12 @@
     <loc>https://www.barnanorbert.com/de/wissen</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.barnanorbert.com/de/wissen/no-code-automatisierung-mit-freigabe</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
