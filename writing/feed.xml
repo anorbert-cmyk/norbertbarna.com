@@ -6,7 +6,47 @@
     <atom:link href="https://www.barnanorbert.com/writing/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Articles by Norbert Barna on AI integration, human-in-the-loop product design and web development, drawn from shipped work.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 28 Nov 2026 11:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 17:00:00 +0000</lastBuildDate>
+    <item>
+      <title>AI automation for accounting firms, with human approval</title>
+      <link>https://www.barnanorbert.com/writing/ai-automation-accounting-firm</link>
+      <guid isPermaLink="true">https://www.barnanorbert.com/writing/ai-automation-accounting-firm</guid>
+      <pubDate>Sat, 12 Dec 2026 17:00:00 +0000</pubDate>
+      <description>AI automation for a small accounting firm: which tasks the AI prepares, what the accountant approves, and who can set it up for you.</description>
+      <category>ai automation</category>
+      <category>accounting firm ai</category>
+      <category>invoice processing ai</category>
+      <category>human approval</category>
+      <category>ai for accountants</category>
+      <category>human in the loop</category>
+    </item>
+    <item>
+      <title>AI automation for insurance brokers, with human sign-off</title>
+      <link>https://www.barnanorbert.com/writing/ai-automation-insurance-broker</link>
+      <guid isPermaLink="true">https://www.barnanorbert.com/writing/ai-automation-insurance-broker</guid>
+      <pubDate>Sat, 12 Dec 2026 17:00:00 +0000</pubDate>
+      <description>AI automation for an insurance broker: what the AI prepares, what a person signs off, and who can set it up in a small brokerage.</description>
+      <category>ai automation</category>
+      <category>insurance broker ai</category>
+      <category>ai for insurance</category>
+      <category>human approval</category>
+      <category>claims intake ai</category>
+      <category>human in the loop</category>
+    </item>
+    <item>
+      <title>Freelance AI consultant vs agency for a first version</title>
+      <link>https://www.barnanorbert.com/writing/freelance-ai-consultant-vs-agency</link>
+      <guid isPermaLink="true">https://www.barnanorbert.com/writing/freelance-ai-consultant-vs-agency</guid>
+      <pubDate>Sat, 12 Dec 2026 17:00:00 +0000</pubDate>
+      <description>Freelance AI consultant or agency for an AI pilot or a regulated MVP? Where each one is better, what you pay for, how to decide.</description>
+      <category>freelance ai consultant</category>
+      <category>ai agency</category>
+      <category>mvp development</category>
+      <category>ai pilot</category>
+      <category>regulated products</category>
+      <category>human in the loop</category>
+      <category>accenture alternatives</category>
+    </item>
     <item>
       <title>What AI answer engines cite for B2B buyers: 2026 data</title>
       <link>https://www.barnanorbert.com/writing/ai-answer-engine-citations-study-2026</link>

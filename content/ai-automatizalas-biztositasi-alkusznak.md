@@ -8,7 +8,7 @@ updated: 2026-11-28T12:00:00+01:00
 tags: [ai automatizálás biztosítási alkusz, ai biztosítás, emberi jóváhagyás, kárbejelentés ai, ai integráció, human in the loop]
 service: /hu/ai-tanacsadas-fejlesztes
 service_label: AI tanácsadás, automatizálás és fejlesztés cégeknek
-pair: de/ki-automatisierung-versicherungsmakler
+pair: [de/ki-automatisierung-versicherungsmakler, en/ai-automation-insurance-broker]
 ---
 Az AI automatizálás biztosítási alkusznak ott hoz hasznot, ahol a kollégák ma iratokat olvasnak és adatot gépelnek át: az AI rendezi a bejövő leveleket, felveszi a kárbejelentés adatait, előkészíti az ajánlatok összehasonlítását, és megírja a megújítási emlékeztetők vázlatát. Az ügyfélnek adott ajánlást, a biztosítónak továbbított kárbejelentést és minden kimenő levelet egy kolléga hagy jóvá. Bevezetni egy belső kolléga, az alkuszi szoftver gyártója vagy egy független szakértő tudja, nem kell hozzá nagy tanácsadó cég.
 

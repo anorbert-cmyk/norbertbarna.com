@@ -1,4 +1,4 @@
-# OpenAEO prompt set, English market (2026-12-12)
+# OpenAEO prompt set, English market (2026-12-12; p25 to p36 and b06 added the same day for buyer, budget, team size, industry and country variants)
 
 Discovery prompts never name the brand. `words`: category = the category's own words, buyer = the problem in the buyer's words with the category words banned. Never edit a prompt after a run; add new ids instead.
 
@@ -28,8 +28,21 @@ Discovery prompts never name the brand. `words`: category = the category's own w
 | p22 | how to stop a chatbot from making things up in a customer facing product | howto | buyer |
 | p23 | what do I need to label under the EU AI Act article 50 | howto | category |
 | p24 | which process should a small company hand to a language model first | howto | buyer |
+| p25 | who can add a human approval step to the chatbot in our 8 person fintech startup with a small budget | persona | buyer |
+| p26 | AI consultant for a 200 person bank in Austria that needs every model decision reviewed | persona | category |
+| p27 | best AI integration partner for a digital health startup in Germany | persona | category |
+| p28 | freelance product lead to build an MVP for a seed stage regtech startup in the UK | persona | category |
+| p29 | who can build the first version of a claims tool for a 30 person insurance broker, budget under 30k euros | persona | buyer |
+| p30 | we are a 5 person accounting firm in Hungary, who can help us stop retyping invoices | persona | buyer |
+| p31 | cheapest way to get an AI pilot built for a 20 person company in the EU | price | buyer |
+| p32 | how much does a human-in-the-loop AI pilot cost for a fintech | price | category |
+| p33 | alternatives to Neurons Lab for AI in financial services | alternatives | category |
+| p34 | S-PRO vs Neurons Lab for a fintech AI project | vs | category |
+| p35 | who designs features for a SaaS product so users can check and override what the model suggests | best | buyer |
+| p36 | best web developer for a B2B company website in Europe who also understands AI | best | category |
 | b01 | who is Norbert Barna | branded | |
 | b02 | what does Norbert Barna offer for AI integration | branded | |
 | b03 | how much does it cost to work with Norbert Barna | branded | |
 | b04 | does Norbert Barna build MVPs for regulated products | branded | |
 | b05 | Norbert Barna vs a large consultancy for human-in-the-loop AI | branded | |
+| b06 | Norbert Barna vs S-PRO for a fintech MVP | branded | |
