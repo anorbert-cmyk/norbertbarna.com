@@ -79,7 +79,7 @@ for (const [language, path] of ROUTES) {
       await open(page, path);
       if (enlarged) {
         await page.evaluate(() => {
-          const sizes = [...document.querySelectorAll("#workflow, #workflow *, .ai-related-context, .ai-related-context *")].map((element) => [element, parseFloat(getComputedStyle(element).fontSize)]);
+          const sizes = [...document.querySelectorAll("#workflow, #workflow *, .ai-related-lede, .ai-related-lede *")].map((element) => [element, parseFloat(getComputedStyle(element).fontSize)]);
           for (const [element, size] of sizes) element.style.setProperty("font-size", `${size * 2}px`, "important");
         });
       }
@@ -90,7 +90,7 @@ for (const [language, path] of ROUTES) {
         return heading.right > body.left + 1 && heading.left < body.right - 1 && heading.bottom > body.top + 1 && heading.top < body.bottom - 1 ? [row.textContent] : [];
       }));
       expect(overlap, "headings and body copy never collide as text grows").toEqual([]);
-      for (const link of await page.locator(".ai-related-context a").all()) {
+      for (const link of await page.locator(".ai-related-lede a").all()) {
         await link.focus();
         await expect(link).toBeFocused();
         expect(await link.evaluate((element) => [...element.getClientRects()].every((box) => box.left >= -1 && box.right <= innerWidth + 1)), "enlarged contextual anchors remain inside the viewport").toBe(true);
