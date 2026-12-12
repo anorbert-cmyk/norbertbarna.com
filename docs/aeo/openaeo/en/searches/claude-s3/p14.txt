@@ -1,0 +1,5 @@
+# searches
+human-in-the-loop approval workflow tools alternatives to Zapier Make n8n 2026
+durable workflow engine human approval step Temporal Inngest Camunda wait for signal
+AI agent human approval each action tool call approval LangGraph interrupt computer use agent permission
+# fetched

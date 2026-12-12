@@ -1,0 +1,5 @@
+# searches
+human-in-the-loop approval workflow tools alternatives to Zapier n8n Make 2026
+durable workflow engine human approval step Temporal Camunda user task Inngest waitForEvent LangGraph interrupt
+Zapier Human in the Loop, n8n "human in the loop" send and wait for approval, Power Automate approvals
+# fetched

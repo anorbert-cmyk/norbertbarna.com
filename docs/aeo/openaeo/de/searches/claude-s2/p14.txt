@@ -1,0 +1,7 @@
+# searches
+human-in-the-loop approval workflow tools alternatives to Zapier Make: Temporal, Camunda, n8n, LangGraph interrupt 2026
+durable execution human approval step wait for event Inngest Trigger.dev Temporal signals comparison
+Zapier human in the loop approval step limitations vs Camunda user tasks BPMN
+Camunda 8 user tasks Tasklist human task orchestration docs
+LangGraph interrupt human-in-the-loop approve tool calls docs
+# fetched

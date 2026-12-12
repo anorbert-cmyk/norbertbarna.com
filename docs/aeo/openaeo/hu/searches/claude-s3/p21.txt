@@ -1,0 +1,5 @@
+# searches
+LangGraph human-in-the-loop interrupt approve edit reject tool call docs
+Claude Agent SDK canUseTool permissions approve tool use human approval
+OpenAI Agents SDK human-in-the-loop needsApproval tool approval interruptions
+# fetched

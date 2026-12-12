@@ -1,0 +1,8 @@
+# searches
+human-in-the-loop approval workflow tools alternatives to Zapier Make 2026
+human approval step workflow engine Temporal signals vs Camunda user tasks vs AWS Step Functions task token
+AI agent human-in-the-loop approve each tool call LangGraph interrupt HumanLayer
+Windmill approval steps suspend flow OR Retool Workflows human in the loop approval
+AWS Step Functions waitForTaskToken human approval; Camunda 8 user tasks Tasklist
+Inngest waitForEvent human in the loop OR Trigger.dev waitpoint tokens approval
+# fetched

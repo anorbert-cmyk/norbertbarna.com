@@ -1,0 +1,1479 @@
+{
+ "en": {
+  "answers": 324,
+  "engines": {
+   "aimode": {
+    "answers": 36,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0,
+    "labelled": 36,
+    "open": 22
+   },
+   "chatgpt": {
+    "answers": 60,
+    "named": 0,
+    "cited": 1,
+    "recommended": 0,
+    "labelled": 60,
+    "open": 31
+   },
+   "claude": {
+    "answers": 108,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0,
+    "labelled": 108,
+    "open": 72
+   },
+   "gemini": {
+    "answers": 60,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0,
+    "labelled": 60,
+    "open": 35
+   },
+   "perplexity": {
+    "answers": 60,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0,
+    "labelled": 60,
+    "open": 29
+   }
+  },
+  "labels": {
+   "Not in the running": 134,
+   "Open ground": 189,
+   "Cited, not picked": 1
+  },
+  "prompts": {
+   "p01": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p02": {
+    "answers": 7,
+    "named": 0,
+    "cited": 1,
+    "recommended": 0
+   },
+   "p03": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p04": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p05": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p06": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p07": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p08": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p09": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p10": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p11": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p12": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p13": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p14": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p15": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p16": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p17": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p18": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p19": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p20": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p21": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p22": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p23": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p24": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p25": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p26": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p27": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p28": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p29": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p30": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p31": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p32": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p33": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p34": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p35": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p36": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   }
+  },
+  "top_recommended": [
+   [
+    "Neurons Lab",
+    19
+   ],
+   [
+    "S-PRO",
+    17
+   ],
+   [
+    "Accenture",
+    15
+   ],
+   [
+    "ScienceSoft",
+    15
+   ],
+   [
+    "Deloitte",
+    15
+   ],
+   [
+    "Innowise",
+    12
+   ],
+   [
+    "Vention",
+    12
+   ],
+   [
+    "Thoughtworks",
+    12
+   ],
+   [
+    "Slalom",
+    11
+   ],
+   [
+    "Capgemini",
+    11
+   ],
+   [
+    "Praxent",
+    10
+   ],
+   [
+    "Itexus",
+    10
+   ],
+   [
+    "IBM Consulting",
+    9
+   ],
+   [
+    "AI Superior",
+    9
+   ],
+   [
+    "The Software House",
+    8
+   ],
+   [
+    "KPMG",
+    8
+   ],
+   [
+    "EY",
+    8
+   ],
+   [
+    "KindGeek",
+    8
+   ],
+   [
+    "10Clouds",
+    8
+   ],
+   [
+    "Toptal",
+    7
+   ],
+   [
+    "Netguru",
+    7
+   ],
+   [
+    "Synechron",
+    7
+   ],
+   [
+    "Capco",
+    7
+   ],
+   [
+    "Miquido",
+    6
+   ],
+   [
+    "RTS Labs",
+    6
+   ]
+  ],
+  "top_hosts": [
+   [
+    "s-pro.io",
+    32
+   ],
+   [
+    "dev.to",
+    32
+   ],
+   [
+    "neurons-lab.com",
+    27
+   ],
+   [
+    "digital-strategy.ec.europa.eu",
+    19
+   ],
+   [
+    "clutch.co",
+    18
+   ],
+   [
+    "g2.com",
+    12
+   ],
+   [
+    "cbinsights.com",
+    12
+   ],
+   [
+    "docs.langchain.com",
+    12
+   ],
+   [
+    "deloitte.com",
+    11
+   ],
+   [
+    "upwork.com",
+    10
+   ],
+   [
+    "relevant.software",
+    10
+   ],
+   [
+    "learn.microsoft.com",
+    10
+   ],
+   [
+    "ai-act-service-desk.ec.europa.eu",
+    10
+   ],
+   [
+    "raithub.com",
+    10
+   ],
+   [
+    "linkedin.com",
+    9
+   ],
+   [
+    "scnsoft.com",
+    9
+   ],
+   [
+    "aiagencyradar.com",
+    9
+   ],
+   [
+    "eur-lex.europa.eu",
+    9
+   ],
+   [
+    "contra.com",
+    9
+   ],
+   [
+    "designrush.com",
+    9
+   ],
+   [
+    "aiagencies.eu",
+    8
+   ],
+   [
+    "kpmg.com",
+    8
+   ],
+   [
+    "10pearls.com",
+    8
+   ],
+   [
+    "github.com",
+    8
+   ],
+   [
+    "raftlabs.com",
+    8
+   ],
+   [
+    "capgemini.com",
+    7
+   ],
+   [
+    "teamvoy.com",
+    7
+   ],
+   [
+    "microsoft.com",
+    7
+   ],
+   [
+    "eesel.ai",
+    7
+   ],
+   [
+    "intercom.com",
+    7
+   ]
+  ]
+ },
+ "hu": {
+  "answers": 324,
+  "engines": {
+   "aimode": {
+    "answers": 36,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0,
+    "labelled": 36,
+    "open": 24
+   },
+   "chatgpt": {
+    "answers": 60,
+    "named": 3,
+    "cited": 7,
+    "recommended": 3,
+    "labelled": 60,
+    "open": 25
+   },
+   "claude": {
+    "answers": 108,
+    "named": 1,
+    "cited": 1,
+    "recommended": 0,
+    "labelled": 108,
+    "open": 68
+   },
+   "gemini": {
+    "answers": 60,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0,
+    "labelled": 60,
+    "open": 42
+   },
+   "perplexity": {
+    "answers": 60,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0,
+    "labelled": 60,
+    "open": 40
+   }
+  },
+  "labels": {
+   "Not in the running": 118,
+   "Open ground": 199,
+   "Cited, not picked": 4,
+   "WON": 3
+  },
+  "prompts": {
+   "p01": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p02": {
+    "answers": 7,
+    "named": 0,
+    "cited": 1,
+    "recommended": 0
+   },
+   "p03": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p04": {
+    "answers": 13,
+    "named": 0,
+    "cited": 1,
+    "recommended": 0
+   },
+   "p05": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p06": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p07": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p08": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p09": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p10": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p11": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p12": {
+    "answers": 13,
+    "named": 0,
+    "cited": 2,
+    "recommended": 0
+   },
+   "p13": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p14": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p15": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p16": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p17": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p18": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p19": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p20": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p21": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p22": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p23": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p24": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p25": {
+    "answers": 13,
+    "named": 3,
+    "cited": 3,
+    "recommended": 3
+   },
+   "p26": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p27": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p28": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p29": {
+    "answers": 13,
+    "named": 1,
+    "cited": 1,
+    "recommended": 0
+   },
+   "p30": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p31": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p32": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p33": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p34": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p35": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p36": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   }
+  },
+  "top_recommended": [
+   [
+    "AIWORKS",
+    17
+   ],
+   [
+    "Neuron Solutions",
+    14
+   ],
+   [
+    "Leventech",
+    14
+   ],
+   [
+    "Hiflylabs",
+    12
+   ],
+   [
+    "R-Szoft",
+    11
+   ],
+   [
+    "Attrecto",
+    10
+   ],
+   [
+    "SocialPro",
+    7
+   ],
+   [
+    "Netguru",
+    6
+   ],
+   [
+    "Rollout IT",
+    6
+   ],
+   [
+    "Supercharge",
+    6
+   ],
+   [
+    "Stratify AI",
+    5
+   ],
+   [
+    "Dmlab",
+    5
+   ],
+   [
+    "AI EDIH Hungary",
+    5
+   ],
+   [
+    "Zenitech",
+    5
+   ],
+   [
+    "QUiCK",
+    5
+   ],
+   [
+    "Relevant Software",
+    5
+   ],
+   [
+    "Mynds.ai",
+    5
+   ],
+   [
+    "Softjourn",
+    4
+   ],
+   [
+    "Nexly",
+    4
+   ],
+   [
+    "ScienceSoft",
+    4
+   ],
+   [
+    "Billcity",
+    4
+   ],
+   [
+    "Stylers Group",
+    4
+   ],
+   [
+    "AppForge",
+    4
+   ],
+   [
+    "Intuitech",
+    4
+   ],
+   [
+    "WebDeb",
+    4
+   ]
+  ],
+  "top_hosts": [
+   [
+    "clutch.co",
+    39
+   ],
+   [
+    "leventech.hu",
+    30
+   ],
+   [
+    "aiworks.hu",
+    20
+   ],
+   [
+    "kpmg.com",
+    19
+   ],
+   [
+    "appforge.hu",
+    18
+   ],
+   [
+    "economx.hu",
+    16
+   ],
+   [
+    "dev.to",
+    16
+   ],
+   [
+    "automating.hu",
+    15
+   ],
+   [
+    "r-szoft.hu",
+    14
+   ],
+   [
+    "1b.hu",
+    13
+   ],
+   [
+    "socialpro.hu",
+    13
+   ],
+   [
+    "mnb.hu",
+    12
+   ],
+   [
+    "digital-strategy.ec.europa.eu",
+    12
+   ],
+   [
+    "portfolio.hu",
+    12
+   ],
+   [
+    "designrush.com",
+    11
+   ],
+   [
+    "apexweb.hu",
+    11
+   ],
+   [
+    "eesel.ai",
+    11
+   ],
+   [
+    "linkedin.com",
+    10
+   ],
+   [
+    "fiverr.com",
+    10
+   ],
+   [
+    "zapier.com",
+    10
+   ],
+   [
+    "hvg.hu",
+    10
+   ],
+   [
+    "raftlabs.com",
+    10
+   ],
+   [
+    "clickup.com",
+    9
+   ],
+   [
+    "docs.langchain.com",
+    9
+   ],
+   [
+    "upwork.com",
+    9
+   ],
+   [
+    "infostart.hu",
+    9
+   ],
+   [
+    "somosmedia.co",
+    8
+   ],
+   [
+    "inf.elte.hu",
+    8
+   ],
+   [
+    "barnanorbert.com",
+    8
+   ],
+   [
+    "openai.com",
+    8
+   ]
+  ]
+ },
+ "de": {
+  "answers": 324,
+  "engines": {
+   "aimode": {
+    "answers": 36,
+    "named": 0,
+    "cited": 1,
+    "recommended": 0,
+    "labelled": 36,
+    "open": 22
+   },
+   "chatgpt": {
+    "answers": 60,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0,
+    "labelled": 60,
+    "open": 30
+   },
+   "claude": {
+    "answers": 108,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0,
+    "labelled": 108,
+    "open": 68
+   },
+   "gemini": {
+    "answers": 60,
+    "named": 0,
+    "cited": 1,
+    "recommended": 0,
+    "labelled": 60,
+    "open": 41
+   },
+   "perplexity": {
+    "answers": 60,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0,
+    "labelled": 60,
+    "open": 28
+   }
+  },
+  "labels": {
+   "Not in the running": 133,
+   "Cited, not picked": 2,
+   "Open ground": 189
+  },
+  "prompts": {
+   "p01": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p02": {
+    "answers": 7,
+    "named": 0,
+    "cited": 2,
+    "recommended": 0
+   },
+   "p03": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p04": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p05": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p06": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p07": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p08": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p09": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p10": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p11": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p12": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p13": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p14": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p15": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p16": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p17": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p18": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p19": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p20": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p21": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p22": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p23": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p24": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p25": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p26": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p27": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p28": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p29": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p30": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p31": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p32": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p33": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p34": {
+    "answers": 13,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p35": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   },
+   "p36": {
+    "answers": 7,
+    "named": 0,
+    "cited": 0,
+    "recommended": 0
+   }
+  },
+  "top_recommended": [
+   [
+    "adesso",
+    20
+   ],
+   [
+    "ML6",
+    17
+   ],
+   [
+    "Alexander Thamm",
+    15
+   ],
+   [
+    "Accenture",
+    14
+   ],
+   [
+    "statworx",
+    10
+   ],
+   [
+    "Capgemini",
+    9
+   ],
+   [
+    "Mittelstand-Digital Zentren",
+    9
+   ],
+   [
+    "MaibornWolff",
+    9
+   ],
+   [
+    "Innowise",
+    7
+   ],
+   [
+    "Finmatics",
+    7
+   ],
+   [
+    "codecentric",
+    7
+   ],
+   [
+    "Bechtle",
+    6
+   ],
+   [
+    "DATEV",
+    6
+   ],
+   [
+    "Beyondweb",
+    6
+   ],
+   [
+    "valantic",
+    6
+   ],
+   [
+    "inovex",
+    6
+   ],
+   [
+    "AI Superior",
+    6
+   ],
+   [
+    "appliedAI",
+    5
+   ],
+   [
+    "Comma Soft",
+    5
+   ],
+   [
+    "Materna",
+    4
+   ],
+   [
+    "b.telligent",
+    4
+   ],
+   [
+    "MindK",
+    4
+   ],
+   [
+    "Neurons Lab",
+    4
+   ],
+   [
+    "ADVISORI",
+    4
+   ],
+   [
+    "All for One Group",
+    4
+   ]
+  ],
+  "top_hosts": [
+   [
+    "drweb.de",
+    26
+   ],
+   [
+    "eesel.ai",
+    23
+   ],
+   [
+    "skill-sprinters.de",
+    18
+   ],
+   [
+    "leadbeyond.de",
+    17
+   ],
+   [
+    "ihk.de",
+    16
+   ],
+   [
+    "ml6.eu",
+    16
+   ],
+   [
+    "freelancermap.de",
+    14
+   ],
+   [
+    "pexon-consulting.de",
+    14
+   ],
+   [
+    "adesso.de",
+    14
+   ],
+   [
+    "contextstudios.ai",
+    14
+   ],
+   [
+    "tech-now.io",
+    14
+   ],
+   [
+    "chatarmin.com",
+    14
+   ],
+   [
+    "datev.de",
+    13
+   ],
+   [
+    "aisuperior.com",
+    12
+   ],
+   [
+    "ki-beratung-deutschland.de",
+    11
+   ],
+   [
+    "omr.com",
+    11
+   ],
+   [
+    "ki-syndikat.de",
+    11
+   ],
+   [
+    "ai-train.de",
+    10
+   ],
+   [
+    "digital-strategy.ec.europa.eu",
+    10
+   ],
+   [
+    "groenewold-it.solutions",
+    10
+   ],
+   [
+    "ai-act-service-desk.ec.europa.eu",
+    10
+   ],
+   [
+    "wko.at",
+    10
+   ],
+   [
+    "nordflux.de",
+    10
+   ],
+   [
+    "openai.com",
+    9
+   ],
+   [
+    "microsoft.com",
+    9
+   ],
+   [
+    "bundeswirtschaftsministerium.de",
+    9
+   ],
+   [
+    "jeanhinz.io",
+    9
+   ],
+   [
+    "qualimero.com",
+    9
+   ],
+   [
+    "deutschlandki.de",
+    8
+   ],
+   [
+    "t-nex.de",
+    8
+   ]
+  ]
+ }
+}
