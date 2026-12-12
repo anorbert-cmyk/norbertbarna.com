@@ -1,0 +1,32 @@
+{
+  "brand": "Norbert Barna",
+  "aliases": [
+    "Barna Norbert",
+    "barnanorbert.com",
+    "barnanorbert"
+  ],
+  "domain": "www.barnanorbert.com",
+  "devtool": false,
+  "market": "DE",
+  "sells": "KI-Beratung und Entwicklung mit menschlicher Freigabe, MVP-Entwicklung für regulierte Produkte, Webentwicklung",
+  "description": "Norbert Barna ist Product VP mit 17 Jahren in regulierten Produkten; er gestaltet und entwickelt KI-Integrationen mit menschlicher Freigabe, MVPs für regulierte Produkte und Unternehmenswebsites, als eine verantwortliche Person. Die Zusammenarbeit läuft auf Englisch oder Ungarisch.",
+  "buyers": "Mittelstand, Steuerkanzleien, Versicherungsmakler und Fintech-Teams in Deutschland, Österreich und der Schweiz",
+  "audiences": [
+    {
+      "title": "Mittelstand",
+      "blurb": "kleine und mittlere Unternehmen, die KI mit menschlicher Freigabe einführen"
+    },
+    {
+      "title": "Regulierte Produktteams",
+      "blurb": "Fintech- und Health-Teams, die eine Sicherheits- oder Compliance-Prüfung bestehen müssen"
+    }
+  ],
+  "competitors": {
+    "Accenture": "accenture.com",
+    "adesso": "adesso.de",
+    "S-PRO": "s-pro.io",
+    "ML6": "ml6.eu",
+    "Neurons Lab": "neurons-lab.com",
+    "Accedia": "accedia.com"
+  }
+}

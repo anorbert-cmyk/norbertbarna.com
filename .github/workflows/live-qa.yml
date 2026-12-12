@@ -19,6 +19,8 @@ on:
       - .github/workflows/live-qa.yml
       - scripts/live-qa.mjs
       - scripts/live-browser.mjs
+      - .claude/skills/openaeo/scripts/site_check.py
+      - scripts/check-sources.mjs
 
 permissions:
   contents: read
@@ -51,6 +53,28 @@ jobs:
           EXPECTED_SHA: ${{ github.event_name != 'pull_request' && github.sha || '' }}
           LIVE_QA_COMPARE: ${{ github.event_name != 'pull_request' && '1' || '0' }}
         run: node scripts/live-qa.mjs
+      - name: OpenAEO site check (AI crawlers, raw HTML text, schema, sitemap, llms.txt)
+        if: always()
+        run: |
+          mkdir -p lighthouse
+          host=$(node -e 'console.log(new URL(process.argv[1]).host)' "$LIVE_BASE")
+          # No pricing page on purpose (no concrete prices, owner decision 2026-10-21):
+          # point the price probe at the AI service page and accept only that finding.
+          python3 -I .claude/skills/openaeo/scripts/site_check.py "$host" --pricing /ai-integration --crawl 120 --out lighthouse/openaeo-site-check.json
+          node -e '
+            const r = require("./lighthouse/openaeo-site-check.json");
+            const accepted = /^No prices found in the raw HTML of \/ai-integration/;
+            const real = r.problems.filter(p => !accepted.test(p));
+            const lines = ["## OpenAEO site check", "", `Pages crawled: ${(r.crawl || []).length}, sitemap URLs: ${r.sitemap.urls_counted}, llms.txt lines: ${r.llms_txt.lines}`, "",
+              ...(real.length ? real.map(p => `- ${p}`) : ["No problems (the missing price text is an accepted owner decision)."]),
+              ...(r.could_not_fetch.length ? ["", "Could not fetch:", ...r.could_not_fetch.map(u => `- ${u}`)] : [])];
+            require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+            console.log(lines.join("\n"));
+            if (real.length) process.exit(1);
+          '
+      - name: Article source links (OpenAEO, no dead citations)
+        if: always()
+        run: node scripts/check-sources.mjs
       - name: Install Chromium
         if: always()
         run: npx playwright install --with-deps chromium

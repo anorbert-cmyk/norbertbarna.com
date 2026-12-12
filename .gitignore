@@ -4,3 +4,4 @@ playwright-report/
 blob-report/
 output/playwright/
 .playwright-cli/
+__pycache__/

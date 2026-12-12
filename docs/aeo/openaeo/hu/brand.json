@@ -1,0 +1,43 @@
+{
+  "brand": "Norbert Barna",
+  "aliases": [
+    "Barna Norbert",
+    "barnanorbert.com",
+    "barnanorbert"
+  ],
+  "domain": "www.barnanorbert.com",
+  "devtool": false,
+  "market": "HU",
+  "sells": "AI tanácsadás és fejlesztés emberi jóváhagyással, MVP fejlesztés szabályozott termékekhez, céges weboldal és egyedi webfejlesztés",
+  "description": "Barna Norbert Product VP, 17 év tapasztalattal szabályozott termékekben; cégeknek tervez és fejleszt emberi jóváhagyású AI megoldásokat, MVP-ket és céges weboldalakat, egy felelős emberként.",
+  "buyers": "magyar kkv-k (10 to 50 fő), könyvelőirodák, biztosítási alkuszok, fintech csapatok",
+  "audiences": [
+    {
+      "title": "Kkv-k",
+      "blurb": "10 to 50 fős magyar cégek, amelyek AI-t akarnak egy folyamatba, emberi jóváhagyással"
+    },
+    {
+      "title": "Fintech csapatok",
+      "blurb": "pénzügyi termékek, amelyeknek át kell menniük egy banki vagy biztonsági ellenőrzésen"
+    }
+  ],
+  "competitors": {
+    "Accenture": "accenture.com",
+    "Leventech": "leventech.io",
+    "Automating": "automating.hu",
+    "AIWORKS": "aiworks.hu",
+    "KD AI Consulting": {
+      "domain": "kdaiconsulting.com",
+      "aliases": [
+        "Kalmár Dániel",
+        "Dániel Kalmár"
+      ]
+    },
+    "AutIQ": {
+      "domain": "autiq.hu",
+      "aliases": [
+        "Kovács Krisztián"
+      ]
+    }
+  }
+}
