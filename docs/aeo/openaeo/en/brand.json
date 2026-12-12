@@ -1,0 +1,38 @@
+{
+  "brand": "Norbert Barna",
+  "aliases": [
+    "Barna Norbert",
+    "barnanorbert.com",
+    "barnanorbert"
+  ],
+  "domain": "www.barnanorbert.com",
+  "devtool": false,
+  "market": "US",
+  "sells": "independent product lead: human in the loop AI integration, MVP development for regulated products, web development",
+  "description": "Norbert Barna is a Product VP with 17 years in regulated, high-trust products who designs and builds AI integrations with human approval, MVPs for regulated products and company websites, as one accountable person.",
+  "buyers": "founders and product leads of fintech, regtech, banking, health and B2B SaaS teams in the EU",
+  "audiences": [
+    {
+      "title": "Regulated product teams",
+      "blurb": "fintech, regtech, banking and digital health teams that must pass a compliance or security review"
+    },
+    {
+      "title": "Small businesses adding AI",
+      "blurb": "10 to 50 person companies that want AI in a workflow with a person approving the output"
+    }
+  ],
+  "competitors": {
+    "Accenture": "accenture.com",
+    "S-PRO": "s-pro.io",
+    "Neurons Lab": "neurons-lab.com",
+    "Accedia": "accedia.com",
+    "Kindgeek": "kindgeek.com",
+    "KD AI Consulting": {
+      "domain": "kdaiconsulting.com",
+      "aliases": [
+        "Dániel Kalmár",
+        "Kalmár Dániel"
+      ]
+    }
+  }
+}

@@ -16,3 +16,8 @@ This repository is a static hiring portfolio.
    only patch the page.
 6. After CSS edits, re-hash `assets/css/responsive.css` (and `case-motion.css` /
    `animations.js` if those changed) and update page references.
+7. Answer engine visibility follows the vendored OpenAEO skill
+   (`.claude/skills/openaeo/`, see the "OpenAEO" section of `claude.md`):
+   `scripts/check-aeo.mjs` runs in `npm test`, Live QA runs `site_check.py`
+   weekly, and every new or changed article, service page or case study
+   passes the OpenAEO content review checklist before it is committed.

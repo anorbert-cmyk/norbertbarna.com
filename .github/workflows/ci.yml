@@ -43,6 +43,8 @@ jobs:
           test -z "$(git status --porcelain -- admin)"
       - name: Site invariants
         run: npm test
+      - name: OpenAEO helper scripts (vendored skill, its own fixture tests)
+        run: python3 -I .claude/skills/openaeo/scripts/tests/test_scripts.py
 
   # The browser suite is about 34 minutes on one runner, half of it in
   # portfolio.spec. It runs as ten shards side by side, split per test

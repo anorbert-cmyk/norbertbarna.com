@@ -56,7 +56,7 @@
     return hex.slice(0, 8) + '-' + hex.slice(8, 12) + '-' + hex.slice(12, 16) + '-' + hex.slice(16, 20) + '-' + hex.slice(20);
   }
   function classify(host) {
-    if (host === 'chatgpt.com' || host === 'chat.openai.com') return 'chatgpt';
+    if (host === 'chatgpt.com' || host === 'chat.openai.com' || host === 'openai') return 'chatgpt';
     if (host === 'perplexity.ai' || host.endsWith('.perplexity.ai')) return 'perplexity';
     if (host === 'claude.ai') return 'claude';
     if (host === 'gemini.google.com') return 'gemini';

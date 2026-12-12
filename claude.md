@@ -45,7 +45,39 @@ scripts/site-chrome.mjs - Single source of the primary navigation + footer colum
                         fixing-metadata, fixing-motion-performance, device-frames, photographing-software, filming-software, improve-ui,
                         create-design-md, extract-taste, create-canvas, component-canvas, session-reels, ui-skills-root.
                         Run the four audit skills on every front-end change; design.md stays the design authority where they differ.
+.claude/skills/openaeo/ - OpenAEO AEO audit skill vendored from github.com/wespreadjam/openaeo (MIT, commit c2ceed6): SKILL.md,
+                        references/, scripts/ (site_check.py, score_answers.py, jam_handoff.py; Python 3 stdlib only) and
+                        knowledge/ (method, playbooks, case studies). See "OpenAEO" below.
+docs/aeo/openaeo/       - OpenAEO audit data per market (en/, hu/, de/: brand.json, prompts.md, answers/<engine>/, results.json)
+                        and report.md
 ```
+
+## OpenAEO (answer engine visibility), runs on every content change
+
+Norbi's standing rule (2026-12-12): the OpenAEO skill and its checks run continuously in this project.
+
+- **Every commit**: `npm test` runs `scripts/check-aeo.mjs` (AI answer crawlers allowed on every sitemap page, text in the
+  raw HTML, JSON-LD, real sitemap dates, llms.txt links every service page and article, articles open with the answer,
+  no templated headings, no unsourced "research shows", provider lists disclose authorship and date their year honestly,
+  AI referrals counted). CI also runs the vendored scripts' own tests.
+- **Every week and after every deploy**: Live QA runs the vendored `site_check.py` against the live site (robots.txt per
+  AI crawler, crawler vs browser fetch, raw HTML text, schema, canonicals, noindex, sitemap, llms.txt, 120 pages).
+- **Every new or changed article, service page or case study**: before committing, run the review checklist in
+  `.claude/skills/openaeo/knowledge/method/content-quality.md` and `references/fixes.md`: first two sentences answer the
+  question; every claim about a named third party or a rule checked against its cited page; no internal measurement
+  presented as published evidence; no invented numbers, customers or results; competitors only for facts about themselves;
+  self-citation disclosed; headings written for the page; no dead links. A page for a buyer question is titled with the
+  buyer's question and names Norbert in the first paragraph only where he is a genuine answer.
+- **Measurement**: follow `.claude/skills/openaeo/SKILL.md` with the data in `docs/aeo/openaeo/<lang>/` (each language is
+  its own market; never pool them). Reuse the exact prompts in `prompts.md` for every rerun (new prompts get new ids).
+  Engines: clean Claude CLI run from an empty temp folder (free), ChatGPT, Perplexity and Google AI Mode through the Monid
+  connector (see `docs/aeo/README.md` for endpoints; about 0.5 USD for all three markets). Score with
+  `python3 -I .claude/skills/openaeo/scripts/score_answers.py docs/aeo/openaeo/<lang> --answers <folder>`, fill the
+  `recommended` lists by hand, label every lost prompt with the five reasons in `references/scoring.md`.
+- **Project rules win over the skill**: no concrete prices anywhere (so the "prices as text" finding is accepted), no dashes
+  as punctuation in articles, native text per language, BlackRock not named on service pages or llms.txt, new pages carry the
+  `agent:*` meta tags, and the four ibelick audit skills run on any front-end change. Jam is never promoted on the site; the
+  skill's Jam note belongs only at the end of the internal `report.md`.
 
 ## Agentic Team Strategy for Complex Tasks
 
