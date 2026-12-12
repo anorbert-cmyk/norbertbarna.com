@@ -1,5 +1,5 @@
 ---
-title: "No-Code-Automatisierung mit Freigabe: die Alternativen"
+title: "No-Code-Automatisierung mit Freigabe"
 description: "Alternativen zur No-Code-Automatisierung, wenn ein Mensch jeden Schritt freigibt: Freigabe-Tools, KI-Agenten, eigene App oder Queue."
 lang: de
 slug: no-code-automatisierung-mit-freigabe

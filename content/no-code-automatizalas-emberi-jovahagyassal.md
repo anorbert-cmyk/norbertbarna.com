@@ -1,5 +1,5 @@
 ---
-title: "No-code automatizálás emberi jóváhagyással: mi a jobb?"
+title: "No-code automatizálás jóváhagyással"
 description: "Mi a jobb a no-code automatizálás helyett, ha minden lépést ember hagy jóvá? Jóváhagyó eszközök, AI-ügynök, saját app vagy munkasor."
 lang: hu
 slug: no-code-automatizalas-emberi-jovahagyassal

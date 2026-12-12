@@ -2237,7 +2237,7 @@ Human-in-the-loop AI is easier to design than to retrofit. The product that pass
 
 # Hungarian articles
 
-## No-code automatizálás emberi jóváhagyással: mi a jobb?
+## No-code automatizálás jóváhagyással
 
 - URL: https://www.barnanorbert.com/hu/irasok/no-code-automatizalas-emberi-jovahagyassal
 - Language: Hungarian
@@ -4463,7 +4463,7 @@ A sablon és az egyedi weboldal között nem az ízlés dönt, hanem az, mit kel
 
 # German articles
 
-## No-Code-Automatisierung mit Freigabe: die Alternativen
+## No-Code-Automatisierung mit Freigabe
 
 - URL: https://www.barnanorbert.com/de/wissen/no-code-automatisierung-mit-freigabe
 - Language: German
