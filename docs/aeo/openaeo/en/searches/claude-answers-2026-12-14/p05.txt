@@ -1,0 +1,5 @@
+# searches
+Zendesk Copilot auto assist agent approves suggested reply admin setup
+Intercom Fin Copilot suggested replies agents review before sending who can enable admin
+Help Scout AI Drafts enable account owner administrator draft reply review before sending
+# fetched

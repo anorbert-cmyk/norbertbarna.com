@@ -1,0 +1,6 @@
+# searches
+Barna Norbert MVP szabályozott termékek fejlesztés
+"Norbert Barna" MVP regulated products developer
+"Barna Norbert" fejlesztő MVP startup szabályozott termék (gyógyszer OR orvostechnikai OR fintech OR dohány OR CBD)
+"Norbert Barna" founder MVP "regulated" products LinkedIn OR GitHub
+# fetched

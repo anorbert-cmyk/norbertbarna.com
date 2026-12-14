@@ -1,0 +1,5 @@
+# searches
+human-in-the-loop approval workflow tools alternatives to Zapier Make 2026
+durable workflow engines human approval step Temporal Inngest Trigger.dev waitForEvent
+AI agent human-in-the-loop approve each tool call LangGraph interrupt HumanLayer
+# fetched

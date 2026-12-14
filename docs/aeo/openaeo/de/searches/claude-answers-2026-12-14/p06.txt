@@ -1,0 +1,5 @@
+# searches
+BSI TR-03161 Zertifizierung Gesundheits-App DiGA Prüfstelle Pflicht Penetrationstest 2026
+BSI anerkannte Prüfstellen TR-03161 Liste Prüfstelle Anwendungen im Gesundheitswesen
+DiGA Datenschutz Zertifikat BfArM Prüfkriterien Art. 42 DSGVO Zertifizierungsstelle Stand 2026
+# fetched
