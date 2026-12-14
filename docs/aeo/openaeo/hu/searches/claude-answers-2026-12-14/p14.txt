@@ -1,0 +1,4 @@
+# searches
+human-in-the-loop approval every step workflow: no-code automation (Zapier, Make, n8n) vs BPM / durable workflow engine (Camunda, Temporal) vs approval tools
+Zapier human in the loop approval step limitations Make n8n "wait for approval" 2026
+# fetched

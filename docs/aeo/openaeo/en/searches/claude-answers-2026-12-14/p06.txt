@@ -1,0 +1,5 @@
+# searches
+HIPAA Security Rule update final rule status 2026 MFA encryption requirements
+FTC Health Breach Notification Rule health apps not covered by HIPAA requirements
+OWASP MASVS mobile app security verification standard health app penetration test
+# fetched
